@@ -204,6 +204,10 @@ export interface Post {
   category: number | Category;
   coverImage?: (number | null) | Media;
   /**
+   * Mentsd piszkozatként. A CMS a megadott időpontban publikálja a mentett változatot. Töröld a dátumot az időzítés kikapcsolásához.
+   */
+  scheduledFor?: string | null;
+  /**
    * Első publikáláskor automatikusan kitöltődik.
    */
   publishedAt?: string | null;
@@ -355,7 +359,7 @@ export interface User {
  */
 export interface Deploy {
   id: number;
-  status: 'queued' | 'triggered' | 'live' | 'unconfirmed' | 'failed' | 'superseded';
+  status: 'queued' | 'triggered' | 'live' | 'unconfirmed' | 'failed' | 'superseded' | 'request';
   reason?: string | null;
   fingerprint?: string | null;
   postCount?: number | null;
@@ -483,6 +487,7 @@ export interface PostsSelect<T extends boolean = true> {
   author?: T;
   category?: T;
   coverImage?: T;
+  scheduledFor?: T;
   publishedAt?: T;
   contentUpdatedAt?: T;
   significantUpdate?: T;
