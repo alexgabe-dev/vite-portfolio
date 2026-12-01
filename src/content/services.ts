@@ -217,7 +217,7 @@ export const services:ServiceDetail[] = [
       ],
       [
         "A feltüntetett csomagárak minden rendszerre érvényesek?",
-        "Nem. Az itt szereplő 9 990, 19 990 és 39 990 Ft-os havidíjak a megadott WordPress- és WooCommerce-csomagokra vonatkoznak. Más technológiához egyedi karbantartási ajánlat készül."
+        "Nem. Az itt szereplő 24 990, 34 990 és 49 990 Ft-os havidíjak a megadott WordPress- és WooCommerce-csomagokra vonatkoznak. Más technológiához egyedi karbantartási ajánlat készül."
       ],
       [
         "A szerver és a licencek is benne vannak?",
