@@ -25,7 +25,16 @@ Fontos tudnivalók:
 
 ## Áttekintő oldalak
 
-- [Szolgáltatások](https://vizitor.hu/szolgaltatasok/): A teljes kínálat egy helyen.
+- [Szolgáltatások](https://vizitor.hu/szolgaltatasok/): A teljes kínálat egy helyen: 6 szakterület, 48 szolgáltatás, induló árakkal.
+
+## Szolgáltatási területek
+
+- [01 Webfejlesztés](https://vizitor.hu/szolgaltatasok/#webfejlesztes): egyedi céges weboldal, landing oldal, WooCommerce-webshop, webalkalmazás (React, Next.js, Node.js), újratervezés, WordPress- és Elementor-fejlesztés, CMS, karbantartás. Weboldal 99 990 Ft-tól.
+- [02 Keresőoptimalizálás (SEO és GEO)](https://vizitor.hu/szolgaltatasok/#seo-geo): technikai SEO audit, on-page optimalizálás, kulcsszókutatás, AI-keresőkre optimalizálás (GEO: ChatGPT, Google AI Overviews, Perplexity), strukturált adatok, lokális SEO és Google Cégprofil, migráció. 59 990 Ft/hó-tól.
+- [03 Online hirdetéskezelés](https://vizitor.hu/szolgaltatasok/#hirdeteskezeles): Google Ads, Meta Ads, remarketing, leadgenerálás, kampányaudit, hirdetési kreatívok, konverzióoptimalizálás (CRO). 49 990 Ft/hó-tól, a hirdetési költésen felül.
+- [04 Analitika és konverziómérés](https://vizitor.hu/szolgaltatasok/#analitika): GA4, Google Tag Manager, server-side Tag Manager, Meta Pixel és Conversions API, Consent Mode v2, sütikezelés, egyedi konverziómérés, mérési audit, Looker Studio-dashboardok. Egyedi ajánlat.
+- [05 Automatizáció és rendszerintegráció](https://vizitor.hu/szolgaltatasok/#automatizacio): folyamatautomatizálás, CRM- és ATS-integráció, API-integrációk, Make.com és n8n, leadkezelés, belső rendszerek, AI-alapú munkafolyamatok és AI-chatbot. Egyedi ajánlat.
+- [06 Weboldal-teljesítmény és infrastruktúra](https://vizitor.hu/szolgaltatasok/#teljesitmeny-infrastruktura): weboldal-gyorsítás, Core Web Vitals, technikai audit, szerverkonfiguráció, domain és DNS (SPF, DKIM, DMARC), Cloudflare CDN, mentés és monitoring, céges e-mail-szerver. Karbantartás 24 990 Ft/hó-tól.
 - [Csomagok és árak](https://vizitor.hu/arak/): Weboldal-, marketing- és karbantartási csomagok tartalommal és árakkal.
 - [Így dolgozom](https://vizitor.hu/igy-dolgozom/): A közös munka menete a tervezéstől az élesítésig.
 - [Gyakori kérdések](https://vizitor.hu/gyakori-kerdesek/): Indulás, közös munka, díjak és havidíjak.
