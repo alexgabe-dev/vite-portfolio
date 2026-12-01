@@ -31,7 +31,7 @@ if(!blog) assert.equal(socialImage, (indexable?origin:(process.env.VIZITOR_PREVI
  const json=html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1];assert.ok(json,'Missing JSON-LD');
  const graph=JSON.parse(json)['@graph'];const definitions=new Set(graph.map(item=>item['@id']).filter(Boolean));
  function references(node){if(!node||typeof node!=='object')return;if(Object.keys(node).length===1&&node['@id']?.startsWith(origin))assert.ok(definitions.has(node['@id']),'Unresolved graph reference '+node['@id']);Object.values(node).forEach(value=>Array.isArray(value)?value.forEach(references):references(value));}references(graph);
- assert.ok(graph.some(item=>item['@type']==='Organization'));assert.ok(graph.some(item=>item['@type']==='WebSite'));
+ const entities=graph.filter(item=>['Organization','ProfessionalService','LocalBusiness'].includes(item['@type']));assert.equal(entities.length,1,route+' exactly one business entity');assert.equal(entities[0]['@id'],origin+'/#organization',route+' business @id');assert.ok(!graph.some(item=>item['@type']==='Person'),route+' no Person node');assert.ok(!JSON.stringify(entities[0]).includes('streetAddress'),route+' no street address');assert.ok(graph.some(item=>item['@type']==='WebSite'&&item.publisher?.['@id']===origin+'/#organization'),route+' WebSite publisher');
  if(route!=='/')assert.ok(graph.some(item=>item['@type']==='BreadcrumbList'));
  assert.ok(!graph.some(item=>['Review','AggregateRating','Product'].includes(item['@type'])),'Do not invent review/product markup');
  pages.set(route,html);

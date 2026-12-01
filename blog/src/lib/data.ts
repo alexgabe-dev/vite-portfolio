@@ -1,4 +1,4 @@
-import { organizationProfiles } from '../../../src/content/organization-profiles';
+import { organizationId, organizationNode } from '../../../src/content/organization';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -74,8 +74,8 @@ export const serviceLabels: Record<string, string> = {
 
 /** Publisher and site nodes, identical in @id to the main site's graph, so every blog page resolves on its own. */
 export const baseGraph = [
-  { '@type': 'Organization', '@id': SITE + '/#vizitor', name: 'vizitor', alternateName: 'vizitor.hu', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/vizitor-logo-orange.svg', width: 328, height: 103 }, email: 'info@vizitor.hu', sameAs: organizationProfiles },
-  { '@type': 'WebSite', '@id': SITE + '/#website', name: 'vizitor.hu', alternateName: 'vizitor', url: SITE + '/', inLanguage: 'hu-HU', publisher: { '@id': SITE + '/#vizitor' } },
+  organizationNode,
+  { '@type': 'WebSite', '@id': SITE + '/#website', name: 'vizitor.hu', alternateName: 'vizitor', url: SITE + '/', inLanguage: 'hu-HU', publisher: { '@id': organizationId } },
 ];
 
 /** The site's own 3D renders (public/graphics), so a post without a cover still looks like Vizitor. */

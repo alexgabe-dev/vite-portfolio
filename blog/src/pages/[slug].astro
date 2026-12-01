@@ -32,13 +32,13 @@ const coverSizes = '(min-width: 1392px) 550px, (min-width: 1101px) 39vw, (min-wi
 const preload = cover ? { href: (cover.variants.find(v => v.width >= 800) || cover.variants[cover.variants.length - 1]).src, srcset: cover.variants.map(v => `${v.src} ${v.width}w`).join(', '), sizes: coverSizes } : undefined;
 const hasToc = (rendered?.toc.filter(e => e.level === 2).length || 0) >= 2;
 const sideService = serviceFor(post);
-const authorNode = { '@type': 'Person', '@id': SITE + '/blog/#author-' + author.slug, name: author.name, ...(author.jobTitle ? { jobTitle: author.jobTitle } : {}), ...(author.sameAs.length ? { sameAs: author.sameAs } : {}), worksFor: { '@id': SITE + '/#vizitor' } };
+const authorNode = { '@type': 'Person', '@id': SITE + '/blog/#author-' + author.slug, name: author.name, ...(author.jobTitle ? { jobTitle: author.jobTitle } : {}), ...(author.sameAs.length ? { sameAs: author.sameAs } : {}), worksFor: { '@id': SITE + '/#organization' } };
 const jsonLd = rendered && { '@context': 'https://schema.org', '@graph': [
   ...baseGraph,
   {
     '@type': 'BlogPosting', '@id': absolute(path) + '#article', mainEntityOfPage: absolute(path), url: absolute(path),
     headline: post.title, description, inLanguage: 'hu-HU', datePublished: post.publishedAt, dateModified: modified || post.publishedAt,
-    author: authorNode, publisher: { '@id': SITE + '/#vizitor' }, isPartOf: { '@id': SITE + '/#website' },
+    author: authorNode, publisher: { '@id': SITE + '/#organization' }, isPartOf: { '@id': SITE + '/#website' },
     articleSection: category.name, wordCount: rendered.words,
     ...(share ? { image: [absolute(share.og), ...(cover ? [absolute(cover.variants[cover.variants.length - 1].src)] : [])] } : {}),
     ...(post.sources.length ? { citation: post.sources.map(s => ({ '@type': 'CreativeWork', name: s.title, url: s.url, ...(s.publisher ? { publisher: s.publisher } : {}) })) } : {}),

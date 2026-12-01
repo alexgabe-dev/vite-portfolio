@@ -23,7 +23,7 @@ const featureCover = feature ? coverOf(feature) : undefined;
 const searchIndex = allPosts.map(p => ({ t: p.title, e: p.excerpt, c: categoryOf(p).name, u: postUrl(p), d: formatDate(p.publishedAt), m: readingMinutesOf(p) }));
 const jsonLd = { '@context': 'https://schema.org', '@graph': [
   ...baseGraph,
-  { '@type': category ? 'CollectionPage' : 'Blog', '@id': absolute(path) + '#page', url: absolute(path), name: title, description, inLanguage: 'hu-HU', isPartOf: { '@id': SITE + '/#website' }, publisher: { '@id': SITE + '/#vizitor' } },
+  { '@type': category ? 'CollectionPage' : 'Blog', '@id': absolute(path) + '#page', url: absolute(path), name: title, description, inLanguage: 'hu-HU', isPartOf: { '@id': SITE + '/#website' }, publisher: { '@id': SITE + '/#organization' } },
   { '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: absolute(c.url) })) },
   { '@type': 'ItemList', itemListElement: ordered.map((p, i) => ({ '@type': 'ListItem', position: (page - 1) * 12 + i + 1, url: absolute(postUrl(p)), name: p.title })) },
 ] };
