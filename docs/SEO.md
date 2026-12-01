@@ -83,3 +83,11 @@ The current owner-private hosting audience prevents unauthenticated social crawl
 ## Navigációs oldalak – 2026. november 23.
 
 Öt külön canonical oldal váltotta fel a főmenü fragmentumait: `/szolgaltatasok/`, `/igy-dolgozom/`, `/arak/`, `/gyakori-kerdesek/`, `/kapcsolat/`. A sitemap összesen 18 oldalt tartalmaz (2026. november 24-től az `/impresszum/` oldallal együtt). Ezek önálló tartalmi nézetek, nem a teljes főoldalt másoló URL-aliasok. A kapcsolatoldal ContactPage típust és saját morzsamenüt kap.
+
+## Szolgáltatások oldal (/szolgaltatasok/) — 2026. december
+
+- Önálló, előrenderelt áttekintő oldal 6 szakterülettel és 48 szolgáltatással (`src/content/services-hub.ts`), külön, csak ezen az oldalon betöltődő JS-modullal (`ServicesHub`).
+- GEO: minden szolgáltatás egy-két mondatos, önállóan idézhető leírást kapott; a hero bekezdés egy mondatban megmondja, ki a vizitor és mit vállal.
+- Strukturált adat: OfferCatalog (területenként al-katalógus, induló árral), FAQPage, `knowsAbout` az Organization és a Person csomóponton.
+- A navigáció „Szolgáltatások” pontja asztalon lenyíló menüt, mobilon a menüben területlinkeket kapott (`serviceAreas` a `src/routes.ts`-ben).
+- Tech stack: 4 csoport × 9 logó (Simple Icons, CC0).
