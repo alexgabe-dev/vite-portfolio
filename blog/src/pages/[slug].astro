@@ -25,7 +25,8 @@ const service = post.services.find(s => serviceLabels[s]);
 const path = postUrl(post);
 const shareUrl = encodeURIComponent(absolute(path));
 const baseTitle = (post.metaTitle || post.title).trim();
-const title = /(?:vizitor\.hu|vizitor blog|\| vizitor)$/i.test(baseTitle) ? baseTitle : `${baseTitle} | vizitor.hu`;
+// One title format site-wide: strip any brand suffix the editor typed, then add the standard one.
+const title = `${baseTitle.replace(/\s*[|–-]\s*vizitor(?:\.hu| blog)?\s*$/i, '')} | vizitor.hu`;
 const description = post.metaDescription || post.excerpt;
 const coverSizes = '(min-width: 1392px) 550px, (min-width: 1101px) 39vw, (min-width: 721px) 40vw, (min-width: 601px) calc(100vw - 48px), calc(100vw - 40px)';
 const preload = cover ? { href: (cover.variants.find(v => v.width >= 800) || cover.variants[cover.variants.length - 1]).src, srcset: cover.variants.map(v => `${v.src} ${v.width}w`).join(', '), sizes: coverSizes } : undefined;

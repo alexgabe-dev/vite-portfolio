@@ -3,7 +3,7 @@ export const services:ServiceDetail[] = [
   {
     "path": "/weboldalkeszites/",
     "label": "Weboldalkészítés",
-    "title": "Weboldalkészítés vállalkozásoknak, árakkal | Vizitor",
+    "title": "Weboldalkészítés vállalkozásoknak, árakkal | vizitor.hu",
     "description": "Egyedi weboldalkészítés 99 990 Ft-tól. Céges honlap, landing oldal vagy WooCommerce-webshop, mobilra tervezve. Nézd meg a tartalmat és az árakat.",
     "h1": "Weboldalkészítés.",
     "accent": "A vállalkozásodra tervezve.",
@@ -51,7 +51,7 @@ export const services:ServiceDetail[] = [
   {
     "path": "/egyedi-webfejlesztes/",
     "label": "Egyedi webfejlesztés",
-    "title": "Egyedi webfejlesztés, webalkalmazások | Vizitor",
+    "title": "Egyedi webfejlesztés, webalkalmazások | vizitor.hu",
     "description": "Ügyfélportál, belső kezelőfelület, CRM- és API-integráció. Egyedi webalkalmazás-fejlesztés a napi munkafolyamataidhoz, előre egyeztetett tartalommal.",
     "h1": "Egyedi webfejlesztés.",
     "accent": "A munkádhoz igazítva.",
@@ -94,7 +94,7 @@ export const services:ServiceDetail[] = [
   {
     "path": "/online-marketing/",
     "label": "Hirdetéskezelés",
-    "title": "Google Ads- és Meta-hirdetéskezelés, árak | Vizitor",
+    "title": "Google Ads- és Meta-hirdetéskezelés, árak | vizitor.hu",
     "description": "Google Ads- és Facebook/Instagram-hirdetéskezelés 49 990 Ft/hó-tól. Kampánybeállítás, mérés, optimalizálás és havi riport. Éves fizetéssel 20% kedvezmény.",
     "h1": "Hirdetéskezelés.",
     "accent": "A kattintás után is.",
@@ -140,7 +140,7 @@ export const services:ServiceDetail[] = [
   {
     "path": "/keresooptimalizalas/",
     "label": "Keresőoptimalizálás",
-    "title": "Keresőoptimalizálás (SEO), havi csomag | Vizitor",
+    "title": "Keresőoptimalizálás (SEO), havi csomag | vizitor.hu",
     "description": "Technikai SEO, kulcsszókutatás és on-page optimalizálás 59 990 Ft/hó-tól. Átlátható havi feladatok és Search Console-riport, éves fizetéssel 20% kedvezmény.",
     "h1": "Keresőoptimalizálás.",
     "accent": "Rendezett alapokkal.",
@@ -185,7 +185,7 @@ export const services:ServiceDetail[] = [
   {
     "path": "/weboldal-karbantartas/",
     "label": "Weboldal-karbantartás",
-    "title": "Weboldal-karbantartás és rendszerfelügyelet | Vizitor",
+    "title": "Weboldal-karbantartás és rendszerfelügyelet | vizitor.hu",
     "description": "Weboldalak, WordPress, egyedi alkalmazások és e-mail-rendszerek karbantartása. Frissítések, mentések és működésellenőrzés, a rendszeredhez igazítva.",
     "h1": "Weboldal-karbantartás.",
     "accent": "A rendszeredhez igazítva.",
@@ -228,7 +228,7 @@ export const services:ServiceDetail[] = [
   {
     "path": "/ai-chatbot-keszites/",
     "label": "AI-chatbot készítés",
-    "title": "AI-chatbot készítés és integráció | Vizitor",
+    "title": "AI-chatbot készítés és integráció | vizitor.hu",
     "description": "AI-chatbot készítés weboldalra és belső használatra, saját tudásanyaggal és rendszerintegrációval. A működést, adatkezelést és költségeket előre egyeztetjük.",
     "h1": "AI-chatbot készítés.",
     "accent": "Használható válaszokkal.",
@@ -271,7 +271,7 @@ export const services:ServiceDetail[] = [
   {
     "path": "/automatizalas/",
     "label": "Üzleti automatizálás",
-    "title": "Üzleti automatizálás és rendszerintegráció | Vizitor",
+    "title": "Üzleti automatizálás és rendszerintegráció | vizitor.hu",
     "description": "Űrlapok, CRM-ek, e-mailek és üzleti rendszerek összekötése. Kevesebb kézi adatmásolás, követhető folyamatok és egyedi automatizálási megoldások.",
     "h1": "Üzleti automatizálás.",
     "accent": "Kevesebb kézi lépés.",
@@ -314,7 +314,7 @@ export const services:ServiceDetail[] = [
   {
     "path": "/email-szerver-uzemeltetes/",
     "label": "E-mail-szerverek",
-    "title": "E-mail-szerver üzemeltetés és beállítás | Vizitor",
+    "title": "E-mail-szerver üzemeltetés és beállítás | vizitor.hu",
     "description": "E-mail-szerverek beállítása, migrációja és üzemeltetése. Postafiókok, DNS, SPF, DKIM és DMARC, a meglévő levelezésedhez és igényeidhez igazítva.",
     "h1": "E-mail-rendszerek.",
     "accent": "A napi munkához.",
@@ -357,7 +357,7 @@ export const services:ServiceDetail[] = [
   {
     "path": "/webanalitika-meres/",
     "label": "Webanalitika és MarTech",
-    "title": "GA4, Tag Manager és Meta Pixel beállítás | Vizitor",
+    "title": "GA4, Tag Manager és Meta Pixel beállítás | vizitor.hu",
     "description": "Webanalitika, GA4, Google Tag Manager és Meta Pixel beállítás. Események, konverziómérés és MarTech-integrációk a weboldaladhoz és kampányaidhoz.",
     "h1": "Webanalitika és mérés.",
     "accent": "Lásd, mi történik.",

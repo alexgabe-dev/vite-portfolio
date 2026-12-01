@@ -27,7 +27,7 @@ try{
   const extra=`
 ${metadata.canonical?`<link rel="canonical" href="${escape(metadata.canonical)}" />`:''}
 <meta property="og:url" content="${escape(metadata.url)}" />
-<meta property="og:site_name" content="Vizitor" />
+<meta property="og:site_name" content="vizitor.hu" />
 <meta property="og:locale" content="hu_HU" />
 <meta property="og:image" content="${metadata.image}" />
 <meta property="og:image:secure_url" content="${metadata.image}" />
