@@ -1,5 +1,6 @@
 import type { Payload } from 'payload'
 import { buildExport } from './export'
+import { publishScheduledPosts } from './publish-scheduled'
 
 /**
  * Publishing → Vercel build, without races or duplicate builds.
@@ -114,6 +115,8 @@ export function startDeployWorker(payload: Payload) {
     state.running = true
     try { await detectChanges(payload); await sendQueued(payload); await confirmLive(payload) }
     catch (error) { payload.logger.error({ msg: '[deploy] worker error', err: error instanceof Error ? error.message : String(error) }) }
+    try { await publishScheduledPosts(payload) }
+    catch (error) { payload.logger.error({ msg: '[publish] scheduler error', err: error instanceof Error ? error.message : String(error) }) }
     finally { state.running = false }
   }, TICK_MS)
   state.timer.unref?.()

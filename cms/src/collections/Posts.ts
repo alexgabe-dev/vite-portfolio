@@ -100,6 +100,13 @@ export const Posts: CollectionConfig = {
     { name: 'category', label: 'Kategória', type: 'relationship', relationTo: 'categories', required: true, admin: { position: 'sidebar' } },
     { name: 'coverImage', label: 'Borítókép', type: 'upload', relationTo: 'media', admin: { position: 'sidebar' } },
     {
+      name: 'scheduledFor', label: 'Automatikus közzététel', type: 'date',
+      admin: {
+        position: 'sidebar', date: { pickerAppearance: 'dayAndTime' },
+        description: 'Mentsd piszkozatként. A CMS a megadott időpontban publikálja a mentett változatot. Töröld a dátumot az időzítés kikapcsolásához.',
+      },
+    },
+    {
       name: 'publishedAt', label: 'Publikálás dátuma', type: 'date',
       admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' }, description: 'Első publikáláskor automatikusan kitöltődik.' },
     },
@@ -123,6 +130,7 @@ export const Posts: CollectionConfig = {
         if (data._status !== 'published') return data
         const now = new Date().toISOString()
         if (!data.publishedAt) data.publishedAt = now
+        data.scheduledFor = null
         if (data.significantUpdate) { data.contentUpdatedAt = now; data.significantUpdate = false }
         // Keep the old public URL alive when a published slug changes.
         if (operation === 'update' && originalDoc?.id) {
