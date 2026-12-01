@@ -4,7 +4,7 @@ export const services:ServiceDetail[] = [
     "path": "/weboldalkeszites/",
     "label": "Weboldalkészítés",
     "title": "Weboldalkészítés vállalkozásoknak, árakkal | Vizitor",
-    "description": "Egyedi weboldalkészítés 219 000 Ft-tól. Céges honlap, landing oldal vagy WooCommerce-webshop, mobilra tervezve. Nézd meg a tartalmat és az árakat.",
+    "description": "Egyedi weboldalkészítés 99 990 Ft-tól. Céges honlap, landing oldal vagy WooCommerce-webshop, mobilra tervezve. Nézd meg a tartalmat és az árakat.",
     "h1": "Weboldalkészítés.",
     "accent": "A vállalkozásodra tervezve.",
     "lead": "Bemutatkozó oldal, új céges honlap vagy webshop. Olyan felülettel, ahol a látogató érti, mit kínálsz, és könnyen kapcsolatba tud lépni veled.",
@@ -95,7 +95,7 @@ export const services:ServiceDetail[] = [
     "path": "/online-marketing/",
     "label": "Hirdetéskezelés",
     "title": "Google Ads- és Meta-hirdetéskezelés, árak | Vizitor",
-    "description": "Google Ads- és Facebook/Instagram-hirdetéskezelés 59 000 Ft/hó-tól. Kampánybeállítás, mérés, optimalizálás és havi riport. Éves fizetéssel 20% kedvezmény.",
+    "description": "Google Ads- és Facebook/Instagram-hirdetéskezelés 49 990 Ft/hó-tól. Kampánybeállítás, mérés, optimalizálás és havi riport. Éves fizetéssel 20% kedvezmény.",
     "h1": "Hirdetéskezelés.",
     "accent": "A kattintás után is.",
     "lead": "Google Ads vagy Facebook és Instagram. A kampányok mellett azt is nézzük, mi történik az oldalon: lesz-e a látogatóból érdeklődő vagy vásárló.",
@@ -141,7 +141,7 @@ export const services:ServiceDetail[] = [
     "path": "/keresooptimalizalas/",
     "label": "Keresőoptimalizálás",
     "title": "Keresőoptimalizálás (SEO), havi csomag | Vizitor",
-    "description": "Technikai SEO, kulcsszókutatás és on-page optimalizálás 69 000 Ft/hó-tól. Átlátható havi feladatok és Search Console-riport, éves fizetéssel 20% kedvezmény.",
+    "description": "Technikai SEO, kulcsszókutatás és on-page optimalizálás 59 990 Ft/hó-tól. Átlátható havi feladatok és Search Console-riport, éves fizetéssel 20% kedvezmény.",
     "h1": "Keresőoptimalizálás.",
     "accent": "Rendezett alapokkal.",
     "lead": "Technikai hibák, keresési szándékok és a weboldalad tartalma. A SEO ezek összehangolásáról szól, rendszeres, ellenőrizhető lépésekben.",
@@ -217,7 +217,7 @@ export const services:ServiceDetail[] = [
       ],
       [
         "A feltüntetett csomagárak minden rendszerre érvényesek?",
-        "Nem. Az itt szereplő 14 900, 24 900 és 44 900 Ft-os havidíjak a megadott WordPress- és WooCommerce-csomagokra vonatkoznak. Más technológiához egyedi karbantartási ajánlat készül."
+        "Nem. Az itt szereplő 9 990, 19 990 és 39 990 Ft-os havidíjak a megadott WordPress- és WooCommerce-csomagokra vonatkoznak. Más technológiához egyedi karbantartási ajánlat készül."
       ],
       [
         "A szerver és a licencek is benne vannak?",

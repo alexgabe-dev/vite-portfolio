@@ -65,3 +65,7 @@ The site uses locally served WOFF2 subsets of the Inter font files already prese
 ## web-vitals 6.2.3
 
 GoogleChrome/web-vitals, Copyright Google LLC. Apache License 2.0. Forrás: https://github.com/GoogleChrome/web-vitals . A teljes licenc a public/licenses/web-vitals.txt fájlban, élesben a /licenses/web-vitals.txt címen érhető el.
+
+## Simple Icons
+
+The technology logos on `/szolgaltatasok/` (`src/content/tech-icons.ts`) come from Simple Icons (https://simpleicons.org), released under CC0 1.0 Universal. The marks remain trademarks of their respective owners and are used only to name the tools the services rely on; their use does not imply endorsement.
