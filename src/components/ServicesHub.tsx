@@ -49,7 +49,7 @@ export function ServicesHub() {
             <p className="eyebrow hub-eyebrow"><i aria-hidden="true" />vizitor · Szolgáltatások</p>
             <h1 id="hub-title">Szolgáltatások.<br /><span>Modern weboldal, SEO, hirdetés és mérés, egymásra hangolva.</span></h1>
             <p className="hub-lead">A vizitor modern technológiával épít gyors weboldalt, webshopot és webalkalmazást, és a növekedéshez szükséges rendszert is mellé teszi: keresőoptimalizálást (SEO és GEO), Google- és Meta-hirdetéskezelést, GA4-mérést, automatizálást és üzemeltetést, magyar vállalkozásoknak, országosan.</p>
-            <div className="hub-hero-actions"><a className="button orange" href="/kapcsolat/" onClick={event => remember(event, 'Weboldal')}>Ajánlatot kérek<span className="button-spark" aria-hidden="true">✳</span></a><a className="text-link" href="/arak/">Csomagok és árak</a></div>
+            <div className="hub-hero-actions"><a className="button orange" href="/kapcsolat/" onClick={event => remember(event, 'Weboldal')}>Ajánlatot kérek<span className="button-spark" aria-hidden="true"><Icon name="spark" /></span></a><a className="text-link" href="/arak/">Csomagok és árak</a></div>
             <dl className="hub-facts">
               <div><dt>Szakterület</dt><dd>{hubAreas.length}</dd></div>
               <div><dt>Szolgáltatás</dt><dd>{countServices()}</dd></div>
