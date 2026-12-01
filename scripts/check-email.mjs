@@ -43,6 +43,33 @@ try {
 for(let i=0;i<5;i++) assert.equal((await send(request(),{rateLimit:undefined,now:100})).status,200);
 assert.equal((await send(request(),{rateLimit:undefined,now:100})).status,429);
 assert.equal((await send(request(),{rateLimit:undefined,now:900101})).status,200);
+const metaEnv={...env,META_PIXEL_ID:'123456789012345',META_CAPI_ACCESS_TOKEN:'offline-meta-key'};
+const metaRequest=(fields={})=>request({...lead,metaConsent:true,...fields},{headers:{
+  'user-agent':'Vizitor test browser','x-vercel-forwarded-for':'192.0.2.1',
+  cookie:'_fbp=fb.1.1764800000000.123456789; _fbc=private@example.test',
+}});
+const metaCalls=[];
+const captureMeta=async(url,options)=>{
+  if(url.startsWith('https://api.resend.com/'))return Response.json({data:[{id:'lead-test'},{id:'receipt-test'}]});
+  metaCalls.push({url,params:JSON.parse(options.body),authorization:options.headers.Authorization});
+  return Response.json({events_received:1});
+};
+const metaOptions={env:metaEnv,fetchImpl:captureMeta,now:1764800000000};
+assert.deepEqual(await (await send(metaRequest({metaConsent:false}),metaOptions)).json(),{ok:true});
+assert.equal(metaCalls.length,0);
+const {metaEventId}=await (await send(metaRequest(),metaOptions)).json();
+assert.match(metaEventId,/^vz_[a-f0-9]{32}$/);
+assert.equal((await (await send(metaRequest(),metaOptions)).json()).metaEventId,metaEventId);
+const [metaCall]=metaCalls;
+assert.equal(metaCall.url,'https://graph.facebook.com/v25.0/123456789012345/events');
+assert.equal(metaCall.authorization,'Bearer offline-meta-key');
+assert.deepEqual(metaCall.params,{data:[{
+  event_name:'Lead',event_time:1764800000,event_id:metaEventId,event_source_url:'https://vizitor.hu/kapcsolat/',
+  action_source:'website',user_data:{client_user_agent:'Vizitor test browser',client_ip_address:'192.0.2.1',fbp:'fb.1.1764800000000.123456789'},
+}]});
+assert.deepEqual(await (await send(metaRequest({_gotcha:'spam'}),metaOptions)).json(),{ok:true});
+assert.deepEqual(await (await send(metaRequest(),{...metaOptions,env:{...metaEnv,VERCEL_ENV:'preview',RESEND_ENABLE_PREVIEW:'true'}})).json(),{ok:true});
+assert.equal(metaCalls.length,2);
 const hostile=leadEmail({...lead,name:'<img src=x onerror=evil()>',message:'<script>evil()</script>\n& "hello"'});
 assert.ok(!hostile.html.includes('<script>'));
 assert.ok(!hostile.html.includes('<img src=x'));

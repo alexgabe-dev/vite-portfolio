@@ -12,5 +12,5 @@ export default defineConfig({
   compressHTML: true,
   prefetch: false,
   devToolbar: { enabled: false },
-  vite: { server: { fs: { allow: ['..'] } } },
+  vite: { define: { __VIZITOR_META_PIXEL__: JSON.stringify(process.env.META_PIXEL_ID || '') }, server: { fs: { allow: ['..'] } } },
 });

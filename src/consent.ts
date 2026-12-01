@@ -1,20 +1,21 @@
 import { safePageContext, canRecordPage } from './analytics-schema';
+import { createMetaPixel, type MetaPixelWindow } from './meta-pixel';
 export const CONSENT_KEY = 'vizitor.consent.v1';
 export const CONSENT_MAX_AGE = 180 * 24 * 60 * 60 * 1000;
-export type ConsentChoice = { analytics: boolean; experience: boolean; savedAt: number; revision: string };
-export type ConsentConfig = { analyticsId?: string; gtmId?: string; clarityId?: string };
-type ConsentWindow = Window & typeof globalThis & {
+export type ConsentChoice = { analytics: boolean; experience: boolean; meta: boolean; savedAt: number; revision: string };
+export type ConsentConfig = { analyticsId?: string; gtmId?: string; clarityId?: string; metaPixelId?: string };
+type ConsentWindow = MetaPixelWindow & typeof globalThis & {
  dataLayer?: unknown[];
  gtag?: (...args: unknown[]) => void;
  clarity?: ((...args: unknown[]) => void) & { q?: IArguments[] };
 };
-export function consentRevision(config: ConsentConfig) { return '2026-11-23.2:' + (config.analyticsId || 'none') + ':' + (config.clarityId || 'none'); }
+export function consentRevision(config: ConsentConfig) { return '2026-11-23.2:' + (config.analyticsId || 'none') + ':' + (config.clarityId || 'none') + (config.metaPixelId ? ':meta:' + config.metaPixelId : ''); }
 export function parseConsent(raw: string | null, revision: string, now = Date.now()): ConsentChoice | null {
  try {
   const value = JSON.parse(raw || 'null');
   return value && value.revision === revision && typeof value.analytics === 'boolean' && typeof value.experience === 'boolean' &&
    Number.isFinite(value.savedAt) && value.savedAt <= now && now - value.savedAt < CONSENT_MAX_AGE
-   ? { analytics: value.analytics, experience: value.experience, savedAt: value.savedAt, revision } : null;
+   ? { analytics: value.analytics, experience: value.experience, meta: value.meta === true, savedAt: value.savedAt, revision } : null;
  } catch { return null; }
 }
 export function consentSignals(analytics: boolean) {
@@ -27,7 +28,9 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
  const gtmId = /^GTM-[A-Z0-9]+$/.test(config.gtmId || '') ? config.gtmId! : '';
  const hasAnalytics = Boolean(analyticsId && gtmId);
  const clarityId = /^[a-z0-9]{5,30}$/.test(config.clarityId || '') ? config.clarityId! : '';
- const revision = consentRevision({ analyticsId, clarityId });
+ const metaPixelId = /^\d{10,25}$/.test(config.metaPixelId || '') ? config.metaPixelId! : '';
+ const revision = consentRevision({ analyticsId, clarityId, metaPixelId });
+ const pixel = createMetaPixel(win, metaPixelId);
  const read = () => {
   try {
    const raw = win.localStorage.getItem(CONSENT_KEY);
@@ -76,7 +79,9 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
  }
  function apply() {
   // Retired CookieYes / marketing identifiers must not revive an older advertising grant.
-  clearCookies(/^(cookieyes-consent|_gcl_[a-z]+|_fbp|_fbc)$/);
+  clearCookies(/^(cookieyes-consent|_gcl_[a-z]+)$/);
+  pixel.apply(Boolean(choice?.meta));
+  if (!choice?.meta) clearCookies(/^_fb[pc]$/);
   applyClarity();
   const allowed = Boolean(hasAnalytics && choice?.analytics);
   if (analyticsId) (win as unknown as Record<string, unknown>)['ga-disable-' + analyticsId] = !allowed;
@@ -97,9 +102,9 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
   script.dataset.vizitorAnalytics = '';
   win.document.head.appendChild(script);
  }
- function save(analytics: boolean, experience = false) {
-  const revoke = (loaded && !analytics) || (clarityLoaded && !experience);
-  choice = { analytics: Boolean(hasAnalytics && analytics), experience: Boolean(clarityId && experience), savedAt: Date.now(), revision };
+ function save(analytics: boolean, experience = false, meta = false) {
+  const revoke = (loaded && !analytics) || (clarityLoaded && !experience) || (pixel.started() && !meta);
+  choice = { analytics: Boolean(hasAnalytics && analytics), experience: Boolean(clarityId && experience), meta: Boolean(metaPixelId && meta), savedAt: Date.now(), revision };
   let persisted = true;
   try { win.localStorage.setItem(CONSENT_KEY, JSON.stringify(choice)); } catch {
    persisted = false;
@@ -115,14 +120,14 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
   if (event.key !== CONSENT_KEY && event.key !== null) return;
   choice = read();
   apply(); announce();
-  if ((loaded && !choice?.analytics) || (clarityLoaded && !choice?.experience)) win.location.reload();
+  if ((loaded && !choice?.analytics) || (clarityLoaded && !choice?.experience) || (pixel.started() && !choice?.meta)) win.location.reload();
  };
  win.addEventListener('storage', sync);
  // Respect expiry in a long-open or restored tab too, not only at navigation.
  const refresh = () => {
   if (win.document.visibilityState === 'hidden') return;
   if (choice && !parseConsent(JSON.stringify(choice), revision)) {
-   choice = read(); apply(); announce(); if ((loaded && !choice?.analytics) || (clarityLoaded && !choice?.experience)) win.location.reload();
+   choice = read(); apply(); announce(); if ((loaded && !choice?.analytics) || (clarityLoaded && !choice?.experience) || (pixel.started() && !choice?.meta)) win.location.reload();
   }
  };
  win.document.addEventListener('visibilitychange', refresh);
@@ -133,6 +138,11 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
   getChoice: () => choice,
   hasAnalytics,
   hasExperience: Boolean(clarityId),
+  hasMeta: Boolean(metaPixelId),
+  metaLeadAllowed: () => Boolean(choice?.meta && parseConsent(JSON.stringify(choice), revision)?.meta && pixel.eligible()),
+  trackMetaLead: (eventId: string) => {
+   if (choice?.meta && parseConsent(JSON.stringify(choice), revision)?.meta) pixel.lead(eventId);
+  },
   save,
   openSettings: () => win.dispatchEvent(new win.Event('vizitor:consent-open')),
   destroy: () => { win.removeEventListener('storage', sync); win.removeEventListener('pageshow', refresh); win.document.removeEventListener('visibilitychange', refresh); win.clearInterval(expiryTimer); },

@@ -5,7 +5,7 @@
 - GA4: `G-6XTDE9Y48B`. A saját sütibanner analitikai engedélye után indul a `GTM-KGN8CMBL` webkonténer. Consent Mode v2 basic. Hirdetési engedélyek és Google Signals kikapcsolva.
 - Microsoft Clarity: `zi62e7q2g4`, egyetlen betöltő. Külön „Hőtérkép és visszajátszás” engedély, `consentv2` API: `analytics_Storage: granted`, `ad_Storage: denied`. Elutasítva nincs mérőkód, cookieless felvétel sem.
 - GTM: `GTM-KGN8CMBL`, 8-as verzió. A Google-címke és a GA4-eseménycímkék `analytics_storage` engedélyt igényelnek. A régi CookieYes és Conversion Linker címke kikerült az éles verzióból.
-- Meta Pixel / Google Ads: nincs megadott azonosító és konverziós címke, ezért nincs bekötve vagy kitalált ID.
+- Meta Pixel és Conversions API: a `META_PIXEL_ID` kapcsolja be a külön hozzájárulást és a Pixelt. A Vercel Production környezetében szerveroldalon a `META_CAPI_ACCESS_TOKEN` is szükséges. A sikeres beküldés után a Pixel és az API közös `event_id`-t használ. Az űrlap tartalma és az e-mail-cím nem kerül a Metához. Az Eseménykezelőben az automatikus eseményfelismerést és az Advanced Matchinget adatforrásonként ellenőrizni kell.
 
 ## Események
 

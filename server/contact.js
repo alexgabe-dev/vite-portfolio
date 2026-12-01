@@ -1,5 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { leadEmail, receiptEmail } from './email-templates.js';
+import { sendMetaLead } from './meta-conversions.js';
 
 const MAX_BYTES = 24000;
 const WINDOW = 15 * 60 * 1000;
@@ -85,7 +86,10 @@ export async function handleContact(request,{env=process.env,fetchImpl=fetch,now
       console.error('Contact email provider rejected request',{status:response.status});
       return json(response.status===429?429:502);
     }
-    return json(200);
+    const metaEventId = input.metaConsent === true
+      ? await sendMetaLead(request, { env, fetchImpl, now, mailIds: result.data.map(item => item.id) })
+      : undefined;
+    return json(200, metaEventId ? { metaEventId } : {});
   }catch{
     console.error('Contact email provider unavailable');
     return json(502);
