@@ -13,7 +13,7 @@ export function ServicePage({path}:{path:string}){
  function prepareInquiry(event:MouseEvent<HTMLAnchorElement>,plan?:string){if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;rememberInquiry(path,plan);}
  return <main id="main" className="service-page">
   <section className="wrap service-page-hero" aria-labelledby="service-page-title">
-   <nav className="page-breadcrumb" aria-label="Morzsamenü"><a href="/">Főoldal</a><span aria-hidden="true">/</span><span aria-current="page">{service.label}</span></nav>
+   <nav className="page-breadcrumb" aria-label="Morzsamenü"><a href="/">Főoldal</a><span aria-hidden="true">/</span><a href="/szolgaltatasok/">Szolgáltatások</a><span aria-hidden="true">/</span><span aria-current="page">{service.label}</span></nav>
    <div className="service-page-hero-grid"><div><p className="eyebrow">Vizitor · Szolgáltatások</p><h1 id="service-page-title">{service.h1}<br/><span>{service.accent}</span></h1><p className="service-page-lead">{service.lead}</p><div className="service-page-actions"><a className="button orange" href="/kapcsolat/" onClick={event=>prepareInquiry(event)}>Ajánlatot kérek</a>{category&&<button className="text-link service-price-jump" type="button" onClick={()=>document.getElementById('szolgaltatas-arak')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>Csomagok és árak</button>}</div></div><div className="service-page-art"><Sculpture kind={service.art}/></div></div>
   </section>
   <div className="service-page-paper"><div className="wrap">

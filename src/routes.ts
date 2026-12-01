@@ -49,10 +49,10 @@ export const sectionPath = (id:string) => sectionPages.find(page=>page.id===id)?
 export const canonicalRoutes=['/','/munkak/','/adatvedelem/','/impresszum/',...sectionPages.map(item=>item.path),...serviceLinks.map(item=>item.path)];
 /** Service areas on /szolgaltatasok/, kept here (not in the page chunk) so the header menu stays light. */
 export const serviceAreas=[
- {id:'webfejlesztes',number:'01',title:'Webfejlesztés',short:'Weboldal, landing, webshop, webalkalmazás'},
- {id:'seo-geo',number:'02',title:'SEO és GEO',short:'Google és AI-keresők, Cégprofil'},
- {id:'hirdeteskezeles',number:'03',title:'Hirdetéskezelés',short:'Google Ads, Meta Ads, remarketing'},
- {id:'analitika',number:'04',title:'Analitika és mérés',short:'GA4, Tag Manager, Conversions API'},
- {id:'automatizacio',number:'05',title:'Automatizáció',short:'Make.com, CRM, API, AI-folyamatok'},
- {id:'teljesitmeny-infrastruktura',number:'06',title:'Teljesítmény',short:'Sebesség, Cloudflare, DNS, mentés'},
-];
+ {id:'webfejlesztes',number:'01',title:'Webfejlesztés',short:'Weboldal, landing, webshop, webalkalmazás',links:[['/weboldalkeszites/','Weboldalkészítés'],['/egyedi-webfejlesztes/','Egyedi webfejlesztés'],['/weboldal-karbantartas/','Weboldal-karbantartás']]},
+ {id:'seo-geo',number:'02',title:'SEO és GEO',short:'Google és AI-keresők, Cégprofil',links:[['/keresooptimalizalas/','Keresőoptimalizálás'],['/szolgaltatasok/#seo-geo','AI-keresőoptimalizálás (GEO)']]},
+ {id:'hirdeteskezeles',number:'03',title:'Hirdetéskezelés',short:'Google Ads, Meta Ads, remarketing',links:[['/online-marketing/','Google Ads és Meta Ads'],['/szolgaltatasok/#hirdeteskezeles','Remarketing és leadgenerálás']]},
+ {id:'analitika',number:'04',title:'Analitika és mérés',short:'GA4, Tag Manager, Conversions API',links:[['/webanalitika-meres/','GA4 és Tag Manager'],['/szolgaltatasok/#analitika','Server-side mérés, Consent Mode']]},
+ {id:'automatizacio',number:'05',title:'Automatizáció',short:'Make.com, CRM, API, AI-folyamatok',links:[['/automatizalas/','Üzleti automatizálás'],['/ai-chatbot-keszites/','AI-chatbot készítés']]},
+ {id:'teljesitmeny-infrastruktura',number:'06',title:'Teljesítmény',short:'Sebesség, Cloudflare, DNS, mentés',links:[['/szolgaltatasok/#teljesitmeny-infrastruktura','Core Web Vitals és gyorsítás'],['/email-szerver-uzemeltetes/','E-mail-szerverek és DNS']]},
+] as const;
