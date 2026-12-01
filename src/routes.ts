@@ -39,7 +39,7 @@ export const serviceLinks = [
 export function normalizePath(path:string){return path==='/'?'/':path.replace(/\/+$/,'')+'/';}
 export function isServicePath(path:string){return serviceLinks.some(item=>item.path===normalizePath(path));}
 export const sectionPages = [
- { path:'/szolgaltatasok/', id:'szolgaltatasok', label:'Szolgáltatások', title:'Szolgáltatások: weboldal, SEO és GEO, hirdetés, mérés | vizitor.hu', description:'Weboldalkészítés 99 990 Ft-tól, SEO és GEO, Google és Meta hirdetéskezelés, GA4-mérés, automatizáció és üzemeltetés. 6 terület, 48 szolgáltatás egy fejlesztőtől.' },
+ { path:'/szolgaltatasok/', id:'szolgaltatasok', label:'Szolgáltatások', title:'Szolgáltatások: weboldal, SEO és GEO, hirdetés, mérés | vizitor.hu', description:'Weboldalkészítés 99 990 Ft-tól, SEO és GEO, Google és Meta hirdetéskezelés, GA4-mérés, automatizáció és üzemeltetés. 6 terület, 48 szolgáltatás, modern eszközökkel.' },
  { path:'/igy-dolgozom/', id:'folyamat', label:'Így dolgozom', title:'Így dolgozom | vizitor.hu', description:'A felépítéstől a dizájnon át az élesítésig: így készül a weboldalad a Vizitorral. Közvetlen egyeztetés, előre rögzített díj, határidő és visszajelzési pontok.' },
  { path:'/arak/', id:'csomagok', label:'Csomagok és árak', title:'Csomagok és árak | vizitor.hu', description:'Weboldalkészítés egyszeri díjjal, marketing és karbantartás havidíjjal. Hasonlítsd össze a Vizitor csomagjait és a 20% éves előrefizetési kedvezményt.' },
  { path:'/gyakori-kerdesek/', id:'kerdesek', label:'Gyakori kérdések', title:'Gyakori kérdések | vizitor.hu', description:'Mi kell az induláshoz, hogyan zajlik a közös munka, és mit tartalmaznak a díjak? Válaszok a Vizitor weboldalkészítési, marketing- és karbantartási kérdéseire.' },

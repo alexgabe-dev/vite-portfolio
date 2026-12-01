@@ -37,39 +37,8 @@ function useActiveArea() {
   return { active, rail };
 }
 
-function Orbit() {
-  return <div className="hub-orbit" aria-hidden="true">
-    <div className="hub-orbit-glow" />
-    <svg className="hub-orbit-rings" viewBox="0 0 400 400" fill="none"><circle cx="200" cy="200" r="150" stroke="currentColor" strokeDasharray="2 7" /><circle cx="200" cy="200" r="98" stroke="currentColor" opacity=".55" /><circle className="hub-orbit-trace" cx="200" cy="200" r="150" stroke="#ff5c35" strokeWidth="1.5" pathLength="100" strokeDasharray="14 86" /></svg>
-    <div className="hub-orbit-core"><span>vizitor</span><small>{countServices()} szolgáltatás</small></div>
-    <span className="hub-chip hub-chip-a"><i />SEO + GEO</span><span className="hub-chip hub-chip-b"><i />GA4 · Tag Manager</span><span className="hub-chip hub-chip-c"><i />Core Web Vitals</span>
-    <ul className="hub-orbit-track">{hubAreas.map((area, index) => <li key={area.id} style={{ '--i': index } as CSSProperties}><span><ServiceGlyph name={area.icon} size={30} /></span></li>)}</ul>
-  </div>;
-}
-
-/** Pointer-following light on cards (mouse only); one delegated listener, no re-renders. */
-function useSpotlight() {
-  useEffect(() => {
-    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const move = (event: PointerEvent) => {
-      const card = (event.target as Element | null)?.closest<HTMLElement>('.hub-item,.hub-bento-card,.hub-package-grid>li');
-      if (!card) return;
-      const box = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${event.clientX - box.left}px`);
-      card.style.setProperty('--my', `${event.clientY - box.top}px`);
-    };
-    document.addEventListener('pointermove', move, { passive: true });
-    return () => document.removeEventListener('pointermove', move);
-  }, []);
-}
-
-function PaperArt() {
-  return <svg className="hub-paper-art" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#ff5c35" strokeWidth="1.3"><path d="M1510 120C1340 90 1250 230 1330 330C1410 430 1300 560 1150 520" opacity=".22"/><path d="M1530 145C1360 115 1270 255 1350 355C1430 455 1320 585 1170 545" opacity=".1"/><path d="M-80 640C60 560 170 650 120 760C70 870 220 950 340 880" opacity=".18"/></g><circle cx="1330" cy="330" r="120" stroke="#ff5c35" opacity=".08"/><rect x="1180" y="80" width="18" height="18" rx="4" transform="rotate(24 1180 80)" fill="#ff5c35" opacity=".16"/><path d="M96 180v14m-7-7h14M1250 720v14m-7-7h14" stroke="#ff5c35" strokeWidth="1.4" opacity=".45"/></svg>;
-}
-
 export function ServicesHub() {
   const { active, rail } = useActiveArea();
-  useSpotlight();
   const web = categories.find(item => item.id === 'web')!;
   return <main id="main" className="hub-page">
     <section className="hub-hero" id="szolgaltatasok" aria-labelledby="hub-title">
@@ -78,9 +47,9 @@ export function ServicesHub() {
         <div className="hub-hero-grid">
           <div className="hub-hero-copy">
             <p className="eyebrow hub-eyebrow"><i aria-hidden="true" />vizitor · Szolgáltatások</p>
-            <h1 id="hub-title">Szolgáltatások.<br /><span>Weboldal, SEO, hirdetés és mérés egy kézben.</span></h1>
-            <p className="hub-lead">A vizitor Gábor Sándor budapesti webfejlesztő szolgáltatása. Weboldalt, webshopot és webalkalmazást készít, keresőoptimalizálást (SEO és GEO), Google- és Meta-hirdetéskezelést, GA4-mérést, automatizálást és üzemeltetést vállal magyar vállalkozásoknak, országosan.</p>
-            <div className="hub-hero-actions"><a className="button orange" href="/kapcsolat/" onClick={event => remember(event, 'Weboldal')}>Ajánlatot kérek<span className="button-spark" aria-hidden="true">✳</span></a><a className="text-link" href="#webfejlesztes">Szolgáltatások áttekintése</a></div>
+            <h1 id="hub-title">Szolgáltatások.<br /><span>Modern weboldal, SEO, hirdetés és mérés, egymásra hangolva.</span></h1>
+            <p className="hub-lead">A vizitor modern technológiával épít gyors weboldalt, webshopot és webalkalmazást, és a növekedéshez szükséges rendszert is mellé teszi: keresőoptimalizálást (SEO és GEO), Google- és Meta-hirdetéskezelést, GA4-mérést, automatizálást és üzemeltetést, magyar vállalkozásoknak, országosan.</p>
+            <div className="hub-hero-actions"><a className="button orange" href="/kapcsolat/" onClick={event => remember(event, 'Weboldal')}>Ajánlatot kérek<span className="button-spark" aria-hidden="true">✳</span></a><a className="text-link" href="/arak/">Csomagok és árak</a></div>
             <dl className="hub-facts">
               <div><dt>Szakterület</dt><dd>{hubAreas.length}</dd></div>
               <div><dt>Szolgáltatás</dt><dd>{countServices()}</dd></div>
@@ -88,17 +57,20 @@ export function ServicesHub() {
               <div><dt>Tapasztalat</dt><dd>4+<small> év</small></dd></div>
             </dl>
           </div>
-          <Orbit />
+          <nav className="hub-index" aria-label="Szolgáltatási területek">
+            <p className="hub-index-label">Tartalom</p>
+            <ol>{hubAreas.map(area => <li key={area.id}><a href={'#' + area.id}>
+              <span className="hub-index-number">{area.number}</span>
+              <span className="hub-index-title">{area.title.replace(' (SEO & GEO)', '')}<small>{area.short}</small></span>
+              <span className="hub-index-price">{area.price ? <>{money(area.price.value)} {area.price.suffix}</> : 'Egyedi ajánlat'}</span>
+              <span className="hub-index-arrow" aria-hidden="true"><ServiceGlyph name="arrow" size={18} /></span>
+            </a></li>)}</ol>
+          </nav>
         </div>
       </div>
     </section>
 
     <div className="hub-paper">
-      <section className="wrap hub-overview" aria-labelledby="hub-overview-title"><PaperArt />
-        <div className="hub-section-head"><p className="eyebrow">Áttekintés</p><h2 id="hub-overview-title">Hat terület. Egy felelős.</h2><p>Válaszd ki, miben segítsek, vagy kérj egy közös csomagot: a weboldal, a mérés és a hirdetés akkor működik a legjobban, ha összhangban van.</p></div>
-        <ul className="hub-bento">{hubAreas.map(area => <li key={area.id} data-reveal><a href={'#' + area.id} className="hub-bento-card"><span className="hub-bento-top"><span className="hub-bento-number">{area.number}</span><Icon name="arrow-down" /></span><ServiceGlyph name={area.icon} size={44} className="hub-bento-icon" /><strong>{area.title}</strong><span className="hub-bento-short">{area.short}</span><span className="hub-bento-meta">{area.items.length} szolgáltatás{area.price ? <> · <b>{money(area.price.value)} {area.price.suffix}</b></> : ' · egyedi ajánlat'}</span></a></li>)}</ul>
-      </section>
-
       <div className="hub-rail-shell"><div className="wrap"><nav className="hub-rail" aria-label="Szolgáltatási területek" ref={rail}>{hubAreas.map(area => <a key={area.id} href={'#' + area.id} data-area={area.id} aria-current={active === area.id ? 'location' : undefined}><span>{area.number}</span>{area.title.replace(' (SEO & GEO)', '')}</a>)}</nav></div></div>
 
       {hubAreas.map(area => <section key={area.id} id={area.id} className="hub-area wrap" aria-labelledby={area.id + '-title'}>
@@ -138,7 +110,7 @@ export function ServicesHub() {
 
     <section className="hub-stack" aria-labelledby="hub-stack-title">
       <div className="wrap">
-        <div className="hub-section-head is-dark"><p className="eyebrow">Tech stack</p><h2 id="hub-stack-title">Bevált eszközök, a feladathoz választva.</h2><p>Nem a divatos technológiából indulok, hanem abból, hogy mit kell tudnia az oldalnak, és ki fogja szerkeszteni.</p></div>
+        <div className="hub-section-head is-dark"><p className="eyebrow">Tech stack</p><h2 id="hub-stack-title">Modern eszközök, a feladathoz választva.</h2><p>Előre renderelt, gyors frontend, könnyen szerkeszthető tartalomkezelő, szerveroldali mérés és AI-alapú automatizáció. Minden projekt azt a technológiát kapja, amely a sebességet, a kereshetőséget és a bővíthetőséget a legjobban szolgálja.</p></div>
         <div className="hub-stack-groups">{techGroups.map(group => <div key={group.title} className="hub-stack-group" data-reveal><h3>{group.title}</h3><ul>{group.items.map(item => { const icon = techIcons[item.key]; return <li key={item.key} style={{ '--brand': onDark(icon.hex) } as CSSProperties}><svg viewBox="0 0 24 24" role="img" aria-label={item.label} focusable="false"><path d={icon.path} fill="currentColor" /></svg><span>{item.label}</span></li>; })}</ul></div>)}</div>
       </div>
     </section>
