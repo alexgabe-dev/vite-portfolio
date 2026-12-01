@@ -60,7 +60,7 @@ async function checkPages(directory) {
    assert.ok(page.indexOf("gtag('consent','default'") >= 0, name + ': missing default');
    assert.ok(page.indexOf("gtag('consent','default'") < page.indexOf('type="module"'), name + ': late default');
    assert.ok(page.includes('Sütibeállítások'), name + ': missing settings');
-   assert.ok(!/<script[^>]+src=["'][^"']*(googletagmanager|google-analytics|cookieyes|clarity\.ms)/i.test(page), name + ': ungated tag');
+   assert.ok(!/<script[^>]+src=["'][^"']*(googletagmanager|google-analytics|cookieyes|clarity\.ms|connect\.facebook\.net)/i.test(page), name + ': ungated tag');
   }
  }
 }
@@ -79,6 +79,24 @@ bothManager.save(true, true); assert.equal(both.scripts.length, 2); bothManager.
 const privateUrl = fake(); privateUrl.win.location.href = 'https://vizitor.hu/kapcsolat/?email=visitor@example.com';
 createConsentManager(privateUrl.win, withClarity).save(false, true); assert.equal(privateUrl.scripts.length, 0);
 assert.equal(parseConsent(record(true), consentRevision(withClarity)), null);
+const metaConfig = { ...withClarity, metaPixelId: '123456789012345' };
+const meta = fake(record(true, Date.now(), consentRevision(withClarity)));
+const metaManager = createConsentManager(meta.win, metaConfig);
+assert.equal(metaManager.getChoice(), null);
+assert.equal(meta.scripts.length, 0);
+metaManager.save(false, false, true);
+assert.deepEqual(meta.scripts.map(script => script.src), ['https://connect.facebook.net/en_US/fbevents.js']);
+assert.ok(metaManager.metaLeadAllowed());
+metaManager.trackMetaLead('vz_' + 'a'.repeat(32));
+assert.deepEqual([...meta.win.fbq.queue.at(-1)], ['trackSingle', metaConfig.metaPixelId, 'Lead', {}, { eventID: 'vz_' + 'a'.repeat(32) }]);
+metaManager.save(false, false, false);
+assert.equal(meta.win.reloads, 1);
+assert.deepEqual([...meta.win.fbq.queue.at(-1)], ['consent', 'revoke']);
+assert.equal(metaManager.metaLeadAllowed(), false);
+const privateMeta = fake();
+privateMeta.win.location.href = 'https://vizitor.hu/kapcsolat/?email=visitor@example.com';
+createConsentManager(privateMeta.win, metaConfig).save(false, false, true);
+assert.equal(privateMeta.scripts.length, 0);
 
 assert.ok(html.indexOf("gtag('consent','default'") < html.indexOf('type="module"'));
 assert.ok(!/<script[^>]+src=["'][^"']*(googletagmanager|google-analytics|cookieyes|clarity\.ms)/i.test(html));

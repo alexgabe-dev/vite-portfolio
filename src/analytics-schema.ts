@@ -81,17 +81,19 @@ export const serviceIds: Record<string, string> = {
 };
 
 // Clarity records the browser URL itself: exclude unknown routes and arbitrary URL data.
-export function canRecordPage(href: string, referrer = '') {
+export function canRecordPage(href: string, referrer = '', allowMetaClickId = false) {
  try {
   const url = new URL(href);
   if (!isKnownPage(normalizePath(url.pathname)) || url.hash) return false;
   const clean = new URL(safePageContext(href, '', '').page_location);
   for (const [key, value] of url.searchParams) {
-   if (url.searchParams.getAll(key).length !== 1 || clean.searchParams.get(key) !== value) return false;
+   if (url.searchParams.getAll(key).length !== 1) return false;
+   if (allowMetaClickId && key === 'fbclid' && /^[A-Za-z0-9_-]{1,256}$/.test(value)) continue;
+   if (clean.searchParams.get(key) !== value) return false;
   }
   if (referrer) {
    const source = new URL(referrer);
-   if (source.origin === url.origin) { if (!canRecordPage(referrer)) return false; }
+   if (source.origin === url.origin) { if (!canRecordPage(referrer, '', allowMetaClickId)) return false; }
    else if (source.pathname !== '/' || source.search || source.hash) return false;
   }
   return true;
