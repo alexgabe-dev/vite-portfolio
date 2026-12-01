@@ -9,7 +9,7 @@ const url = (n: number) => (category ? categoryUrl(category, n) : listUrl(n));
 const path = url(page);
 const intro = category?.description || 'Weboldalak, SEO, webanalitika és AI. Gyakorlati útmutatók, konkrét példák és mérések.';
 const pageSuffix = page > 1 ? ` – ${page}. oldal` : '';
-const title = category ? `${category.name}${pageSuffix} | Vizitor blog` : `Blog${pageSuffix} – weboldal, SEO, marketing | Vizitor`;
+const title = category ? `${category.name}${pageSuffix} – blog | vizitor.hu` : `Blog${pageSuffix}: weboldal, SEO, marketing | vizitor.hu`;
 // Each category page needs its own description, even when the editor left it empty.
 const description = (category ? (category.description || `${category.name}: gyakorlati írások a Vizitor blogján weboldalakról, marketingről és működésről, vállalkozásoknak.`) : intro).slice(0, 160);
 const index = !category || total >= CATEGORY_INDEX_MIN;
