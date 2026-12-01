@@ -119,7 +119,7 @@ export const hubAreas: HubArea[] = [
     summary: 'A lassú oldal ügyfelet és Google-helyezést is veszít. A vizitor Core Web Vitals-optimalizálást, szerver- és CDN-beállítást, domain- és DNS-kezelést, valamint mentést és monitorozást vállal. Céges levelezés beállítását és üzemeltetését is.',
     outcome: 'Zöld Lighthouse-értékek, gyors betöltés mobilon is.',
     icon: 'area-performance', inquiry: 'Karbantartás',
-    price: { value: 9990, suffix: 'Ft/hó-tól', href: '/weboldal-karbantartas/' },
+    price: { value: 24990, suffix: 'Ft/hó-tól', href: '/weboldal-karbantartas/' },
     links: [{ href: '/weboldal-karbantartas/', label: 'Weboldal-karbantartás' }, { href: '/email-szerver-uzemeltetes/', label: 'E-mail-szerverek' }],
     items: [
       { name: 'Weboldal-gyorsítás', icon: 'bolt', text: 'Képtömörítés, kódbontás, gyorsítótárazás és felesleges szkriptek eltávolítása a mérhetően gyorsabb betöltésért.' },
