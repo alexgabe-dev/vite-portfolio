@@ -4,7 +4,7 @@ A részletes mérési terv és az új Clarity-integráció: [ANALYTICS.md](ANALY
 
 Saját, első fél által kiszolgált felület, új külső függőség nélkül. Basic consent mode: Google-hálózati kérés sincs az engedélyezés előtt. Azonosító: `G-6XTDE9Y48B`, a tulajdonostól; Clarity: `zi62e7q2g4`, külön engedéllyel. Konfiguráció: `src/consent-config.ts`.
 
-A megadott `GTM-KGN8CMBL` konténer 2026-11-23-án lekért, publikált 7-es verziója CookieYes sablont és Conversion Linkert tartalmazott, GA4-mérőkódot nem. Ezért ezt a konténert nem töltjük be: az új saját banner ütközne a régivel, és egy opcionális szolgáltatás is indulna. A GA4 közvetlenül töltődik be; nincs dupla mérés vagy rejtett noscript-iframe.
+A `GTM-KGN8CMBL` konténer 8-as verziója a GA4-címkéket tartalmazza. A webhely csak az analitikai engedély után tölti be a konténert, iframe nélkül. A GA4-címkék analitikai engedélyt igényelnek. A saját banner kezeli a hozzájárulást és a Clarity külön engedélyét.
 
 ## Állapotok és adatkezelés
 
