@@ -1,0 +1,19 @@
+.vizitor-cms-logo {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.vizitor-cms-logo img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+[data-theme='light'] .vizitor-cms-logo {
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: #111315;
+}
