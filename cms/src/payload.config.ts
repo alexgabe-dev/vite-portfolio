@@ -30,6 +30,7 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
+    components: { graphics: { Logo: '/components/VizitorLogo' } },
     meta: { titleSuffix: ' · Vizitor CMS', robots: 'noindex, nofollow' },
   },
   i18n: { supportedLanguages: { hu, en }, fallbackLanguage: 'hu' },
