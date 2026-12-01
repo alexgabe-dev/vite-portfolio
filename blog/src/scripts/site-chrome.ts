@@ -107,14 +107,13 @@ function closeSettings() {
   if (!dialog) return; dialog.close(); document.body.style.overflow = '';
   if (opener?.isConnected) opener.focus({ preventScroll: true });
 }
-const [reject, accept] = banner ? [...banner.querySelectorAll<HTMLButtonElement>('.consent-actions button')] : [];
-reject?.addEventListener('click', () => save(false));
-accept?.addEventListener('click', () => save(true));
-$<HTMLButtonElement>('.consent-customize')?.addEventListener('click', e => openSettings(e.currentTarget as HTMLElement));
+banner?.querySelector<HTMLButtonElement>('.consent-reject')?.addEventListener('click', () => save(false));
+banner?.querySelector<HTMLButtonElement>('.consent-accept')?.addEventListener('click', () => save(manager.hasAnalytics));
+banner?.querySelector<HTMLButtonElement>('.consent-icon-button')?.addEventListener('click', e => openSettings(e.currentTarget as HTMLElement));
 if (dialog) {
   const [dReject, dAccept] = [...dialog.querySelectorAll<HTMLButtonElement>('.consent-dialog-bottom .consent-actions button')];
   dReject?.addEventListener('click', () => save(false));
-  dAccept?.addEventListener('click', () => save(true));
+  dAccept?.addEventListener('click', () => save(manager.hasAnalytics));
   $('.consent-save', dialog)?.addEventListener('click', () => save(Boolean(analyticsBox?.checked), Boolean(experienceBox?.checked)));
   $('.consent-close', dialog)?.addEventListener('click', closeSettings);
   dialog.addEventListener('cancel', e => { e.preventDefault(); closeSettings(); });

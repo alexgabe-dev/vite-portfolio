@@ -5,7 +5,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 await mkdir('.cache', { recursive: true });
 await build({ entryPoints: ['src/consent.ts'], outfile: '.cache/check-consent-module.mjs', bundle: true, platform: 'node', format: 'esm' });
 const { CONSENT_KEY, CONSENT_MAX_AGE, parseConsent, consentSignals, consentRevision, createConsentManager } = await import(pathToFileURL(process.cwd() + '/.cache/check-consent-module.mjs'));
-const config = { analyticsId: 'G-6XTDE9Y48B' };
+const config = { analyticsId: 'G-6XTDE9Y48B', gtmId: 'GTM-KGN8CMBL' };
 const revision = consentRevision(config);
 const record = (analytics, savedAt = Date.now(), version = revision) => JSON.stringify({ analytics, experience: false, savedAt, revision: version });
 function fake(raw = null, storageFails = false) {
@@ -31,8 +31,12 @@ for(const name of ['cookieyes-consent','_gcl_au','_fbp']) assert.ok(fresh.cookie
 assert.deepEqual([...fresh.win.dataLayer[0]].slice(0, 2), ['consent', 'default']);
 assert.deepEqual(fresh.win.dataLayer[0][2], consentSignals(false));
 manager.save(false); assert.equal(fresh.scripts.length, 0); assert.equal(JSON.parse(fresh.store.get(CONSENT_KEY)).analytics, false);
-manager.save(true); assert.equal(fresh.scripts.length, 1); assert.equal(fresh.scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-6XTDE9Y48B');
-assert.equal(fresh.win.dataLayer.find(args => args[0] === 'config')[2].allow_google_signals, false);
+manager.save(true); assert.equal(fresh.scripts.length, 1); assert.equal(fresh.scripts[0].src, 'https://www.googletagmanager.com/gtm.js?id=GTM-KGN8CMBL');
+assert.ok(!fresh.win.dataLayer.some(command => command[0] === 'config'));
+const layerEvents = fresh.win.dataLayer.filter(entry => entry.event);
+assert.deepEqual(layerEvents.map(entry => entry.event), ['gtm.js', 'vizitor_analytics']);
+assert.equal(layerEvents[1].vizitor_event, 'page_view');
+assert.equal(layerEvents[1].vizitor_params.page_location, fresh.win.location.href);
 manager.save(true); assert.equal(fresh.scripts.length, 1);
 for (const command of fresh.win.dataLayer.filter(args => args[0] === 'consent')) {
  for (const name of ['ad_storage', 'ad_user_data', 'ad_personalization']) assert.equal(command[2][name], 'denied');
