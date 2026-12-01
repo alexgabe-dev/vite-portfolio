@@ -2,7 +2,7 @@ import { safePageContext, canRecordPage } from './analytics-schema';
 export const CONSENT_KEY = 'vizitor.consent.v1';
 export const CONSENT_MAX_AGE = 180 * 24 * 60 * 60 * 1000;
 export type ConsentChoice = { analytics: boolean; experience: boolean; savedAt: number; revision: string };
-export type ConsentConfig = { analyticsId?: string; clarityId?: string };
+export type ConsentConfig = { analyticsId?: string; gtmId?: string; clarityId?: string };
 type ConsentWindow = Window & typeof globalThis & {
  dataLayer?: unknown[];
  gtag?: (...args: unknown[]) => void;
@@ -24,6 +24,8 @@ export function consentSignals(analytics: boolean) {
 }
 export function createConsentManager(win: ConsentWindow, config: ConsentConfig) {
  const analyticsId = /^G-[A-Z0-9]+$/.test(config.analyticsId || '') ? config.analyticsId! : '';
+ const gtmId = /^GTM-[A-Z0-9]+$/.test(config.gtmId || '') ? config.gtmId! : '';
+ const hasAnalytics = Boolean(analyticsId && gtmId);
  const clarityId = /^[a-z0-9]{5,30}$/.test(config.clarityId || '') ? config.clarityId! : '';
  const revision = consentRevision({ analyticsId, clarityId });
  const read = () => {
@@ -76,28 +78,28 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
   // Retired CookieYes / marketing identifiers must not revive an older advertising grant.
   clearCookies(/^(cookieyes-consent|_gcl_[a-z]+|_fbp|_fbc)$/);
   applyClarity();
-  const allowed = Boolean(analyticsId && choice?.analytics);
+  const allowed = Boolean(hasAnalytics && choice?.analytics);
   if (analyticsId) (win as unknown as Record<string, unknown>)['ga-disable-' + analyticsId] = !allowed;
   win.gtag!('consent', 'update', consentSignals(allowed));
   if (!allowed) { clearAnalyticsCookies(); return; }
   if (loaded) return;
   loaded = true;
-  win.gtag!('js', new Date());
   // These privacy choices remain disabled even when Analytics is accepted.
   win.gtag!('set', 'ads_data_redaction', true);
   win.gtag!('set', 'url_passthrough', false);
   const context = safePageContext(win.location.href, win.document.referrer, win.document.title);
   win.gtag!('set', { page_location: context.page_location, page_referrer: context.page_referrer });
-  win.gtag!('config', analyticsId, { ...context, allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 15552000, cookie_update: false });
+  win.dataLayer!.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  win.dataLayer!.push({ event: 'vizitor_analytics', vizitor_event: 'page_view', vizitor_params: context });
   const script = win.document.createElement('script');
   script.async = true;
-  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + analyticsId;
+  script.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
   script.dataset.vizitorAnalytics = '';
   win.document.head.appendChild(script);
  }
  function save(analytics: boolean, experience = false) {
   const revoke = (loaded && !analytics) || (clarityLoaded && !experience);
-  choice = { analytics: Boolean(analyticsId && analytics), experience: Boolean(clarityId && experience), savedAt: Date.now(), revision };
+  choice = { analytics: Boolean(hasAnalytics && analytics), experience: Boolean(clarityId && experience), savedAt: Date.now(), revision };
   let persisted = true;
   try { win.localStorage.setItem(CONSENT_KEY, JSON.stringify(choice)); } catch {
    persisted = false;
@@ -129,7 +131,7 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
  apply();
  return {
   getChoice: () => choice,
-  hasAnalytics: Boolean(analyticsId),
+  hasAnalytics,
   hasExperience: Boolean(clarityId),
   save,
   openSettings: () => win.dispatchEvent(new win.Event('vizitor:consent-open')),

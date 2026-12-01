@@ -16,15 +16,14 @@ export function track(name: AnalyticsEvent, params: EventParams = {}) {
  const clean = cleanEvent(name, params);
  if (!clean) return false;
  const context = safePageContext(location.href, document.referrer, document.title);
- const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
- if (!gtag) return false;
  if (recording && ['generate_lead', 'inquiry_submit', 'package_select', 'contact_click'].includes(name)) {
   (window as unknown as { clarity?: (...args: unknown[]) => void }).clarity?.('event', name);
  }
  if (!analytics) return recording;
- gtag('event', name, { ...clean, ...context, send_to: consentConfig.analyticsId });
- // Only sanitized metadata is exposed to the local funnel observer.
- (window as unknown as { dataLayer: unknown[] }).dataLayer.push({ event: 'vizitor_analytics', vizitor_event: name, vizitor_params: { ...clean, ...context } });
+ const { dataLayer } = window as unknown as { dataLayer: unknown[] };
+ // GTM merges nested data-layer objects. Clear the last event's parameters first.
+ dataLayer.push({ vizitor_params: null });
+ dataLayer.push({ event: 'vizitor_analytics', vizitor_event: name, vizitor_params: { ...clean, ...context } });
  window.dispatchEvent(new CustomEvent('vizitor:analytics-event', { detail: { name, params: clean } }));
  return true;
 }

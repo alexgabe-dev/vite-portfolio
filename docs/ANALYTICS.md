@@ -2,9 +2,9 @@
 
 ## Bekötött szolgáltatók
 
-- GA4: `G-6XTDE9Y48B`. Saját, hozzájárulás után induló `gtag.js`. Consent Mode v2 basic. Hirdetési engedélyek és Google Signals kikapcsolva.
+- GA4: `G-6XTDE9Y48B`. A saját sütibanner analitikai engedélye után indul a `GTM-KGN8CMBL` webkonténer. Consent Mode v2 basic. Hirdetési engedélyek és Google Signals kikapcsolva.
 - Microsoft Clarity: `zi62e7q2g4`, egyetlen betöltő. Külön „Hőtérkép és visszajátszás” engedély, `consentv2` API: `analytics_Storage: granted`, `ad_Storage: denied`. Elutasítva nincs mérőkód, cookieless felvétel sem.
-- GTM: `GTM-KGN8CMBL` későbbi integrációhoz. A publikált konténerben CookieYes + Conversion Linker szerepel, ezért jelenleg NEM töltjük be. A mostani megoldás nem módosítja a GTM-fiókot. Előbb a régi CMP és a nem szükséges marketingcímkék eltávolítása/consent-ellenőrzése kell.
+- GTM: `GTM-KGN8CMBL`, 8-as verzió. A Google-címke és a GA4-eseménycímkék `analytics_storage` engedélyt igényelnek. A régi CookieYes és Conversion Linker címke kikerült az éles verzióból.
 - Meta Pixel / Google Ads: nincs megadott azonosító és konverziós címke, ezért nincs bekötve vagy kitalált ID.
 
 ## Események
@@ -59,7 +59,7 @@ Minden saját GA4-eseményhez egyetlen, csak engedély után létrejövő adatr�
 { event: 'vizitor_analytics', vizitor_event: 'package_select', vizitor_params: { /* csak tisztított, engedélyezett paraméterek */ } }
 ```
 
-A GTM-ben később Custom Event trigger: `vizitor_analytics`, Data Layer Variable v2: `vizitor_event`, további DLV-k: `vizitor_params.package_id` stb. GA4-küldésből vagy a jelenlegi közvetlen kód, vagy a GTM-címke működjön; mindkettőt egyszerre bekapcsolni duplázás. A GTM betöltése és a címkék consent-beállítása is külön ellenőrizendő; egy konténerazonosító önmagában nem biztosítja a többi címke megfelelőségét.
+A GTM-ben a `vizitor_analytics` egyéni esemény és a `vizitor_event` értéke választja ki a megfelelő GA4-címkét. A `vizitor_params.*` változók adják át az adott esemény engedélyezett paramétereit. A Google-címke automatikus oldalmegtekintése ki van kapcsolva, az oldalmegtekintést a webhely egy külön `page_view` adatréteg-eseménnyel küldi. A Clarity saját engedéllyel és a sütibannerből indul.
 
 ## Tesztelés
 
