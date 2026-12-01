@@ -23,7 +23,7 @@ export const hubAreas: HubArea[] = [
   {
     id: 'webfejlesztes', number: '01', title: 'Webfejlesztés', short: 'Weboldalak, webshopok, webalkalmazások',
     tagline: 'Gyors, mobilra tervezett weboldalak, amelyek ügyfelet hoznak.',
-    summary: 'A vizitor egyedi céges weboldalakat, landing oldalakat, webshopokat és webalkalmazásokat tervez és fejleszt magyar vállalkozásoknak. WordPress, Elementor vagy egyedi React- és Next.js-fejlesztés, a feladathoz választva. A tervezéstől az élesítésig ugyanazzal a fejlesztővel egyeztetsz.',
+    summary: 'A vizitor egyedi céges weboldalakat, landing oldalakat, webshopokat és webalkalmazásokat tervez és fejleszt magyar vállalkozásoknak. WordPress, Elementor vagy egyedi React- és Next.js-fejlesztés, a feladathoz választva. Modern, komponensalapú felépítés, amely később gond nélkül bővíthető.',
     outcome: 'Átlátható felépítés, gyors betöltés, mérhető ajánlatkérések.',
     icon: 'area-web', inquiry: 'Weboldal',
     price: { value: 99990, suffix: 'Ft-tól', href: '/weboldalkeszites/' },
@@ -138,7 +138,7 @@ export const hubFaq: [string, string][] = [
   ['Mennyibe kerül egy weboldal a vizitornál?', 'Egy landing oldal 99 990 Ft-tól, egy többoldalas céges weboldal 199 990 Ft-tól, egy WooCommerce-webshop 349 990 Ft-tól készül. A pontos díjat az egyeztetés után írásos ajánlat rögzíti, és havi részletekben is fizethető.'],
   ['Mi a különbség a SEO és a GEO között?', 'A SEO a hagyományos Google-találati listában javítja a helyezést. A GEO (generatív keresőoptimalizálás) azt segíti, hogy a ChatGPT, a Google AI Overviews vagy a Perplexity a te oldaladat idézze és ajánlja. A kettő ugyanarra épül: gyors, jól strukturált, tényszerű tartalomra.'],
   ['Csak egy szolgáltatást is kérhetek?', 'Igen. Mindegyik terület külön is megrendelhető, de ha a weboldal, a mérés és a hirdetés egy kézben van, gyorsabb a hibakeresés és pontosabb a riport.'],
-  ['Kivel fogok dolgozni?', 'Közvetlenül Gábor Sándorral, aki több mint 4 éve fejleszt weboldalakat. Nincs projektmenedzser vagy alvállalkozói lánc: aki egyeztet veled, az építi meg a megoldást.'],
+  ['Milyen modern megoldásokkal dolgoztok?', 'Gyors betöltésre optimalizált, előre renderelt oldalakkal (Next.js, Astro), szerveroldali méréssel és Consent Mode v2-vel, AI-keresőkre is felkészített tartalommal (GEO), valamint Make.com-, n8n- és AI-alapú automatizációkkal. A cél minden esetben a mérhető üzleti eredmény.'],
   ['Milyen technológiával készül a weboldalam?', 'A feladattól függ. Szerkeszthető céges oldalhoz és webshophoz többnyire WordPress, Elementor és WooCommerce, egyedi alkalmazáshoz vagy kiemelten gyors oldalhoz React, Next.js vagy Astro. Az ajánlatban leírom, miért az adott megoldás.'],
   ['Országosan is vállalsz munkát?', 'Igen. A vizitor budapesti, de az egyeztetés online zajlik, így az ország bármely pontjáról, illetve külföldön működő magyar vállalkozásoknak is dolgozom.'],
 ];
