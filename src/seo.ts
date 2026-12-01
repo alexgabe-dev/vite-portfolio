@@ -1,4 +1,4 @@
-import { organizationProfiles } from './content/organization-profiles';
+import { organizationId, organizationNode } from './content/organization';
 import { categories } from './content/packages';
 import { services } from './content/services';
 import { projects } from './content/projects';
@@ -6,8 +6,6 @@ import { hubAreas, hubFaq } from './content/services-hub';
 import { canonicalRoutes, normalizePath, sectionPages } from './routes';
 export { canonicalRoutes } from './routes';
 export const siteOrigin='https://vizitor.hu';
-const organizationId=siteOrigin+'/#vizitor';
-const founderId=siteOrigin+'/#gabor-sandor';
 function offerCatalog(categoryId:string,planNames:string[]=[]){
  const category=categories.find(item=>item.id===categoryId)!;
  return {'@type':'OfferCatalog',name:category.label+' csomagok',itemListElement:category.plans.filter(plan=>!planNames.length||planNames.includes(plan.name)).map(plan=>({
@@ -35,8 +33,7 @@ export function pageMetadata(input:string,socialOrigin=siteOrigin){
  ]:[];
  return {title,description,url,canonical:notFound?null:url,image,imageAlt:'Vizitor — Weboldal. Rád tervezve. Weboldal, marketing és karbantartás.',notFound,breadcrumbLabel,schema:{
   '@context':'https://schema.org','@graph':[
-   {'@type':'Organization','@id':organizationId,name:'vizitor',alternateName:'vizitor.hu',legalName:'Gábor Sándor egyéni vállalkozó',taxID:'90834965-1-41',address:{'@type':'PostalAddress',streetAddress:'Pannónia utca 14. 4. em. 4.',postalCode:'1136',addressLocality:'Budapest',addressCountry:'HU'},url:siteOrigin+'/',logo:{'@type':'ImageObject',url:siteOrigin+'/vizitor-logo-orange.svg',width:328,height:103},email:'info@vizitor.hu',telephone:'+36205180921',description:'Weboldalkészítés, egyedi fejlesztések, AI-chatbotok, automatizálás, webanalitika, hirdetéskezelés, webkarbantartás és e-mail-rendszerek.',founder:{'@id':founderId},knowsAbout:['Weboldalkészítés','Webshopfejlesztés','WordPress','Next.js','Keresőoptimalizálás (SEO)','Generatív keresőoptimalizálás (GEO)','Google Ads','Meta Ads','Google Analytics 4','Google Tag Manager','Konverziómérés','Üzleti automatizáció','Core Web Vitals'],areaServed:{'@type':'Country',name:'Magyarország'},...(hub?{hasOfferCatalog:{'@id':siteOrigin+'/szolgaltatasok/#catalog'}}:{}),sameAs:organizationProfiles,contactPoint:{'@type':'ContactPoint',contactType:'ügyfélkapcsolat',email:'info@vizitor.hu',telephone:'+36205180921',availableLanguage:'hu'}},
-   {'@type':'Person','@id':founderId,name:'Gábor Sándor',jobTitle:'Webfejlesztő',knowsAbout:['Webfejlesztés','React','Next.js','WordPress','SEO','Webanalitika'],worksFor:{'@id':organizationId},url:siteOrigin+'/',sameAs:['https://www.linkedin.com/in/sandor-gabor/','https://github.com/alexgabe-dev']},
+   {...organizationNode,...(hub?{hasOfferCatalog:{'@id':siteOrigin+'/szolgaltatasok/#catalog'}}:{})},
    {'@type':'WebSite','@id':siteOrigin+'/#website',name:'vizitor.hu',alternateName:'vizitor',url:siteOrigin+'/',inLanguage:'hu-HU',publisher:{'@id':organizationId}},
    {'@type':'ImageObject','@id':siteOrigin+'/#social-image',url:image,contentUrl:image,width:1200,height:630,caption:'Vizitor — Weboldal. Marketing. Karbantartás.'},
    {'@type':sectionPage?.id==='kapcsolat'?'ContactPage':archive?'CollectionPage':'WebPage','@id':url+'#webpage',url,name:title,description,inLanguage:'hu-HU',isPartOf:{'@id':siteOrigin+'/#website'},about:{'@id':organizationId},primaryImageOfPage:{'@id':siteOrigin+'/#social-image'},...(!notFound&&route!=='/'?{breadcrumb:{'@id':url+'#breadcrumb'}}:{}),...(service?{mainEntity:{'@id':url+'#service'}}:hub?{mainEntity:{'@id':url+'#catalog'},hasPart:{'@id':url+'#faq'}}:imprint?{mainEntity:{'@id':organizationId}}:archive?{mainEntity:{'@id':url+'#projects'}}:{})},
