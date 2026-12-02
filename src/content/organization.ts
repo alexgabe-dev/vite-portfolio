@@ -24,5 +24,5 @@ export const organizationNode = {
     { '@type': 'Country', name: 'Magyarország' },
   ],
   knowsAbout: ['Weboldalkészítés', 'Webshopfejlesztés', 'WordPress', 'Next.js', 'Keresőoptimalizálás (SEO)', 'Generatív keresőoptimalizálás (GEO)', 'Google Ads', 'Meta Ads', 'Google Analytics 4', 'Google Tag Manager', 'Konverziómérés', 'Üzleti automatizáció', 'Core Web Vitals'],
-  sameAs: organizationProfiles,
+  sameAs: Object.values(organizationProfiles),
 };
