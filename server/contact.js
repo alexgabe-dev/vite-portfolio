@@ -1,6 +1,9 @@
 import { createHmac } from 'node:crypto';
 import { leadEmail, receiptEmail } from './email-templates.js';
 import { sendMetaLead } from './meta-conversions.js';
+import inquiryServices from '../src/content/inquiry-services.json' with { type: 'json' };
+
+const serviceIds = Object.keys(inquiryServices);
 
 const MAX_BYTES = 24000;
 const WINDOW = 15 * 60 * 1000;
@@ -24,9 +27,16 @@ export function validateLead(input) {
     if(typeof value!=='string'||value.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value)) return null;
     result[field]=value.trim();
   }
-  if(!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(result.email)||!result.message) return null;
+  if(!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(result.email)) return null;
+  let categories=[];
+  if(input.services!==undefined) {
+    if(!Array.isArray(input.services)||input.services.length>serviceIds.length||
+      input.services.some(id=>typeof id!=='string'||!Object.hasOwn(inquiryServices,id))) return null;
+    categories=serviceIds.filter(id=>input.services.includes(id)).map(id=>inquiryServices[id]);
+  }
+  if(!categories.length&&!result.message) return null;
   for(const field of ['name','email','service','package']) if(/[\r\n]/.test(result[field])) return null;
-  result.service ||= 'Egyeztetést kérek';
+  result.service=categories.join(', ')||(input.services===undefined?result.service:'')||'Nincs megadva';
   return result;
 }
 
@@ -60,7 +70,7 @@ export async function handleContact(request,{env=process.env,fetchImpl=fetch,now
   try{input=await readBody(request);}catch(error){return json(error.message==='size'?413:400);}
   const lead=validateLead(input);
   if(!lead)return json(400);
-  if(lead._gotcha)return json(200);
+  if(lead._gotcha)return json(200,{discarded:true});
   const key=env.RESEND_API_KEY;
   const from=env.RESEND_FROM_EMAIL||'Vizitor <info@vizitor.hu>';
   if(!key||!/^Vizitor <[^<>\s@]+@(?:[a-z0-9-]+\.)*vizitor\.hu>$/.test(from))return json(503);

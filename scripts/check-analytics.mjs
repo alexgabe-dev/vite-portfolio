@@ -6,6 +6,8 @@ await mkdir('.cache', { recursive: true });
 await build({ entryPoints: ['src/analytics-schema.ts'], outfile: '.cache/check-analytics-module.mjs', bundle: true, platform: 'node', format: 'esm' });
 const { cleanEvent, safePageContext, canRecordPage, eventSchemas } = await import(pathToFileURL(process.cwd() + '/.cache/check-analytics-module.mjs'));
 assert.deepEqual(cleanEvent('generate_lead', { form_id: 'inquiry', service_count: 2, has_package: true, lead_source: 'website_inquiry', email: 'private@example.com', message: 'SECRET', value: 500000 }), { form_id: 'inquiry', service_count: 2, has_package: true, lead_source: 'website_inquiry' });
+assert.deepEqual(cleanEvent('inquiry_interest', { service_id: 'other', selection: 'selected', email: 'private@example.com' }), { service_id: 'other', selection: 'selected' });
+assert.deepEqual(cleanEvent('inquiry_validation', {form_id:'inquiry', error_type:'interest_required', message:'SECRET'}), {form_id:'inquiry', error_type:'interest_required'});
 assert.equal(cleanEvent('__proto__', {}), null);
 assert.equal(cleanEvent('unregistered_event', {}), null);
 assert.deepEqual(cleanEvent('package_select', { package_id: 'private@example.com', listed_price: Infinity, billing_period: 'secret' }), {});

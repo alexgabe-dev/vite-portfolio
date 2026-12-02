@@ -21,8 +21,21 @@ assert.equal(calls[0].headers['Idempotency-Key'],calls[1].headers['Idempotency-K
 assert.ok(!calls[0].headers['Idempotency-Key'].includes(lead.email));
 await send(request({...lead,message:'Másik üzenet'}));
 assert.notEqual(calls[0].headers['Idempotency-Key'],calls[2].headers['Idempotency-Key']);
+const categoriesOnly={email:lead.email,services:['seo','website']};
+assert.equal((await send(request(categoriesOnly))).status,200);
+const categoriesCall=calls.at(-1);
+const [categorized,receipt]=JSON.parse(categoriesCall.body);
+for(const body of [categorized.html,categorized.text]) {
+  assert.ok(body.includes('Weboldal, SEO / GEO'));
+  assert.ok(body.includes('Nincs megjegyzés'));
+}
+assert.deepEqual(receipt,emails[1],'Optional form fields must not change the receipt');
+await send(request({...categoriesOnly,services:['website','seo','seo']}));
+assert.equal(calls.at(-1).headers['Idempotency-Key'],categoriesCall.headers['Idempotency-Key']);
+await send(request({email:lead.email,services:[],message:'Csak egy megjegyzés.'}));
+assert.match(JSON.parse(calls.at(-1).body)[0].text,/Nincs megadva[\s\S]*Csak egy megjegyzés/);
 const count=calls.length;
-for(const bad of [{...lead,email:'a@b.hu\r\nBcc: victim@example.com'},{...lead,message:''},{...lead,name:'x'.repeat(101)},{...lead,email:['a@b.hu']},{...lead,package:'x'.repeat(201)},{...lead,message:'a\u0000b'},null,[]]) assert.equal((await send(request(bad))).status,400);
+for(const bad of [{...lead,email:'a@b.hu\r\nBcc: victim@example.com'},{...lead,message:''},{email:lead.email,services:[]},{email:lead.email,services:[],message:'  '},{...lead,services:['invalid']},{...lead,services:['__proto__']},{...lead,services:'website'},{...lead,services:Array(7).fill('website')},{...lead,name:'x'.repeat(101)},{...lead,email:['a@b.hu']},{...lead,package:'x'.repeat(201)},{...lead,message:'a\u0000b'},null,[]]) assert.equal((await send(request(bad))).status,400);
 assert.equal((await send(request(lead,{headers:{origin:'https://attacker.example'}}))).status,403);
 assert.equal((await send(request(lead,{headers:{'content-type':'text/plain'}}))).status,415);
 assert.equal((await send(request({...lead,message:'a'.repeat(25000)}))).status,413);
@@ -67,7 +80,7 @@ assert.deepEqual(metaCall.params,{data:[{
   event_name:'Lead',event_time:1764800000,event_id:metaEventId,event_source_url:'https://vizitor.hu/kapcsolat/',
   action_source:'website',user_data:{client_user_agent:'Vizitor test browser',client_ip_address:'192.0.2.1',fbp:'fb.1.1764800000000.123456789'},
 }]});
-assert.deepEqual(await (await send(metaRequest({_gotcha:'spam'}),metaOptions)).json(),{ok:true});
+assert.deepEqual(await (await send(metaRequest({_gotcha:'spam'}),metaOptions)).json(),{ok:true,discarded:true});
 assert.deepEqual(await (await send(metaRequest(),{...metaOptions,env:{...metaEnv,VERCEL_ENV:'preview',RESEND_ENABLE_PREVIEW:'true'}})).json(),{ok:true});
 assert.equal(metaCalls.length,2);
 const hostile=leadEmail({...lead,name:'<img src=x onerror=evil()>',message:'<script>evil()</script>\n& "hello"'});
