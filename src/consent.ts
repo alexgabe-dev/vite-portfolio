@@ -64,7 +64,7 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
   try { win.sessionStorage.removeItem('CLID'); win.sessionStorage.removeItem('_cltk'); } catch { /* Optional storage may be blocked. */ }
  };
  function applyClarity() {
-  const allowed = Boolean(clarityId && choice?.experience && canRecordPage(win.location.href, win.document.referrer));
+  const allowed = Boolean(clarityId && choice?.experience && !win.document.querySelector('[data-vizitor-no-replay]') && canRecordPage(win.location.href, win.document.referrer));
   if (!allowed) {
    if (clarityLoaded) win.clarity?.('stop');
    clearClarityCookies(); return;

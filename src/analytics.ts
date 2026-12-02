@@ -20,10 +20,16 @@ export function track(name: AnalyticsEvent, params: EventParams = {}) {
   (window as unknown as { clarity?: (...args: unknown[]) => void }).clarity?.('event', name);
  }
  if (!analytics) return recording;
- const { dataLayer } = window as unknown as { dataLayer: unknown[] };
- // GTM merges nested data-layer objects. Clear the last event's parameters first.
- dataLayer.push({ vizitor_params: null });
- dataLayer.push({ event: 'vizitor_analytics', vizitor_event: name, vizitor_params: { ...clean, ...context } });
+ const { dataLayer, gtag } = window as unknown as { dataLayer: unknown[]; gtag?: (...args: unknown[]) => void };
+ if (name.startsWith('calculator_')) {
+  // Use the Google tag already initialized by GTM. Only send to Vizitor's GA4 destination.
+  if (!gtag) return false;
+  gtag('event', name, { ...clean, ...context, send_to: consentConfig.analyticsId });
+ } else {
+  // GTM merges nested data-layer objects. Clear the last event's parameters first.
+  dataLayer.push({ vizitor_params: null });
+  dataLayer.push({ event: 'vizitor_analytics', vizitor_event: name, vizitor_params: { ...clean, ...context } });
+ }
  window.dispatchEvent(new CustomEvent('vizitor:analytics-event', { detail: { name, params: clean } }));
  return true;
 }
