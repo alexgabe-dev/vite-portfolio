@@ -2,7 +2,7 @@
 
 ## Bekötött szolgáltatók
 
-- GA4: `G-6XTDE9Y48B`. A saját sütibanner analitikai engedélye után indul a `GTM-KGN8CMBL` webkonténer. Consent Mode v2 basic. Hirdetési engedélyek és Google Signals kikapcsolva.
+- GA4: `G-6XTDE9Y48B`. A saját sütibanner analitikai engedélye után indul a `GTM-KGN8CMBL` webkonténer. Consent Mode v2 basic. A Google Ads-méréshez a látogatottságmérés és a külön Google Ads-engedély is kell. A Google Signals és a hirdetési személyre szabás kikapcsolva marad.
 - Microsoft Clarity: `zi62e7q2g4`, egyetlen betöltő. Külön „Hőtérkép és visszajátszás” engedély, `consentv2` API: `analytics_Storage: granted`, `ad_Storage: denied`. Elutasítva nincs mérőkód, cookieless felvétel sem.
 - GTM: `GTM-KGN8CMBL`, 8-as verzió. A Google-címke és a GA4-eseménycímkék `analytics_storage` engedélyt igényelnek. A régi CookieYes és Conversion Linker címke kikerült az éles verzióból.
 - Meta Pixel és Conversions API: a `META_PIXEL_ID` kapcsolja be a külön hozzájárulást és a Pixelt. A Vercel Production környezetében szerveroldalon a `META_CAPI_ACCESS_TOKEN` is szükséges. A sikeres beküldés után a Pixel és az API közös `event_id`-t használ. Az űrlap tartalma és az e-mail-cím nem kerül a Metához. Az Eseménykezelőben az automatikus eseményfelismerést és az Advanced Matchinget adatforrásonként ellenőrizni kell.
@@ -36,7 +36,7 @@ A Clarity a hőtérképek/visszajátszások mellett `generate_lead`, `inquiry_su
 
 A `track()` minden hívásnál ellenőrzi az aktuális, le nem járt hozzájárulást. Nincs előzetes eseménypuffer vagy elutasítási viselkedés gyűjtése. Egy engedélyezett eseményhez csak az adott séma engedélyezett paraméterei kerülnek. Név, e-mail, üzenet, FormData, DOM-elem, hibaszöveg, stack és szabad szöveges csomagkérés nem eseményparaméter.
 
-A saját GA4-konfiguráció és események csak canonical útvonalat, öt korlátozott kampányparamétert és referrer-origint kapnak. Az ismeretlen URL-ek `/404/` névre kerülnek. A Clarity saját maga olvassa a böngésző URL-jét, ezért ismeretlen útvonalon, töredék, nem engedélyezett query vagy nem biztonságos referrer esetén egyáltalán nem töltjük be.
+A saját GA4-konfiguráció és események canonical útvonalat, öt korlátozott kampányparamétert és referrer-origint kapnak. A `gclid` csak Google Ads-engedéllyel kerülhet a tisztított oldal-URL-be, ismert útvonalon, egyszer szereplő és ellenőrzött értékként. A Google a beérkezési eseményből és a munkamenetből rendeli hozzá a GA4-ben importált `generate_lead` eseményt a hirdetéshez. A webhely saját tárhelyre nem menti a kattintásazonosítót. Az ismeretlen URL-ek `/404/` névre kerülnek. A Clarity saját maga olvassa a böngésző URL-jét, ezért ismeretlen útvonalon, töredék, nem engedélyezett query (ideértve a `gclid` paramétert) vagy nem biztonságos referrer esetén egyáltalán nem töltjük be.
 
 A teljes `.inquiry-card` szerveroldaltól `data-clarity-mask="true"`, beleértve a sikeres visszaigazolást. A levélküldési hiba alternatívája gomb; a felhasználó kitöltött szövege nem kerül megfigyelhető `<a href>` attribútumba. Clarityben tilos ezt a kártyát unmask-szabállyal felülírni.
 
@@ -81,4 +81,4 @@ A kalkulátor eseményei a GTM által már betöltött Google-címkén keresztü
 - https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-api
 - https://learn.microsoft.com/en-us/clarity/data-retention
 
-Az éles átálláskor észlelt, korábbról maradt `cookieyes-consent` és `_gcl_au` sütiket is eltávolítjuk (a további `_gcl_*`, `_fbp`, `_fbc` nevekkel együtt). A régi engedélyeket nem olvassuk át az új rekordba. Más szolgáltató domainjén tárolt sütit a Vizitor domain nem törölhet.
+A régi `cookieyes-consent` sütit eltávolítjuk. A `_gcl_*` sütik csak Google Ads-engedéllyel maradhatnak meg, az `_fbp` és `_fbc` sütik külön Meta-engedéllyel. A korábbi tájékoztatóverzióhoz tartozó engedélyt nem olvassuk át az új rekordba. Más szolgáltató domainjén tárolt sütit a Vizitor domain nem törölhet.

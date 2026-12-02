@@ -5,6 +5,7 @@ import { consentConfig } from '../consent-config';
 // Prerendered for first paint; the inline head script and CSS decide whether it is shown,
 // so first-time visitors see it immediately instead of after the JavaScript bundle runs.
 const configured = Boolean(consentConfig.analyticsId || consentConfig.clarityId || consentConfig.metaPixelId);
+const googleAdsConfigured = Boolean(consentConfig.analyticsId && consentConfig.gtmId);
 const metaConfigured = Boolean(consentConfig.metaPixelId);
 function markPending(pending: boolean) { document.documentElement.classList.toggle('consent-pending', pending); }
 
@@ -24,6 +25,7 @@ export function ConsentBanner() {
  const [analytics, setAnalytics] = useState(false);
  const [experience, setExperience] = useState(false);
  const [meta, setMeta] = useState(false);
+ const [googleAds, setGoogleAds] = useState(false);
  const [available, setAvailable] = useState(configured);
  const [storageError, setStorageError] = useState(false);
  const dialog = useRef<HTMLDialogElement>(null);
@@ -31,7 +33,16 @@ export function ConsentBanner() {
  const settingsButton = useRef<HTMLButtonElement>(null);
  useEffect(() => {
   const manager = getConsentManager();
-  const sync = () => { const pending = !manager.getChoice(); markPending(pending); setVisible(pending); setAnalytics(Boolean(manager.getChoice()?.analytics)); setAvailable(manager.hasAnalytics || manager.hasExperience || manager.hasMeta); setExperience(Boolean(manager.getChoice()?.experience)); setMeta(Boolean(manager.getChoice()?.meta)); };
+  const sync = () => {
+   const choice = manager.getChoice();
+   markPending(!choice);
+   setVisible(!choice);
+   setAvailable(manager.hasAnalytics || manager.hasExperience || manager.hasMeta);
+   setAnalytics(Boolean(choice?.analytics));
+   setExperience(Boolean(choice?.experience));
+   setMeta(Boolean(choice?.meta));
+   setGoogleAds(Boolean(choice?.googleAds));
+  };
   const open = () => { opener.current = document.activeElement as HTMLElement; sync(); setSettings(true); };
   sync();
   window.addEventListener('vizitor:consent-change', sync);
@@ -53,8 +64,8 @@ export function ConsentBanner() {
    else { const main = document.getElementById('main'); main?.setAttribute('tabindex', '-1'); main?.focus({ preventScroll: true }); }
   });
  }
- function save(value: boolean, recording = value, ads = value) {
-  const persisted = getConsentManager().save(value, recording, ads);
+ function save(value: boolean, recording = value, metaAds = value, googleAdsMeasurement = value) {
+  const persisted = getConsentManager().save(value, recording, metaAds, googleAdsMeasurement);
   setStorageError(!persisted);
   if (settings) close();
   else if (document.activeElement?.closest('.consent-banner')) {
@@ -66,18 +77,19 @@ export function ConsentBanner() {
  return <>
   {visible && <section className="consent-banner" aria-labelledby="consent-title" aria-describedby="consent-description">
    <span className="consent-banner-icon"><Glyph name="cookie"/></span>
-   <div className="consent-banner-copy"><h2 id="consent-title">Sütik</h2><p id="consent-description">{available ? 'Engedélyeddel látogatottságmérést (Google Analytics) és hőtérképet (Microsoft Clarity) használok.' + (metaConfigured ? ' A Meta hirdetések eredményét is mérhetem.' : '') + ' Nélkülük is működik az oldal.' : 'Nem használok analitikai vagy hirdetési követést.'} <a className="consent-policy" href="/adatvedelem/" target="_blank" rel="noopener noreferrer">Részletek<span className="sr-only"> az adatkezelési tájékoztatóban (új lapon)</span></a></p></div>
+   <div className="consent-banner-copy"><h2 id="consent-title">Sütik</h2><p id="consent-description">{available ? 'Engedélyeddel látogatottságot, oldalhasználatot és a Google Ads' + (metaConfigured ? '- és Meta-hirdetések' : '-hirdetések') + ' eredményét mérem. Külön is választhatsz a beállításokban.' : 'Nem használok analitikai vagy hirdetési követést.'} <a className="consent-policy" href="/adatvedelem/" target="_blank" rel="noopener noreferrer">Részletek<span className="sr-only"> az adatkezelési tájékoztatóban (új lapon)</span></a></p></div>
    <div className="consent-banner-actions"><button ref={settingsButton} className="consent-icon-button" type="button" aria-label="Sütibeállítások" title="Beállítások" onClick={() => { opener.current = settingsButton.current; setSettings(true); }}><Glyph name="sliders"/></button>{available && <button type="button" className="consent-choice consent-reject" onClick={() => save(false)}>Elutasítom</button>}<button type="button" className="consent-choice consent-accept" onClick={() => save(available)}>{available ? 'Elfogadom' : 'Rendben'}</button></div>
   </section>}
   <dialog ref={dialog} className="consent-dialog" aria-labelledby="consent-settings-title" aria-describedby="consent-settings-description" onCancel={event => { event.preventDefault(); close(); }}>
    <div className="consent-dialog-top"><span className="consent-kicker"><Glyph name="sliders"/>Sütibeállítások</span><button type="button" className="consent-close" aria-label="Beállítások bezárása mentés nélkül" onClick={close} autoFocus><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.5"/></svg></button></div>
    <div className="consent-dialog-content"><h2 id="consent-settings-title">Mit engedélyezel?</h2><p id="consent-settings-description">A döntésed 180 napig érvényes. A lábléc „Sütibeállítások” pontjában bármikor módosíthatod.</p>
     <div className="consent-category"><div className="consent-category-head"><h3><Glyph name="shield"/>Alapvető működés</h3><span className="consent-required">Mindig aktív</span></div><p>Megjegyzi a beállításaidat és az ajánlatkérésnél választott szolgáltatást. Nem követ más oldalakon.</p><details><summary>Mi kerül a böngésződbe?</summary><p><code>vizitor.consent.v1</code>: helyi tárhely, 180 nap. A döntésed, időpontja és a tájékoztató verziója; nincs benne név vagy e-mail.</p><p><code>vizitor.inquiry-selection</code> és <code>vizitor.package-category</code>: munkamenet-tárhely. Az ajánlatkérő vagy az ároldalon egyszer felhasználom és törlöm; legkésőbb a munkamenet végén törlődnek. A szolgáltatásválasztás 15 perc után lejár.</p></details></div>
-    <div className="consent-category"><div className="consent-category-head"><label htmlFor="consent-analytics"><Glyph name="chart"/>Látogatottságmérés</label><input id="consent-analytics" type="checkbox" role="switch" checked={analytics} disabled={!available} onChange={event => setAnalytics(event.target.checked)} aria-describedby="consent-analytics-description"/></div><p id="consent-analytics-description">{available ? 'Google Analytics: mely oldalakat nézik, honnan érkeznek a látogatók és hány ajánlatkérés lesz belőle. Az űrlap tartalmát nem méri.' : 'Jelenleg nem használom.'}</p>{available && <details><summary>Szolgáltató és megőrzés</summary><p>Google Ireland Limited. Sütik: <code>_ga</code> és <code>_ga_*</code>, legfeljebb 180 nap. Az adatok között böngésző- és eszközadatok, megtekintett oldalak és interakciók szerepelhetnek. A Google az Európai Gazdasági Térségen kívül is kezelhet adatokat.</p><a href="https://policies.google.com/privacy?hl=hu" target="_blank" rel="noopener noreferrer">A Google adatvédelmi tájékoztatója (új lapon) ↗</a></details>}</div>
+    <div className="consent-category"><div className="consent-category-head"><label htmlFor="consent-analytics"><Glyph name="chart"/>Látogatottságmérés</label><input id="consent-analytics" type="checkbox" role="switch" checked={analytics} disabled={!available} onChange={event => { setAnalytics(event.target.checked); if (!event.target.checked) setGoogleAds(false); }} aria-describedby="consent-analytics-description"/></div><p id="consent-analytics-description">{available ? 'Google Analytics: mely oldalakat nézik, honnan érkeznek a látogatók és hány ajánlatkérés lesz belőle. Az űrlap tartalmát nem méri.' : 'Jelenleg nem használom.'}</p>{available && <details><summary>Szolgáltató és megőrzés</summary><p>Google Ireland Limited. Sütik: <code>_ga</code> és <code>_ga_*</code>, legfeljebb 180 nap. Az adatok között böngésző- és eszközadatok, megtekintett oldalak és interakciók szerepelhetnek. A Google az Európai Gazdasági Térségen kívül is kezelhet adatokat.</p><a href="https://policies.google.com/privacy?hl=hu" target="_blank" rel="noopener noreferrer">A Google adatvédelmi tájékoztatója (új lapon) ↗</a></details>}</div>
     <div className="consent-category"><div className="consent-category-head"><label htmlFor="consent-experience"><Glyph name="cursor"/>Hőtérkép és visszajátszás</label><input id="consent-experience" type="checkbox" role="switch" checked={experience} onChange={event => setExperience(event.target.checked)} aria-describedby="consent-experience-description"/></div><p id="consent-experience-description">Microsoft Clarity: kattintások, görgetés és a látogatás visszajátszása. A személyes adatokat kitakarom.</p><details><summary>Szolgáltató és megőrzés</summary><p>Microsoft Corporation. Saját sütik: <code>_clck</code> (látogatóazonosító, legfeljebb 1 év), <code>_clsk</code> (munkamenet, legfeljebb 1 nap). A felvételek jellemzően 30 napig, a kiválasztott felvételek és hőtérképek legfeljebb 9 hónapig érhetők el. Az adatok az EGT-n kívül is feldolgozhatók.</p><a href="https://privacy.microsoft.com/hu-hu/privacystatement" target="_blank" rel="noopener noreferrer">A Microsoft adatvédelmi nyilatkozata (új lapon) ↗</a></details></div>
+    {googleAdsConfigured && <div className="consent-category"><div className="consent-category-head"><label htmlFor="consent-google-ads"><Glyph name="megaphone"/>Google Ads-hirdetések mérése</label><input id="consent-google-ads" type="checkbox" role="switch" checked={analytics && googleAds} disabled={!analytics} onChange={event => setGoogleAds(event.target.checked)} aria-describedby="consent-google-ads-description"/></div><p id="consent-google-ads-description">A Google kattintásazonosítója segít megállapítani, melyik hirdetésből érkezett az ajánlatkérés. A méréshez a látogatottságmérést is engedélyezned kell.</p></div>}
     {metaConfigured && <div className="consent-category"><div className="consent-category-head"><label htmlFor="consent-meta"><Glyph name="megaphone"/>Meta-hirdetések mérése</label><input id="consent-meta" type="checkbox" role="switch" checked={meta} onChange={event => setMeta(event.target.checked)} aria-describedby="consent-meta-description"/></div><p id="consent-meta-description">A Meta Pixel és a Conversions API megmutatja, hány oldalmegtekintés és sikeres ajánlatkérés kapcsolódik a Facebook- és Instagram-hirdetésekhez. A nevedet, e-mail-címedet és üzenetedet nem küldöm el a Metának.</p></div>}
     <a className="consent-policy" href="/adatvedelem/" target="_blank" rel="noopener noreferrer">Teljes adatkezelési tájékoztató (új lapon) ↗</a>
-   </div><div className="consent-dialog-bottom"><div className="consent-actions"><button type="button" className="consent-reject" onClick={() => save(false)}>Elutasítom</button><button type="button" className="consent-accept" onClick={() => save(available)}>Elfogadom</button></div><button className="consent-save" type="button" onClick={() => save(analytics, experience, meta)}>Kiválasztottak mentése</button></div>
+   </div><div className="consent-dialog-bottom"><div className="consent-actions"><button type="button" className="consent-reject" onClick={() => save(false)}>Elutasítom</button><button type="button" className="consent-accept" onClick={() => save(available)}>Elfogadom</button></div><button className="consent-save" type="button" onClick={() => save(analytics, experience, meta, googleAds)}>Kiválasztottak mentése</button></div>
   </dialog>
   <p className={storageError ? 'consent-storage-message' : 'sr-only'} role="status">{storageError ? 'A böngésződ nem engedi a beállítás mentését. A döntésed ezen az oldalon érvényes; új megnyitáskor ismét megkérdezlek.' : ''}</p>
  </>;

@@ -49,6 +49,41 @@ const expired = fake(record(true, Date.now() - CONSENT_MAX_AGE)); assert.equal(c
 const deniedStorage = fake(null, true); const memory = createConsentManager(deniedStorage.win, config); assert.equal(memory.save(true), false); assert.equal(memory.getChoice().analytics, true); memory.save(false); assert.equal(deniedStorage.win['ga-disable-' + config.analyticsId], true);
 const crossTab = fake(record(true)); createConsentManager(crossTab.win, config); crossTab.store.set(CONSENT_KEY, record(false)); crossTab.listeners.get('storage')({ key: CONSENT_KEY }); assert.equal(crossTab.win.reloads, 1);
 const unavailable = fake(); const noTags = createConsentManager(unavailable.win, {}); noTags.save(true); assert.equal(unavailable.scripts.length, 0); assert.equal(noTags.getChoice().analytics, false);
+const campaignLanding = 'https://vizitor.hu/weboldalkeszites/?gclid=Fixture-123&utm_medium=cpc';
+const adCookies = writes => writes.some(value => value.startsWith('_gcl_au='));
+const googleUpdate = test => test.win.dataLayer.filter(args => args[0] === 'consent').at(-1)[2];
+const landingEvent = test => test.win.dataLayer.find(entry => entry.vizitor_event === 'page_view');
+const analyticsOnly = fake(); analyticsOnly.win.location.href = campaignLanding;
+createConsentManager(analyticsOnly.win, config).save(true);
+assert.equal(googleUpdate(analyticsOnly).ad_storage, 'denied');
+assert.equal(landingEvent(analyticsOnly).vizitor_params.page_location, 'https://vizitor.hu/weboldalkeszites/?utm_medium=cpc');
+assert.equal(adCookies(analyticsOnly.cookieWrites), true);
+const ads = fake(); ads.win.location.href = campaignLanding;
+const adsManager = createConsentManager(ads.win, config);
+adsManager.save(false, false, false, true);
+assert.equal(adsManager.getChoice().googleAds, false);
+assert.equal(ads.scripts.length, 0);
+ads.cookieWrites.length = 0;
+adsManager.save(true, false, false, true);
+assert.deepEqual(googleUpdate(ads), { ...consentSignals(true), ad_storage: 'granted', ad_user_data: 'granted' });
+assert.equal(new URL(landingEvent(ads).vizitor_params.page_location).searchParams.get('gclid'), 'Fixture-123');
+assert.equal(adCookies(ads.cookieWrites), false);
+assert.equal(ads.scripts.length, 1);
+const followingPage = fake(ads.store.get(CONSENT_KEY));
+createConsentManager(followingPage.win, config);
+assert.equal(googleUpdate(followingPage).ad_storage, 'granted');
+assert.equal(adCookies(followingPage.cookieWrites), false);
+assert.equal(landingEvent(followingPage).vizitor_params.page_location, 'https://vizitor.hu/kapcsolat/');
+adsManager.save(true);
+assert.equal(googleUpdate(ads).ad_storage, 'denied');
+assert.equal(adCookies(ads.cookieWrites), true);
+assert.equal(ads.win.reloads, 1);
+assert.equal(ads.win.dataLayer.filter(entry => entry.vizitor_event === 'page_view').length, 1);
+const adsCrossTab = createConsentManager(followingPage.win, config);
+followingPage.store.set(CONSENT_KEY, record(true));
+followingPage.listeners.get('storage')({ key: CONSENT_KEY });
+assert.equal(adsCrossTab.getChoice().googleAds, false);
+assert.equal(followingPage.win.reloads, 1);
 const html = await readFile('dist/index.html', 'utf8');
 const { readdir } = await import('node:fs/promises');
 async function checkPages(directory) {
@@ -60,6 +95,7 @@ async function checkPages(directory) {
    assert.ok(page.indexOf("gtag('consent','default'") >= 0, name + ': missing default');
    assert.ok(page.indexOf("gtag('consent','default'") < page.indexOf('type="module"'), name + ': late default');
    assert.ok(page.includes('Sütibeállítások'), name + ': missing settings');
+   assert.ok(page.includes('consent-google-ads'), name + ': missing Google Ads measurement choice');
    assert.ok(!/<script[^>]+src=["'][^"']*(googletagmanager|google-analytics|cookieyes|clarity\.ms|connect\.facebook\.net)/i.test(page), name + ': ungated tag');
   }
  }

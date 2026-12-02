@@ -21,6 +21,17 @@ assert.equal(context.page_location, 'https://vizitor.hu/kapcsolat/?utm_source=fa
 assert.equal(context.page_referrer, 'https://source.example/');
 assert.equal(safePageContext('https://vizitor.hu/private@example.com/', '', '').page_path, '/404/');
 assert.ok(!safePageContext('https://vizitor.hu/?utm_campaign=private%40example.com', '', '').page_location.includes('utm_'));
+const adsLanding = 'https://vizitor.hu/weboldalkeszites/?gclid=Test-click_123&utm_medium=cpc&email=private%40example.com';
+assert.equal(safePageContext(adsLanding, '', 'Vizitor').page_location, 'https://vizitor.hu/weboldalkeszites/?utm_medium=cpc');
+assert.equal(safePageContext(adsLanding, '', 'Vizitor', true).page_location, 'https://vizitor.hu/weboldalkeszites/?utm_medium=cpc&gclid=Test-click_123');
+for (const url of [
+ 'https://vizitor.hu/?gclid=first&gclid=second',
+ 'https://vizitor.hu/?gclid=private%40example.com',
+ 'https://vizitor.hu/?gclid=' + 'a'.repeat(257),
+ 'https://vizitor.hu/unknown/?gclid=Test-click_123',
+]) assert.equal(new URL(safePageContext(url, adsLanding, 'Vizitor', true).page_location).searchParams.has('gclid'), false);
+assert.equal(safePageContext('https://vizitor.hu/kapcsolat/', adsLanding, 'Vizitor', true).page_referrer, 'https://vizitor.hu/');
+assert.equal(canRecordPage(adsLanding, '', true), false);
 assert.equal(canRecordPage('https://vizitor.hu/kapcsolat/'), true);
 assert.equal(canRecordPage('https://vizitor.hu/?utm_source=google&utm_campaign=launch'), true);
 for (const url of ['https://vizitor.hu/?email=private@example.com', 'https://vizitor.hu/?q=SECRET', 'https://vizitor.hu/?utm_campaign=private%40example.com', 'https://vizitor.hu/?utm_source=first&utm_source=second', 'https://vizitor.hu/private-customer/', 'https://vizitor.hu/#private']) assert.equal(canRecordPage(url), false);
