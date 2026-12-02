@@ -3,6 +3,7 @@
 // so storage, Consent Mode signals and GA4/Clarity behave exactly like on the main site.
 import { initConsent } from '../../../src/consent';
 import { consentConfig } from '../../../src/consent-config';
+import { initCalculatorAnalytics } from './calculator-analytics';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = <T extends Element>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
@@ -78,6 +79,9 @@ copy?.addEventListener('click', async () => {
 
 /* Consent */
 const manager = initConsent(consentConfig);
+const calculator = $<HTMLFormElement>('#black-friday-form');
+const calculatorHeading = $<HTMLElement>('#black-friday-kalkulator');
+if (calculator && calculatorHeading) initCalculatorAnalytics(calculator, calculatorHeading);
 const root = document.documentElement;
 const banner = $<HTMLElement>('.consent-banner');
 const dialog = $<HTMLDialogElement>('.consent-dialog');
