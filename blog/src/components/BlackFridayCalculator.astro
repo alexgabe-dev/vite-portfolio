@@ -1,0 +1,121 @@
+---
+const fields = [
+  { name: 'price', label: 'Átlagos nettó rendelési érték normál áron (Ft)', value: 10000, max: 100000000 },
+  { name: 'discount', label: 'Kedvezmény (%)', value: 30, max: 100, step: 0.01 },
+  { name: 'cost', label: 'Változó költség rendelésenként (Ft)', value: 6000, max: 100000000 },
+  { name: 'extra', label: 'Akciós többletköltség rendelésenként (Ft)', value: 0, max: 100000000 },
+  { name: 'regularOrders', label: 'Várt rendelések akció nélkül (db)', value: 50, max: 1000000 },
+  { name: 'promoOrders', label: 'Várt rendelések az akcióban (db)', value: 100, max: 1000000 },
+  { name: 'fixed', label: 'Egyszeri kampányköltség (Ft)', value: 50000, max: 100000000 },
+];
+---
+
+<section class="post-prose black-friday-calculator" aria-labelledby="black-friday-kalkulator">
+  <h2 id="black-friday-kalkulator">Black Friday-kalkulátor webshopoknak</h2>
+  <p>Hány rendelés kell ahhoz, hogy a kedvezmény és a kampányköltség mellett is ugyanannyi fedezeted maradjon, mint normál áron? A cikk példájából indulunk ki. Írd át a számokat a saját webshopod adataira.</p>
+  <form id="black-friday-form" class="calculator" aria-labelledby="black-friday-kalkulator" aria-describedby="black-friday-costs">
+    <fieldset disabled>
+      <legend class="sr-only">A kampány adatai</legend>
+      <div class="calculator-fields">
+        {fields.map(({ name, label, value, max, step = 1 }) => (
+          <label>
+            <span>{label}</span>
+            <input type="number" {name} {value} min="0" {max} {step} required />
+          </label>
+        ))}
+      </div>
+      <p class="calculator-note" id="black-friday-costs">A változó költségbe számold bele például a beszerzést, a csomagolást, a fizetési díjat és az átvállalt szállítást. Az akcióhoz kapcsolódó plusz hirdetési költést rendelésenként vagy egyszeri költségként add meg, ha előre tudod a teljes összeget.</p>
+      <button type="submit">Fedezet kiszámítása</button>
+    </fieldset>
+    <p class="sr-only" role="status"></p>
+    <dl class="calculator-results" hidden>
+      <div><dt>Normál fedezet rendelésenként</dt><dd data-result="regular"></dd></div>
+      <div><dt>Akciós fedezet rendelésenként</dt><dd data-result="promo"></dd></div>
+      <div><dt>Rendelés a normál fedezet eléréséhez</dt><dd data-result="required"></dd></div>
+      <div><dt>Teljes fedezetkülönbség a várt rendelésszámmal</dt><dd data-result="difference"></dd></div>
+    </dl>
+    <noscript><p>A számológéphez JavaScript szükséges. A képletet alább találod.</p></noscript>
+  </form>
+  <p>Az akciós nettó rendelési értékből vond le a változó költséget és az akciós többletköltséget. Ha pozitív az akciós fedezet, oszd el vele a normál időszak teljes fedezetének és az egyszeri kampányköltségnek az összegét, majd kerekíts felfelé. A cikk példájában így <strong>250 rendelés</strong> kell, rendelésenként <strong>1000 Ft</strong> akciós fedezet mellett.</p>
+</section>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('black-friday-form');
+    const results = form.querySelector('dl');
+    const status = form.querySelector('[role="status"]');
+    const number = new Intl.NumberFormat('hu-HU');
+    const signed = new Intl.NumberFormat('hu-HU', { signDisplay: 'exceptZero' });
+    const currency = value => number.format(value) + ' Ft';
+
+    function calculate() {
+      const { price, discount, cost, extra, regularOrders, promoOrders, fixed } =
+        Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, Number(value)]));
+      const discountBasisPoints = Math.round(discount * 100);
+      const salePrice = Math.round(price * (10000 - discountBasisPoints) / 10000);
+      const regular = price - cost;
+      const promo = salePrice - cost - extra;
+      const target = regular * regularOrders + fixed;
+      const required = target <= 0 ? 0 : promo > 0 ? Math.ceil(target / promo) : null;
+      return { regular, promo, required, difference: promo * promoOrders - target };
+    }
+
+    function render() {
+      const { regular, promo, required, difference } = calculate();
+      const values = {
+        regular: currency(regular),
+        promo: currency(promo),
+        required: required === null ? 'Nem érhető el' : number.format(required) + ' db',
+        difference: signed.format(difference) + ' Ft',
+      };
+      for (const cell of results.querySelectorAll('[data-result]')) {
+        cell.textContent = values[cell.dataset.result];
+      }
+      results.hidden = false;
+      return required === null
+        ? 'Az akciós fedezet nulla vagy negatív, ezért több rendeléssel sem éred el a célösszeget.'
+        : 'Szükséges rendelésszám ' + values.required + '. A várt teljes fedezetkülönbség ' + values.difference + '.';
+    }
+
+    form.querySelector('fieldset').disabled = false;
+    render();
+    form.addEventListener('input', () => {
+      results.hidden = true;
+      status.textContent = '';
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      status.textContent = render();
+    });
+  })();
+</script>
+
+<style>
+  .black-friday-calculator { margin-block: 2rem; }
+  .calculator {
+    padding: clamp(16px, 4vw, 28px);
+    border: 1px solid #23323a25;
+    border-radius: 12px;
+    background: #f8f9f6;
+  }
+  fieldset { margin: 0; min-width: 0; border: 0; padding: 0; }
+  .calculator-fields, .calculator-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+  }
+  label { display: flex; flex-direction: column; justify-content: space-between; gap: 5px; font-size: .9rem; line-height: 1.4; color: #25353e; }
+  input { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid #77858a; border-radius: 6px; background: #fff; color: #18272f; font: inherit; font-size: 1rem; }
+  input:focus-visible, button:focus-visible { outline: 2px solid #b23820; outline-offset: 3px; }
+  button { min-height: 44px; padding: 8px 16px; border: 1px solid #b23820; border-radius: 6px; background: #b23820; color: #fff; font: inherit; font-size: .95rem; font-weight: 650; cursor: pointer; }
+  button:hover { background: #952e19; }
+  .calculator-note { font-size: .9rem; line-height: 1.5; margin-block: 14px; }
+  .calculator-results { margin: 16px 0 0; }
+  .calculator-results[hidden] { display: none; }
+  .calculator-results div { padding: 10px 12px; border-radius: 6px; background: #e8ebe6; }
+  dt { font-size: .85rem; line-height: 1.4; }
+  dd { margin: 4px 0 0; font-size: 1.15rem; font-weight: 650; line-height: 1.2; color: #18272f; font-variant-numeric: tabular-nums; }
+  @media (max-width: 540px) {
+    .calculator-fields, .calculator-results { grid-template-columns: 1fr; }
+  }
+</style>
