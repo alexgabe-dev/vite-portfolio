@@ -15,7 +15,7 @@ function fake(raw = null, storageFails = false) {
   Event, dataLayer: [],
   localStorage: { getItem: k => { if (storageFails) throw Error('blocked'); return store.get(k) || null; }, setItem: (k, v) => { if (storageFails) throw Error('blocked'); store.set(k, v); }, removeItem: k => store.delete(k) },
   location: { href: 'https://vizitor.hu/kapcsolat/', hostname: 'vizitor.hu', pathname: '/kapcsolat/', reload: () => { win.reloads++; } },
-  document: { title: 'Vizitor', referrer: '', visibilityState: 'visible', head: { appendChild: s => scripts.push(s) }, createElement: () => ({ dataset: {} }), addEventListener() {}, removeEventListener() {} },
+  document: { title: 'Vizitor', referrer: '', visibilityState: 'visible', head: { appendChild: s => scripts.push(s) }, createElement: () => ({ dataset: {} }), querySelector: () => null, addEventListener() {}, removeEventListener() {} },
   reloads: 0, setInterval: () => 1, clearInterval() {},
   addEventListener: (name, fn) => listeners.set(name, fn), removeEventListener: name => listeners.delete(name), dispatchEvent: event => { listeners.get(event.type)?.(event); return true; },
  };
@@ -76,6 +76,10 @@ clarityManager.save(false, false); assert.equal(clarityOnly.win.reloads, 1);
 assert.deepEqual([...clarityOnly.win.clarity.q.at(-1)], ['stop']);
 const both = fake(); const bothManager = createConsentManager(both.win, withClarity);
 bothManager.save(true, true); assert.equal(both.scripts.length, 2); bothManager.save(true, true); assert.equal(both.scripts.length, 2);
+const noReplay = fake();
+noReplay.win.document.querySelector = selector => selector === '[data-vizitor-no-replay]' ? {} : null;
+createConsentManager(noReplay.win, withClarity).save(true, true);
+assert.deepEqual(noReplay.scripts.map(script => script.src), ['https://www.googletagmanager.com/gtm.js?id=GTM-KGN8CMBL']);
 const privateUrl = fake(); privateUrl.win.location.href = 'https://vizitor.hu/kapcsolat/?email=visitor@example.com';
 createConsentManager(privateUrl.win, withClarity).save(false, true); assert.equal(privateUrl.scripts.length, 0);
 assert.equal(parseConsent(record(true), consentRevision(withClarity)), null);
