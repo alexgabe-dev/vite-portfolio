@@ -64,15 +64,20 @@ export function isKnownPage(path: string) {
  if (canonicalRoutes.includes(path)) return true;
  return BLOG_PATH.test(path) && typeof document !== 'undefined' && document.documentElement.dataset.vizitorSection === 'blog';
 }
-export function safePageContext(href: string, referrer: string, title: string) {
+export function safePageContext(href: string, referrer: string, title: string, allowGoogleAdsClick = false) {
  const url = new URL(href);
  const path = normalizePath(url.pathname);
- const pagePath = isKnownPage(path) ? path : '/404/';
+ const knownPage = isKnownPage(path);
+ const pagePath = knownPage ? path : '/404/';
  const clean = new URL(pagePath, url.origin);
  // Campaign slugs only. Never pass arbitrary query parameters, fragments or link bodies.
  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content']) {
   const value = url.searchParams.get(key);
   if (value && /^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$/.test(value)) clean.searchParams.set(key, value);
+ }
+ if (allowGoogleAdsClick && knownPage) {
+  const clickIds = url.searchParams.getAll('gclid');
+  if (clickIds.length === 1 && /^[A-Za-z0-9_-]{1,256}$/.test(clickIds[0])) clean.searchParams.set('gclid', clickIds[0]);
  }
  let referringOrigin = '';
  try { const source = new URL(referrer); if (/^https?:$/.test(source.protocol)) referringOrigin = source.origin + '/'; } catch { /* No referrer. */ }

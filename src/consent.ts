@@ -2,25 +2,26 @@ import { safePageContext, canRecordPage } from './analytics-schema';
 import { createMetaPixel, type MetaPixelWindow } from './meta-pixel';
 export const CONSENT_KEY = 'vizitor.consent.v1';
 export const CONSENT_MAX_AGE = 180 * 24 * 60 * 60 * 1000;
-export type ConsentChoice = { analytics: boolean; experience: boolean; meta: boolean; savedAt: number; revision: string };
+export type ConsentChoice = { analytics: boolean; experience: boolean; meta: boolean; googleAds: boolean; savedAt: number; revision: string };
 export type ConsentConfig = { analyticsId?: string; gtmId?: string; clarityId?: string; metaPixelId?: string };
 type ConsentWindow = MetaPixelWindow & typeof globalThis & {
  dataLayer?: unknown[];
  gtag?: (...args: unknown[]) => void;
  clarity?: ((...args: unknown[]) => void) & { q?: IArguments[] };
 };
-export function consentRevision(config: ConsentConfig) { return '2026-11-23.2:' + (config.analyticsId || 'none') + ':' + (config.clarityId || 'none') + (config.metaPixelId ? ':meta:' + config.metaPixelId : ''); }
+export function consentRevision(config: ConsentConfig) { return '2026-12-02.1:' + (config.analyticsId || 'none') + ':' + (config.clarityId || 'none') + (config.metaPixelId ? ':meta:' + config.metaPixelId : ''); }
 export function parseConsent(raw: string | null, revision: string, now = Date.now()): ConsentChoice | null {
  try {
   const value = JSON.parse(raw || 'null');
   return value && value.revision === revision && typeof value.analytics === 'boolean' && typeof value.experience === 'boolean' &&
    Number.isFinite(value.savedAt) && value.savedAt <= now && now - value.savedAt < CONSENT_MAX_AGE
-   ? { analytics: value.analytics, experience: value.experience, meta: value.meta === true, savedAt: value.savedAt, revision } : null;
+   ? { analytics: value.analytics, experience: value.experience, meta: value.meta === true, googleAds: value.analytics && value.googleAds === true, savedAt: value.savedAt, revision } : null;
  } catch { return null; }
 }
-export function consentSignals(analytics: boolean) {
- return { analytics_storage: analytics ? 'granted' : 'denied', ad_storage: 'denied',
-  ad_user_data: 'denied', ad_personalization: 'denied', personalization_storage: 'denied',
+export function consentSignals(analytics: boolean, googleAds = false) {
+ const adMeasurement = analytics && googleAds ? 'granted' : 'denied';
+ return { analytics_storage: analytics ? 'granted' : 'denied', ad_storage: adMeasurement,
+  ad_user_data: adMeasurement, ad_personalization: 'denied', personalization_storage: 'denied',
   functionality_storage: 'denied', security_storage: 'granted' };
 }
 export function createConsentManager(win: ConsentWindow, config: ConsentConfig) {
@@ -42,6 +43,7 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
  let choice = read();
  let loaded = false;
  let clarityLoaded = false;
+ let googleAdsActive = false;
  win.dataLayer = win.dataLayer || [];
  win.gtag = win.gtag || function () { win.dataLayer!.push(arguments); };
  // The inline head bootstrap runs first; keep tests and alternative entry points fail-closed too.
@@ -78,22 +80,24 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
   win.document.head.appendChild(script);
  }
  function apply() {
-  // Retired CookieYes / marketing identifiers must not revive an older advertising grant.
-  clearCookies(/^(cookieyes-consent|_gcl_[a-z]+)$/);
+  const allowed = Boolean(hasAnalytics && choice?.analytics);
+  googleAdsActive = allowed && choice?.googleAds === true;
+  clearCookies(/^cookieyes-consent$/);
+  if (!googleAdsActive) clearCookies(/^_gcl_[a-z0-9_]+$/);
   pixel.apply(Boolean(choice?.meta));
   if (!choice?.meta) clearCookies(/^_fb[pc]$/);
   applyClarity();
-  const allowed = Boolean(hasAnalytics && choice?.analytics);
   if (analyticsId) (win as unknown as Record<string, unknown>)['ga-disable-' + analyticsId] = !allowed;
-  win.gtag!('consent', 'update', consentSignals(allowed));
+  win.gtag!('consent', 'update', consentSignals(allowed, googleAdsActive));
   if (!allowed) { clearAnalyticsCookies(); return; }
+  // Keep the Google tag's default page context in sync when the ad measurement choice changes.
+  const context = safePageContext(win.location.href, win.document.referrer, win.document.title, googleAdsActive);
+  win.gtag!('set', { page_location: context.page_location, page_referrer: context.page_referrer });
   if (loaded) return;
   loaded = true;
-  // These privacy choices remain disabled even when Analytics is accepted.
+  // Redact ad identifiers whenever ad_storage is denied.
   win.gtag!('set', 'ads_data_redaction', true);
   win.gtag!('set', 'url_passthrough', false);
-  const context = safePageContext(win.location.href, win.document.referrer, win.document.title);
-  win.gtag!('set', { page_location: context.page_location, page_referrer: context.page_referrer });
   win.dataLayer!.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   win.dataLayer!.push({ event: 'vizitor_analytics', vizitor_event: 'page_view', vizitor_params: context });
   const script = win.document.createElement('script');
@@ -102,9 +106,9 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
   script.dataset.vizitorAnalytics = '';
   win.document.head.appendChild(script);
  }
- function save(analytics: boolean, experience = false, meta = false) {
-  const revoke = (loaded && !analytics) || (clarityLoaded && !experience) || (pixel.started() && !meta);
-  choice = { analytics: Boolean(hasAnalytics && analytics), experience: Boolean(clarityId && experience), meta: Boolean(metaPixelId && meta), savedAt: Date.now(), revision };
+ function save(analytics: boolean, experience = false, meta = false, googleAds = false) {
+  const revoke = (loaded && !analytics) || (googleAdsActive && !googleAds) || (clarityLoaded && !experience) || (pixel.started() && !meta);
+  choice = { analytics: hasAnalytics && analytics, experience: Boolean(clarityId && experience), meta: Boolean(metaPixelId && meta), googleAds: hasAnalytics && analytics && googleAds, savedAt: Date.now(), revision };
   let persisted = true;
   try { win.localStorage.setItem(CONSENT_KEY, JSON.stringify(choice)); } catch {
    persisted = false;
@@ -118,9 +122,10 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
  }
  const sync = (event: StorageEvent) => {
   if (event.key !== CONSENT_KEY && event.key !== null) return;
+  const hadGoogleAds = googleAdsActive;
   choice = read();
   apply(); announce();
-  if ((loaded && !choice?.analytics) || (clarityLoaded && !choice?.experience) || (pixel.started() && !choice?.meta)) win.location.reload();
+  if ((loaded && !choice?.analytics) || (hadGoogleAds && !googleAdsActive) || (clarityLoaded && !choice?.experience) || (pixel.started() && !choice?.meta)) win.location.reload();
  };
  win.addEventListener('storage', sync);
  // Respect expiry in a long-open or restored tab too, not only at navigation.
