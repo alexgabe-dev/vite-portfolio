@@ -44,7 +44,7 @@ export const hubAreas: HubArea[] = [
     tagline: 'Legyél ott, ahol az ügyfeleid keresnek: a Google-ben és a ChatGPT-ben is.',
     summary: 'A keresőoptimalizálás (SEO) azt segíti, hogy a weboldalad a releváns Google-keresésekben előrébb jelenjen meg. A GEO (generatív keresőoptimalizálás) ugyanezt az AI-alapú keresőkre teszi: ChatGPT, Google AI Overviews, Perplexity. A vizitor technikai auditot, tartalomstratégiát és strukturált adatokat egy havi folyamatban kezel.',
     outcome: 'Több organikus látogató, aki már vásárlási szándékkal érkezik.',
-    icon: 'area-seo', inquiry: 'Marketing és mérés',
+    icon: 'area-seo', inquiry: 'seo',
     price: { value: 59990, suffix: 'Ft/hó-tól', href: '/keresooptimalizalas/' },
     links: [{ href: '/keresooptimalizalas/', label: 'Keresőoptimalizálás' }],
     items: [
@@ -63,7 +63,7 @@ export const hubAreas: HubArea[] = [
     tagline: 'Hirdetések, amelyek mögött mérés és rendszeres optimalizálás áll.',
     summary: 'Google Ads- és Meta- (Facebook, Instagram) kampányok tervezése, beállítása és heti optimalizálása. Minden kampány konverziómérésre épül, így látod, mennyibe kerül egy ajánlatkérés vagy vásárlás. A hirdetési keretet közvetlenül a platformnak fizeted, a kezelési díj ettől külön van.',
     outcome: 'Kiszámítható leadköltség és átlátható havi riport.',
-    icon: 'area-ads', inquiry: 'Marketing és mérés',
+    icon: 'area-ads', inquiry: 'marketing',
     price: { value: 49990, suffix: 'Ft/hó-tól', href: '/online-marketing/' },
     links: [{ href: '/online-marketing/', label: 'Hirdetéskezelés' }],
     items: [
@@ -81,7 +81,7 @@ export const hubAreas: HubArea[] = [
     tagline: 'Pontos adatok, hogy tudd, melyik forint hoz vissza többet.',
     summary: 'Google Analytics 4, Google Tag Manager és Meta Pixel beállítása úgy, hogy az ajánlatkérések, hívások és vásárlások valóban mérve legyenek. Szerveroldali méréssel és Consent Mode v2-vel a sütiszabályok mellett is pontosabb adatot kapsz. A számokból áttekinthető riport készül.',
     outcome: 'Megbízható konverzióadat a döntésekhez és a hirdetési algoritmusokhoz.',
-    icon: 'area-analytics', inquiry: 'Marketing és mérés',
+    icon: 'area-analytics', inquiry: 'analytics',
     links: [{ href: '/webanalitika-meres/', label: 'Webanalitika és MarTech' }],
     items: [
       { name: 'Google Analytics 4', icon: 'chart', text: 'GA4-tulajdon beállítása eseményekkel, konverziókkal, szűrőkkel és a Google Ads-összekötéssel.' },

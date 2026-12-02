@@ -1,11 +1,21 @@
 import type { ContactIntent } from './components/ContactSection';
+import inquiryServices from './content/inquiry-services.json';
 const storageKey='vizitor.inquiry-selection';
-const services=['Weboldal','Egyedi fejlesztés','AI és automatizálás','Marketing és mérés','Karbantartás','E-mail-rendszer','Más'];
-const paths:Record<string,string>={
- '/weboldalkeszites/':'Weboldal','/egyedi-webfejlesztes/':'Egyedi fejlesztés',
- '/online-marketing/':'Marketing és mérés','/keresooptimalizalas/':'Marketing és mérés','/webanalitika-meres/':'Marketing és mérés',
- '/weboldal-karbantartas/':'Karbantartás','/ai-chatbot-keszites/':'AI és automatizálás','/automatizalas/':'AI és automatizálás','/email-szerver-uzemeltetes/':'E-mail-rendszer',
+export type InquiryService = keyof typeof inquiryServices;
+const legacy: Record<string, InquiryService> = {
+ 'Weboldal':'website','Egyedi fejlesztés':'automation','AI és automatizálás':'automation',
+ 'Marketing és mérés':'marketing','Karbantartás':'website','E-mail-rendszer':'other','Más':'other',
 };
+const paths: Record<string, InquiryService> = {
+ '/weboldalkeszites/':'website','/egyedi-webfejlesztes/':'automation',
+ '/online-marketing/':'marketing','/keresooptimalizalas/':'seo','/webanalitika-meres/':'analytics',
+ '/weboldal-karbantartas/':'website','/ai-chatbot-keszites/':'automation',
+ '/automatizalas/':'automation','/email-szerver-uzemeltetes/':'other',
+};
+export function inquiryCategory(service: string): InquiryService | undefined {
+ if(Object.hasOwn(inquiryServices,service)) return service as InquiryService;
+ return Object.hasOwn(legacy,service)?legacy[service]:undefined;
+}
 export function rememberSelection(service:string,plan?:string){
  try{sessionStorage.setItem(storageKey,JSON.stringify({service,plan,savedAt:Date.now()}));}catch{/* The contact page remains available without storage. */}
 }
@@ -22,7 +32,7 @@ export function takeInquiry():ContactIntent|undefined{
  try{
   const raw=sessionStorage.getItem(storageKey);sessionStorage.removeItem(storageKey);if(!raw)return;
   const value=JSON.parse(raw);const age=Date.now()-value.savedAt;
-  if(!services.includes(value.service)||!Number.isFinite(age)||age<0||age>900000)return;
-  return {service:value.service,plan:typeof value.plan==='string'?value.plan.slice(0,300):undefined,key:Date.now()};
+  if(typeof value.service!=='string'||!inquiryCategory(value.service)||!Number.isFinite(age)||age<0||age>900000)return;
+  return {service:value.service,plan:typeof value.plan==='string'?value.plan.slice(0,200):undefined,key:Date.now()};
  }catch{return;}
 }
