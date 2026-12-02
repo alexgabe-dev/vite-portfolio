@@ -10,16 +10,17 @@ export function analyticsAllowed() {
 }
 export function track(name: AnalyticsEvent, params: EventParams = {}) {
  const manager = typeof window !== 'undefined' ? getConsentManager() : undefined;
- const recording = Boolean(manager?.getChoice()?.experience && parseConsent(JSON.stringify(manager.getChoice()), consentRevision(consentConfig)));
- const analytics = analyticsAllowed();
+ const choice = parseConsent(JSON.stringify(manager?.getChoice() ?? null), consentRevision(consentConfig));
+ const recording = choice?.experience === true;
+ const analytics = Boolean(manager?.hasAnalytics && choice?.analytics);
  if (!analytics && !recording) return false;
  const clean = cleanEvent(name, params);
  if (!clean) return false;
- const context = safePageContext(location.href, document.referrer, document.title);
  if (recording && ['generate_lead', 'inquiry_submit', 'package_select', 'contact_click'].includes(name)) {
   (window as unknown as { clarity?: (...args: unknown[]) => void }).clarity?.('event', name);
  }
  if (!analytics) return recording;
+ const context = safePageContext(location.href, document.referrer, document.title, choice?.googleAds === true);
  const { dataLayer, gtag } = window as unknown as { dataLayer: unknown[]; gtag?: (...args: unknown[]) => void };
  if (name.startsWith('calculator_')) {
   // Use the Google tag already initialized by GTM. Only send to Vizitor's GA4 destination.

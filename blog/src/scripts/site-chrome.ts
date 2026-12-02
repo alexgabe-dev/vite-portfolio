@@ -88,6 +88,13 @@ const dialog = $<HTMLDialogElement>('.consent-dialog');
 const analyticsBox = $<HTMLInputElement>('#consent-analytics');
 const experienceBox = $<HTMLInputElement>('#consent-experience');
 const metaBox = $<HTMLInputElement>('#consent-meta');
+const googleAdsBox = $<HTMLInputElement>('#consent-google-ads');
+function syncGoogleAdsAvailability() {
+  if (!googleAdsBox) return;
+  googleAdsBox.disabled = !analyticsBox?.checked;
+  if (googleAdsBox.disabled) googleAdsBox.checked = false;
+}
+analyticsBox?.addEventListener('change', syncGoogleAdsAvailability);
 const status = dialog?.parentElement?.querySelector<HTMLElement>('p[role="status"]');
 let opener: HTMLElement | null = null;
 let observing = false;
@@ -97,10 +104,12 @@ function sync() {
   if (analyticsBox) analyticsBox.checked = Boolean(choice?.analytics);
   if (experienceBox) experienceBox.checked = Boolean(choice?.experience);
   if (metaBox) metaBox.checked = Boolean(choice?.meta);
+  if (googleAdsBox) googleAdsBox.checked = Boolean(choice?.googleAds);
+  syncGoogleAdsAvailability();
   if (choice?.analytics && !observing) { observing = true; void import('../../../src/analytics-observer').then(m => m.startAnalytics()).catch(() => { observing = false; }); }
 }
-function save(analytics: boolean, experience = analytics, meta = analytics) {
-  const persisted = manager.save(analytics, experience, meta);
+function save(analytics: boolean, experience = analytics, meta = analytics, googleAds = analytics) {
+  const persisted = manager.save(analytics, experience, meta, googleAds);
   if (status) { status.textContent = persisted ? '' : 'A böngésződ nem engedi a beállítás mentését. A döntésed ezen az oldalon érvényes; új megnyitáskor ismét megkérdezlek.'; status.className = persisted ? 'sr-only' : 'consent-storage-message'; }
   if (dialog?.open) closeSettings();
   else if (document.activeElement?.closest('.consent-banner')) { const main = $<HTMLElement>('#main'); main?.setAttribute('tabindex', '-1'); main?.focus({ preventScroll: true }); }
@@ -120,7 +129,7 @@ if (dialog) {
   const [dReject, dAccept] = [...dialog.querySelectorAll<HTMLButtonElement>('.consent-dialog-bottom .consent-actions button')];
   dReject?.addEventListener('click', () => save(false));
   dAccept?.addEventListener('click', () => save(manager.hasAnalytics));
-  $('.consent-save', dialog)?.addEventListener('click', () => save(Boolean(analyticsBox?.checked), Boolean(experienceBox?.checked), Boolean(metaBox?.checked)));
+  $('.consent-save', dialog)?.addEventListener('click', () => save(Boolean(analyticsBox?.checked), Boolean(experienceBox?.checked), Boolean(metaBox?.checked), Boolean(googleAdsBox?.checked)));
   $('.consent-close', dialog)?.addEventListener('click', closeSettings);
   dialog.addEventListener('cancel', e => { e.preventDefault(); closeSettings(); });
 }
