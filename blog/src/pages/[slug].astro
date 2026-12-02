@@ -1,5 +1,6 @@
 ---
 import BlogLayout from '../layouts/BlogLayout.astro';
+import BlackFridayCalculator from '../components/BlackFridayCalculator.astro';
 import { type Post, SITE, absolute, coverOf, titleHtml, serviceFor, artFor, artSrc, authorOf, baseGraph, categoryOf, categoryUrl, formatDate, mediaOf, modifiedAt, posts, postUrl, relatedTo, serviceLabels } from '../lib/data';
 import { renderPost } from '../lib/render';
 import { imageAttrs } from '../lib/images';
@@ -23,14 +24,20 @@ const rendered = redirectTo ? null : await renderPost(post);
 const related = relatedTo(post);
 const service = post.services.find(s => serviceLabels[s]);
 const path = postUrl(post);
+const calculatorSlug = 'black-friday-akcio-megterulese';
+const hasCalculator = !redirectTo && (post.slug === calculatorSlug || post.previousSlugs.includes(calculatorSlug));
 const shareUrl = encodeURIComponent(absolute(path));
 const baseTitle = (post.metaTitle || post.title).trim();
 // One title format site-wide: strip any brand suffix the editor typed, then add the standard one.
-const title = `${baseTitle.replace(/\s*[|–-]\s*vizitor(?:\.hu| blog)?\s*$/i, '')} | vizitor.hu`;
-const description = post.metaDescription || post.excerpt;
+const title = hasCalculator ? 'Black Friday-akció megtérülése – kalkulátor | vizitor.hu' : `${baseTitle.replace(/\s*[|–-]\s*vizitor(?:\.hu| blog)?\s*$/i, '')} | vizitor.hu`;
+const description = hasCalculator
+  ? 'Black Friday-kalkulátor webshopoknak. Számold ki a rendelésenkénti fedezetet és azt, hány akciós rendelés kell a normál fedezethez.'
+  : post.metaDescription || post.excerpt;
 const coverSizes = '(min-width: 1392px) 550px, (min-width: 1101px) 39vw, (min-width: 721px) 40vw, (min-width: 601px) calc(100vw - 48px), calc(100vw - 40px)';
 const preload = cover ? { href: (cover.variants.find(v => v.width >= 800) || cover.variants[cover.variants.length - 1]).src, srcset: cover.variants.map(v => `${v.src} ${v.width}w`).join(', '), sizes: coverSizes } : undefined;
-const hasToc = (rendered?.toc.filter(e => e.level === 2).length || 0) >= 2;
+const toc = rendered?.toc.filter(entry => entry.level === 2) || [];
+if (hasCalculator) toc.push({ id: 'black-friday-kalkulator', text: 'Black Friday-kalkulátor webshopoknak', level: 2 });
+const hasToc = toc.length >= 2;
 const sideService = serviceFor(post);
 const authorNode = { '@type': 'Person', '@id': SITE + '/blog/#author-' + author.slug, name: author.name, ...(author.jobTitle ? { jobTitle: author.jobTitle } : {}), ...(author.sameAs.length ? { sameAs: author.sameAs } : {}), worksFor: { '@id': SITE + '/#organization' } };
 const jsonLd = rendered && { '@context': 'https://schema.org', '@graph': [
@@ -85,7 +92,7 @@ const jsonLd = rendered && { '@context': 'https://schema.org', '@graph': [
             <details class="blog-mobile-toc">
               <summary>A cikkben</summary>
               <nav aria-label="Tartalomjegyzék">
-                {rendered!.toc.filter(e => e.level === 2).map(e => <a href={'#' + e.id}>{e.text}</a>)}
+                {toc.map(e => <a href={'#' + e.id}>{e.text}</a>)}
               </nav>
             </details>
           )}
@@ -94,7 +101,7 @@ const jsonLd = rendered && { '@context': 'https://schema.org', '@graph': [
               <nav class="privacy-toc blog-toc" aria-label="Tartalomjegyzék">
                 <p class="eyebrow">A cikkben</p>
                 <span class="blog-progress" aria-hidden="true"><i></i></span>
-                {rendered!.toc.filter(e => e.level === 2).map(e => <a href={'#' + e.id}>{e.text}<span aria-hidden="true">·</span></a>)}
+                {toc.map(e => <a href={'#' + e.id}>{e.text}<span aria-hidden="true">·</span></a>)}
               </nav>
             )}
             <div class="blog-share">
@@ -120,6 +127,7 @@ const jsonLd = rendered && { '@context': 'https://schema.org', '@graph': [
         <div class="blog-document" id="cikk">
           {cover && !cover.generated && (cover.caption || cover.credit) && <p class="blog-cover-credit">Borítókép: {[cover.caption, cover.credit].filter(Boolean).join(' · ')}</p>}
           <div class="post-prose" set:html={rendered!.html} />
+          {hasCalculator && <BlackFridayCalculator />}
           {post.sources.length > 0 && (
             <section class="post-sources" aria-labelledby="sources-title">
               <h2 id="sources-title">Források</h2>
