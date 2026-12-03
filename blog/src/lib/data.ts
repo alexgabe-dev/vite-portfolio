@@ -9,6 +9,8 @@ export type Post = {
   author: Id; category: Id; publishedAt: string; contentUpdatedAt: string | null; coverImage: Id | null;
   metaTitle: string | null; metaDescription: string | null; shareImage: Id | null; relatedPosts: Id[];
   services: string[]; sources: { title: string; url: string; publisher: string | null }[];
+  /** CMS: „Kiemelt a blog főoldalán”. Régebbi exportban hiányozhat. */
+  featured?: boolean;
 };
 export type Author = { id: Id; slug: string; name: string; jobTitle: string | null; bio: string | null; photo: Id | null; sameAs: string[] };
 export type Category = { id: Id; slug: string; name: string; description: string | null };

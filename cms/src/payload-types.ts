@@ -219,6 +219,7 @@ export interface Post {
    * Bejelölve a következő publikáláskor a frissítés dátuma a mai nap lesz.
    */
   significantUpdate?: boolean | null;
+  featured?: boolean | null;
   /**
    * Ezekről a címekről a blog átirányít az aktuálisra.
    */
@@ -491,6 +492,7 @@ export interface PostsSelect<T extends boolean = true> {
   publishedAt?: T;
   contentUpdatedAt?: T;
   significantUpdate?: T;
+  featured?: T;
   previousSlugs?:
     | T
     | {

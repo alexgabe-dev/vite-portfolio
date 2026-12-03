@@ -193,7 +193,8 @@ A mentés, az ellenőrzés és a visszaállítás helyben Docker Compose-zal ki 
 5. **Módosítások közzététele:** publikálás, ezután indul a weboldal frissítése. Az állapot az Élesítési naplóban követhető, ez helyben kb. 10 mp, Vercelen pár perc.
 6. **Publikált cikk módosítása:** a szerkesztés piszkozatként mentődik, az állapot „Megváltozott”. A publikus oldal mindaddig változatlan, amíg újra rá nem nyomsz a „Módosítások közzététele” gombra.
    - Ha a módosítás érdemi (nem elírásjavítás), jelöld be az **„Ez érdemi tartalmi frissítés”** jelölőt. Ekkor a frissítés dátuma bekerül a cikkbe, a strukturált adatba és a sitemapbe.
-7. **Slug módosítása publikálás után:** a régi cím bekerül a „Korábbi címek” közé, és a blog átirányít az újra (lásd lent).
+7. **Kiemelés a blog főoldalán:** az oldalsáv **„Kiemelt a blog főoldalán”** jelölőjével a cikk a blog főoldalán a nagy kiemelt helyre kerül, „Ajánlott” címkével. Ha több cikk is be van jelölve, a legfrissebb közülük. Ha egy sincs, a legutóbb publikált cikk áll elöl („Legfrissebb”). A változás publikálás után él.
+8. **Slug módosítása publikálás után:** a régi cím bekerül a „Korábbi címek” közé, és a blog átirányít az újra (lásd lent).
 8. **Visszavonás:** a cikk jobb felső **⋮** menüje → **Közzététel visszavonása** → Megerősítés. A következő buildben a cikk eltűnik a listákból, a kategóriákból, a sitemapből és az RSS-ből, a címe pedig 404-et ad.
 
 ## Átirányítás slugváltozásnál
