@@ -4,6 +4,7 @@ import BlackFridayCalculator from '../components/BlackFridayCalculator.astro';
 import { type Post, SITE, absolute, coverOf, titleHtml, serviceFor, artFor, artSrc, authorOf, baseGraph, categoryOf, categoryUrl, formatDate, mediaOf, modifiedAt, posts, postUrl, relatedTo, serviceLabels } from '../lib/data';
 import { renderPost } from '../lib/render';
 import { imageAttrs } from '../lib/images';
+import { datasetDoiForArticle } from '../../../src/content/datasets';
 
 export function getStaticPaths() {
   const live = posts.map(post => ({ params: { slug: post.slug }, props: { post, redirectTo: undefined as string | undefined } }));
@@ -39,6 +40,8 @@ const toc = rendered?.toc.filter(entry => entry.level === 2) || [];
 if (hasCalculator) toc.push({ id: 'black-friday-kalkulator', text: 'Black Friday-kalkulátor webshopoknak', level: 2 });
 const hasToc = toc.length >= 2;
 const sideService = serviceFor(post);
+// Ha egy nyílt adatkészlet erre a cikkre hivatkozik, a cikk az adatkészlet verzió-DOI-jára épül.
+const datasetDoi = datasetDoiForArticle(absolute(path));
 const authorNode = { '@type': 'Person', '@id': SITE + '/blog/#author-' + author.slug, name: author.name, ...(author.jobTitle ? { jobTitle: author.jobTitle } : {}), ...(author.sameAs.length ? { sameAs: author.sameAs } : {}), worksFor: { '@id': SITE + '/#organization' } };
 const jsonLd = rendered && { '@context': 'https://schema.org', '@graph': [
   ...baseGraph,
@@ -47,6 +50,7 @@ const jsonLd = rendered && { '@context': 'https://schema.org', '@graph': [
     headline: post.title, description, inLanguage: 'hu-HU', datePublished: post.publishedAt, dateModified: modified || post.publishedAt,
     author: authorNode, publisher: { '@id': SITE + '/#organization' }, isPartOf: { '@id': SITE + '/#website' },
     articleSection: category.name, wordCount: rendered.words,
+    ...(datasetDoi ? { isBasedOn: 'https://doi.org/' + datasetDoi } : {}),
     ...(share ? { image: [absolute(share.og), ...(cover ? [absolute(cover.variants[cover.variants.length - 1].src)] : [])] } : {}),
     ...(post.sources.length ? { citation: post.sources.map(s => ({ '@type': 'CreativeWork', name: s.title, url: s.url, ...(s.publisher ? { publisher: s.publisher } : {}) })) } : {}),
   },
