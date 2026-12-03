@@ -1,0 +1,987 @@
+﻿id,iparag,regio,status,http_status,https_ok,http_to_https,psi_status,psi_score,lcp_ms,cls,tbt_ms,fcp_ms,speed_index_ms,total_kb,request_count,lighthouse_version,crux_scope,crux_overall,crux_lcp_p75_ms,crux_cls_p75,crux_inp_p75_ms,crux_fcp_p75_ms,crux_ttfb_p75_ms,browser_status,has_viewport,tel_link_count,mailto_link_count,form_count,footer_year,tracker_before_consent,tracker_google_analytics,tracker_facebook,tracker_clarity,tracker_doubleclick,tracker_tiktok,tracker_hotjar,tracker_count,google_tag_manager_loaded,google_consent_gcs,tracking_cookies,banner_visible,banner_provider,cmp_scripts,cms,cms_detail,kozel_ures_oldal
+kkv26-0001,ügyvéd és könyvelő,budapest,ok,200,1,0,ok,75,6169,0,61,2194,3341,970,34,13.6.0,,,,,,,,ok,1,0,0,0,2011,1,1,1,0,1,0,0,3,0,,_ga _gid _ga_<id>,1,általános,,egyéb,nem azonosított,0
+kkv26-0002,virágbolt és ajándék,videk,ok,200,1,1,ok,99,1651,0,0,1051,3295,170,23,13.6.0,,,,,,,,ok,1,2,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0003,virágbolt és ajándék,budapest,ok,200,1,1,ok,82,2268,0,265,2268,9539,3420,170,13.6.0,,,,,,,,ok,1,0,0,0,2024,1,1,0,0,0,0,0,1,1,G100,,1,CookieYes,CookieYes,WordPress,WordPress + WooCommerce,0
+kkv26-0004,fogászat,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0005,fodrászat és szépségszalon,budapest,ok,200,0,1,ok,75,5999,0.043,60,1364,4761,1040,68,13.6.0,oldal,SLOW,3021,0,100,2890,2639,ok,1,2,0,0,2025,1,1,0,0,0,0,0,1,1,G100,,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0006,szakiparos és építőipar,budapest,ok,200,1,1,ok,71,7452,0,48,2060,4613,1050,40,13.6.0,,,,,,,,ok,1,0,0,3,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0007,virágbolt és ajándék,budapest,ok,200,1,1,ok,64,14281,0,0,4450,4601,8730,61,13.6.0,oldal,FAST,1167,0,60,1076,556,ok,1,0,1,1,,1,1,0,0,0,0,0,1,0,,_ga _ga_<id>,1,általános,,egyéb,nem azonosított,0
+kkv26-0008,optika,ismeretlen,ok,200,1,1,ok,71,5379,0,91,3151,4954,740,79,13.6.0,,,,,,,,ok,1,0,1,1,2026,1,0,1,0,0,0,0,1,0,,_fbp,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0009,étterem,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0010,fogászat,budapest,ok,200,1,1,ok,42,17929,0.561,0,1834,14023,3540,56,13.6.0,oldal,SLOW,3035,0,72,2643,2435,ok,1,4,3,3,,0,0,0,0,0,0,0,0,0,,,1,általános,,WordPress,WordPress,0
+kkv26-0011,szakiparos és építőipar,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0012,étterem,videk,ok,200,1,1,ok,43,23402,0.215,268,3332,14480,7610,89,13.6.0,,,,,,,,ok,1,1,1,2,2026,1,1,0,0,1,0,0,2,1,G111,_ga_<id> _ga _gcl_au,0,,,egyéb,nem azonosított,0
+kkv26-0013,virágbolt és ajándék,ismeretlen,http_4xx,403,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0014,étterem,ismeretlen,ok,200,1,0,ok,68,13420,0,0,2449,4970,4430,20,13.6.0,,,,,,,,ok,1,0,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0015,autószerviz,videk,ok,200,1,1,ok,87,3152,0.037,228,945,4183,2260,83,13.6.0,,,,,,,,ok,1,4,2,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0016,fodrászat és szépségszalon,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0017,szakiparos és építőipar,videk,ok,200,1,1,ok,40,5851,0.023,838,4450,24038,49520,711,13.6.0,oldal,FAST,1847,0.04,129,1474,748,ok,1,19,33,3,2020,1,1,0,0,0,0,0,1,0,,_ga _gid,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0018,autószerviz,videk,ok,200,1,0,ok,65,6576,0.001,0,2295,10271,1010,49,13.6.0,,,,,,,,ok,0,0,0,4,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0019,optika,videk,ok,200,1,1,ok,81,1254,0,567,1254,5483,2180,48,13.6.0,,,,,,,,ok,1,4,2,2,2026,1,1,1,0,1,0,0,3,1,,_gcl_au _ga_<id> _ga _fbp,1,Complianz,Complianz,WordPress,WordPress + WooCommerce,0
+kkv26-0020,autószerviz,videk,ok,200,1,1,ok,52,18870,0.343,6,1208,6315,3690,37,13.6.0,,,,,,,,ok,1,0,1,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0021,étterem,ismeretlen,ok,200,0,0,ok,,,0.725,,,,210,14,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0022,szálláshely,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0023,fogászat,budapest,ok,200,1,1,ok,80,1514,0.007,427,1514,10274,6430,142,13.6.0,,,,,,,,ok,1,0,1,1,,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,1,általános,,WordPress,WordPress,0
+kkv26-0024,szálláshely,videk,ok,200,1,1,ok,73,6573,0.058,156,1540,3277,3220,221,13.6.0,,,,,,,,ok,1,1,1,1,,0,0,0,0,0,0,0,0,0,,,0,,,Wix,Wix,0
+kkv26-0025,szálláshely,videk,ok,200,1,1,ok,54,71702,0,286,3198,12926,15490,52,13.6.0,,,,,,,,ok,1,0,2,1,2026,1,1,0,0,0,0,0,1,0,G100,,0,,,egyéb,nem azonosított,0
+kkv26-0026,virágbolt és ajándék,ismeretlen,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0027,ügyvéd és könyvelő,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0028,szálláshely,ismeretlen,ok,200,0,0,ok,87,3304,0.009,0,1830,5304,1760,38,13.6.0,,,,,,,,ok,0,0,1,0,2009,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,Drupal,0
+kkv26-0029,autószerviz,budapest,ok,200,1,1,ok,94,2868,0.054,0,968,3016,330,28,13.6.0,,,,,,,,ok,0,0,0,4,,1,0,0,0,1,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0030,autószerviz,videk,ok,200,0,0,ok,94,752,0.144,0,752,1119,20,6,13.6.0,,,,,,,,ok,1,0,1,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0031,állatorvos,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0032,autószerviz,videk,ok,200,1,1,ok,73,8029,0,0,1099,4388,2050,60,13.6.0,,,,,,,,ok,1,2,0,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0033,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,78,4846,0,223,1711,1711,2070,183,13.6.0,,,,,,,,ok,1,1,1,0,,1,0,1,0,0,0,0,1,0,,_fbp,0,,,Wix,Wix,0
+kkv26-0034,fogászat,budapest,ok,200,1,0,ok,100,757,0,0,757,1604,0,1,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,1
+kkv26-0035,szálláshely,videk,ok,200,0,0,ok,65,10864,0.001,0,2191,7621,1940,50,13.6.0,,,,,,,,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0036,szakiparos és építőipar,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0037,szakiparos és építőipar,budapest,ok,200,1,1,ok,97,2401,0.068,14,1068,1951,540,37,13.6.0,,,,,,,,ok,1,1,1,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,Next.js,0
+kkv26-0038,fogászat,budapest,ok,200,1,1,ok,56,10006,0.035,286,4820,5272,1440,62,13.6.0,,,,,,,,ok,1,0,0,0,2026,1,1,1,0,1,0,0,3,0,,_gcl_au _fbp,1,általános,,egyéb,nem azonosított,0
+kkv26-0039,autószerviz,videk,ok,200,1,1,ok,47,15376,0.447,0,1351,8550,8130,84,13.6.0,,,,,,,,ok,1,4,3,3,,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,PrestaShop,0
+kkv26-0040,virágbolt és ajándék,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0041,optika,videk,ok,200,1,1,ok,63,15376,0.001,178,2101,7601,5100,83,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0042,állatorvos,budapest,ok,200,1,1,ok,68,33180,0,31,2591,4862,6310,84,13.6.0,,,,,,,,ok,1,6,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0043,fogászat,ismeretlen,ok,200,1,1,ok,49,10951,0.036,373,5039,8392,3550,110,13.6.0,oldal,SLOW,3455,0.04,105,3442,1995,ok,1,2,1,0,2026,1,1,1,0,1,0,0,3,0,,_fbp,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0044,szálláshely,ismeretlen,ok,200,1,1,ok,69,5776,0.008,89,1993,7953,2800,105,13.6.0,,,,,,,,ok,1,0,1,0,,1,0,0,0,1,0,0,1,0,,,1,Moove GDPR,,WordPress,WordPress,0
+kkv26-0045,ügyvéd és könyvelő,videk,ok,200,0,0,ok,75,5390,0,45,2405,3831,720,40,13.6.0,,,,,,,,ok,1,0,0,0,2016,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,0,,,WordPress,WordPress,0
+kkv26-0046,virágbolt és ajándék,budapest,http_4xx,403,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0047,szakiparos és építőipar,videk,ok,200,1,1,ok,85,3846,0,0,2260,3714,920,31,13.6.0,,,,,,,,ok,1,0,2,1,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0048,virágbolt és ajándék,budapest,ok,200,1,0,ok,65,5125,0,37,5125,6915,2360,79,13.6.0,origin,AVERAGE,1438,0,,1433,1147,ok,1,0,0,1,2026,1,1,1,0,0,0,0,2,0,,_ga _gid _ga_<id>,0,,,egyéb,OpenCart,0
+kkv26-0049,autószerviz,budapest,ok,200,1,1,ok,68,8381,0.028,20,2288,5669,4840,30,13.6.0,oldal,FAST,1212,0.06,77,917,502,ok,1,0,0,5,,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga _gid,0,,,egyéb,nem azonosított,0
+kkv26-0050,szakiparos és építőipar,videk,ok,200,1,1,ok,69,3335,0.226,256,1984,6503,3540,56,13.6.0,origin,AVERAGE,1600,0.19,105,1139,631,ok,1,4,1,1,2019,1,1,1,0,1,0,0,3,0,,_fbp _ga_<id> _ga,1,általános,,egyéb,nem azonosított,0
+kkv26-0051,állatorvos,videk,ok,200,1,1,ok,99,1859,0.001,0,924,2898,410,18,13.6.0,,,,,,,,ok,1,4,1,0,,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0052,állatorvos,budapest,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0053,étterem,budapest,ok,200,1,1,ok,66,15657,0,93,1785,7295,3470,67,13.6.0,,,,,,,,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0054,optika,ismeretlen,ok,200,1,1,ok,64,4952,0.294,61,1875,4146,1350,41,13.6.0,,,,,,,,ok,1,0,1,1,,0,0,0,0,0,0,0,0,0,,,0,,Cookiebot,WordPress,WordPress,0
+kkv26-0055,virágbolt és ajándék,ismeretlen,ok,200,1,1,ok,60,14344,0.092,97,3466,6160,4820,166,13.6.0,origin,AVERAGE,2594,0,,1454,608,ok,1,1,5,3,2025,0,0,0,0,0,0,0,0,0,,,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0056,optika,ismeretlen,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0057,optika,videk,ok,200,1,1,ok,98,1801,0,116,1015,2529,3020,34,13.6.0,,,,,,,,ok,1,4,1,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,Next.js,0
+kkv26-0058,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,63,5781,0.143,23,2724,6831,1350,79,13.6.0,,,,,,,,ok,1,1,1,0,,1,1,0,0,1,0,0,2,0,,_ga _ga_<id>,0,,,egyéb,nem azonosított,0
+kkv26-0059,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,57,4426,0.597,0,1536,5471,1280,41,13.6.0,,,,,,,,ok,1,2,0,1,2024,0,0,0,0,0,0,0,0,0,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0060,virágbolt és ajándék,budapest,ok,200,1,1,ok,70,4056,0,465,1704,5676,2080,66,13.6.0,oldal,FAST,1202,0.05,126,1106,564,ok,1,3,3,3,,1,1,1,0,0,0,0,2,1,G100,_fbp,1,általános,,UNAS,UNAS,0
+kkv26-0061,optika,videk,ok,200,1,1,ok,55,9602,0.018,479,2731,5045,4160,118,13.6.0,oldal,AVERAGE,2518,0.01,161,2521,1732,ok,1,1,1,2,,1,1,1,0,1,0,1,4,1,,_gcl_au _ga_<id> _ga,1,általános,,egyéb,nem azonosított,0
+kkv26-0062,fodrászat és szépségszalon,videk,ok,200,1,1,ok,76,3457,0.188,0,1203,6890,600,16,13.6.0,,,,,,,,ok,1,0,0,2,2024,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0063,fogászat,videk,ok,200,1,1,ok,62,18015,0.186,0,1215,5261,3710,27,13.6.0,,,,,,,,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0064,fogászat,ismeretlen,ok,200,1,1,ok,72,8183,0.002,65,1697,4254,2380,84,13.6.0,,,,,,,,ok,1,0,0,1,2026,0,0,0,0,0,0,0,0,0,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0065,ügyvéd és könyvelő,ismeretlen,ok,200,1,1,ok,79,5162,0.021,0,2005,3020,670,23,13.6.0,,,,,,,,ok,0,0,0,0,,1,1,0,0,0,0,0,1,0,,_ga _gid,0,,,egyéb,nem azonosított,0
+kkv26-0066,szakiparos és építőipar,videk,ok,200,1,1,ok,89,2732,0,29,1796,6623,2360,47,13.6.0,,,,,,,,ok,1,3,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0067,fogászat,ismeretlen,ok,200,1,1,ok,45,39826,0,648,2953,9311,9790,166,13.6.0,origin,AVERAGE,2423,0,91,1961,1400,ok,1,3,2,1,2024,1,1,1,0,1,0,0,3,0,,_ga_<id> _ga _fbp,1,Cookiebot,Cookiebot,WordPress,WordPress,0
+kkv26-0068,szálláshely,videk,ok,200,0,0,lighthouse_hiba,,,,,,,,,,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,
+kkv26-0069,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,62,19078,0.101,66,1656,9955,5600,63,13.6.0,,,,,,,,ok,1,4,4,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0070,optika,budapest,ok,200,1,1,ok,41,3451,0.366,909,2101,11546,2750,113,13.6.0,origin,FAST,1497,0.02,178,1131,474,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0071,fogászat,budapest,ok,200,1,1,ok,56,22651,0,318,2857,7912,6940,230,13.6.0,origin,FAST,1904,0,145,1228,728,ok,1,3,2,65,,1,1,0,0,0,0,0,1,1,G100,,1,általános,,egyéb,PrestaShop,0
+kkv26-0072,állatorvos,videk,ok,200,1,1,ok,55,6001,0.355,0,901,6728,1490,44,13.6.0,,,,,,,,ok,1,1,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0073,virágbolt és ajándék,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0074,fogászat,budapest,ok,200,1,1,ok,94,3011,0,0,911,2414,480,15,13.6.0,,,,,,,,ok,1,5,1,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,Next.js,0
+kkv26-0075,fogászat,budapest,ok,200,1,1,ok,81,4137,0.05,34,2297,4629,1280,62,13.6.0,,,,,,,,ok,1,1,1,0,2015,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,0,,,egyéb,nem azonosított,0
+kkv26-0076,fogászat,videk,ok,200,1,0,ok,19,15061,0.903,665,4079,7245,7320,38,13.6.0,oldal,AVERAGE,1908,0.02,103,1834,1002,ok,1,6,1,2,2026,1,1,1,0,1,0,0,3,1,,_ga _ga_<id> _fbp _gcl_au,0,,,egyéb,nem azonosított,0
+kkv26-0077,étterem,videk,ok,200,1,1,ok,79,4504,0.001,198,2104,2908,2850,33,13.6.0,oldal,AVERAGE,2031,0,89,2013,1315,ok,1,2,2,0,,1,1,0,0,0,0,0,1,1,,_ga_<id> _ga,0,,,egyéb,Webnode,0
+kkv26-0078,fogászat,videk,ok,200,1,1,ok,89,2910,0.04,0,793,6193,1100,53,13.6.0,,,,,,,,ok,0,0,0,0,,1,1,0,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0079,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,64,8145,0.01,0,3412,5629,13790,36,13.6.0,,,,,,,,ok,1,1,1,0,2025,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0080,állatorvos,videk,ok,200,1,1,ok,69,10532,0,1,1690,5631,2030,84,13.6.0,origin,FAST,1454,0,,1275,745,ok,1,6,1,1,2025,0,0,0,0,0,0,0,0,0,,,1,Complianz,Complianz,WordPress,WordPress,0
+kkv26-0081,szálláshely,videk,ok,200,0,0,ok,100,920,0,0,920,2504,40,9,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0082,ügyvéd és könyvelő,videk,ok,200,0,0,ok,55,10226,0.003,61,10226,17329,1740,65,13.6.0,,,,,,,,ok,0,0,0,2,,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0083,állatorvos,budapest,ok,200,1,1,ok,70,8916,0.001,15,1728,5571,2300,221,13.6.0,oldal,FAST,923,0,69,631,303,ok,1,2,2,0,2025,0,0,0,0,0,0,0,0,0,,,1,általános,,Wix,Wix,0
+kkv26-0084,állatorvos,budapest,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0085,étterem,videk,ok,200,1,1,ok,71,11593,0,68,1468,4953,3870,33,13.6.0,oldal,AVERAGE,1836,0,85,1444,1271,ok,1,0,0,0,2025,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0086,fogászat,ismeretlen,ok,200,1,0,ok,100,786,0,0,786,1355,0,1,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,1
+kkv26-0087,étterem,videk,ok,200,1,1,ok,46,9503,0.684,15,1557,6170,2420,75,13.6.0,oldal,AVERAGE,1990,0,69,1588,970,ok,1,2,1,2,,1,0,1,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0088,állatorvos,videk,ok,200,1,1,ok,73,4732,0.033,5,2283,7697,1050,33,13.6.0,,,,,,,,ok,1,0,2,0,,0,0,0,0,0,0,0,0,0,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0089,szálláshely,ismeretlen,ok,200,0,0,ok,85,2105,0.256,0,1502,3456,100,8,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0090,virágbolt és ajándék,ismeretlen,ok,200,1,1,ok,59,15001,0.116,193,1942,8399,2630,168,13.6.0,,,,,,,,ok,1,0,0,4,2020,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0091,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,70,9020,0.01,54,2270,4645,1950,37,13.6.0,origin,AVERAGE,1398,0,83,1369,881,ok,1,0,0,1,,1,1,0,0,0,0,0,1,0,G100,,0,,,egyéb,Webnode,0
+kkv26-0092,szálláshely,videk,ok,200,1,0,ok,64,9261,0.001,2,2794,7310,2250,70,13.6.0,,,,,,,,ok,1,0,0,2,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0093,virágbolt és ajándék,budapest,ok,200,1,1,ok,64,4974,0.009,325,2573,7075,3190,120,13.6.0,oldal,FAST,1229,0,147,1159,474,ok,1,0,1,1,,1,1,0,0,1,0,0,2,0,G111,_ga_<id> _ga _gcl_au,1,általános,,WordPress,WordPress + WooCommerce,0
+kkv26-0094,ügyvéd és könyvelő,videk,ok,200,1,1,ok,99,1555,0.02,0,1555,3052,650,24,13.6.0,,,,,,,,ok,1,0,0,0,2026,1,1,0,0,0,0,0,1,0,,_ga _gid,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0095,szálláshely,videk,ok,200,1,1,ok,89,3038,0.019,0,2438,4126,260,35,13.6.0,origin,AVERAGE,1385,0.01,,1322,895,ok,0,0,0,5,2026,1,1,0,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0096,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,82,4526,0.024,128,1412,2450,2000,191,13.6.0,,,,,,,,ok,1,0,0,0,2008,0,0,0,0,0,0,0,0,0,,,0,,,Wix,Wix,0
+kkv26-0097,fodrászat és szépségszalon,videk,ok,200,1,1,ok,68,3128,0.721,0,1576,3787,630,38,13.6.0,,,,,,,,ok,1,1,0,0,2015,1,1,1,0,0,0,0,2,0,,,0,,,Joomla,Joomla,0
+kkv26-0098,ügyvéd és könyvelő,ismeretlen,ok,200,0,0,ok,86,4050,0.003,1,1723,2891,610,56,13.6.0,,,,,,,,ok,0,0,0,0,,1,1,0,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0099,állatorvos,budapest,ok,200,1,1,ok,73,5630,0,81,2178,4994,1870,69,13.6.0,oldal,FAST,1301,0,86,1217,,ok,1,4,3,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,Webnode,0
+kkv26-0100,szálláshely,videk,ok,200,1,1,ok,91,2117,0.036,3,2117,6560,810,24,13.6.0,,,,,,,,ok,1,3,3,0,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0101,szálláshely,ismeretlen,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0102,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,96,2440,0,0,1539,3497,3000,16,13.6.0,,,,,,,,ok,1,1,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0103,fodrászat és szépségszalon,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0104,fogászat,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0105,ügyvéd és könyvelő,budapest,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0106,optika,videk,ok,200,1,1,ok,70,7954,0,122,2254,4581,1290,29,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,1,,,0,,,egyéb,Webnode,0
+kkv26-0107,virágbolt és ajándék,ismeretlen,ok,200,1,1,ok,51,8999,0,439,2632,10613,4940,173,13.6.0,,,,,,,,ok,1,0,0,0,,1,1,1,1,1,0,0,4,0,,_ga_<id> _ga _clck _fbp,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0108,virágbolt és ajándék,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0109,ügyvéd és könyvelő,videk,ok,200,1,1,ok,65,5551,0.011,322,1391,6864,2560,77,13.6.0,,,,,,,,ok,1,3,3,2,2026,0,0,0,0,0,0,0,0,0,,,1,Moove GDPR,,WordPress,WordPress,0
+kkv26-0110,virágbolt és ajándék,ismeretlen,ok,200,1,1,ok,29,13816,3.289,176,6033,9184,3100,103,13.6.0,,,,,,,,ok,1,0,0,0,2024,0,0,0,0,0,0,0,0,0,,,0,,,Squarespace,Squarespace,0
+kkv26-0111,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,94,1542,0.095,0,1542,4512,700,75,13.6.0,,,,,,,,ok,1,3,1,0,2026,0,0,0,0,0,0,0,0,0,,,0,,Complianz,WordPress,WordPress + WooCommerce,0
+kkv26-0112,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,86,1984,0,348,1984,5245,3450,99,13.6.0,,,,,,,,ok,1,1,0,0,,1,1,1,0,0,0,0,2,0,G100,_fbp,0,,,WordPress,WordPress,0
+kkv26-0113,fogászat,budapest,ok,200,1,1,ok,95,2851,0.016,30,990,2472,500,34,13.6.0,origin,SLOW,2820,0,90,2747,2482,ok,1,5,0,5,,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0114,ügyvéd és könyvelő,budapest,ok,200,1,0,ok,90,2551,0.005,0,1822,6418,2240,74,13.6.0,,,,,,,,ok,1,0,0,1,2014,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0115,szálláshely,videk,ok,200,1,1,ok,58,4943,0.298,0,2652,6030,19180,66,13.6.0,,,,,,,,ok,1,0,0,0,,1,0,1,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0116,étterem,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0117,étterem,videk,ok,200,1,1,ok,82,3101,0,180,3101,5180,5840,63,13.6.0,oldal,FAST,1810,0,81,1798,705,ok,1,3,2,2,,1,1,0,0,0,0,0,1,0,G100,,0,,,Shoprenter,Shoprenter,0
+kkv26-0118,autószerviz,budapest,ok,200,1,1,ok,40,27297,1.319,27,1520,11146,9270,56,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0119,állatorvos,videk,ok,200,1,1,ok,95,1754,0,0,1317,5255,2060,17,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0120,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,63,12800,0,98,2287,9504,3980,445,13.6.0,oldal,FAST,2029,0,128,1058,592,ok,1,1,1,19,2026,1,1,1,0,1,0,0,3,0,G111,_ga _gcl_au _ga_<id> _fbp,0,,,Shopify,Shopify,0
+kkv26-0121,étterem,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0122,szálláshely,videk,ok,200,1,1,ok,89,2166,0.04,126,2166,6850,4610,44,13.6.0,,,,,,,,ok,1,2,3,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,Webnode,0
+kkv26-0123,autószerviz,videk,ok,200,1,1,ok,66,8300,0.002,22,2552,6659,2730,80,13.6.0,,,,,,,,ok,1,5,1,1,2026,1,1,0,0,1,0,0,2,0,,_ga_<id> _ga,1,általános,,egyéb,nem azonosított,0
+kkv26-0124,szálláshely,ismeretlen,ok,200,1,1,ok,72,6291,0.031,16,2346,4759,4040,84,13.6.0,,,,,,,,ok,1,1,2,0,2016,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,0,,,Joomla,Joomla,0
+kkv26-0125,virágbolt és ajándék,budapest,ok,200,1,1,ok,68,8326,0.083,13,1514,5983,2050,115,13.6.0,oldal,FAST,1160,0.01,96,1113,641,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,1,Moove GDPR,,WordPress,WordPress + WooCommerce,0
+kkv26-0126,autószerviz,ismeretlen,ok,200,1,1,ok,40,22237,1.291,15,1597,12198,8820,56,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0127,fogászat,videk,ok,200,1,1,ok,91,1523,0.004,168,1523,6823,1700,87,13.6.0,,,,,,,,ok,1,0,3,0,,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0128,szakiparos és építőipar,ismeretlen,ok,200,0,0,ok,92,2726,0,0,2126,4288,1950,26,13.6.0,,,,,,,,ok,0,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0129,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,45,5852,0.66,9,1982,9234,4560,90,13.6.0,,,,,,,,ok,1,2,1,2,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0130,fogászat,ismeretlen,ok,200,1,1,ok,71,5749,0.01,247,1708,4568,6810,77,13.6.0,oldal,FAST,909,0,138,905,421,ok,1,7,6,0,2026,1,1,1,0,0,0,0,2,1,G100,_fbp,1,általános,,egyéb,nem azonosított,0
+kkv26-0131,optika,videk,ok,200,1,1,ok,28,60616,0.252,1111,2235,9785,39540,182,13.6.0,,,,,,,,ok,1,0,0,0,,1,0,0,0,1,0,0,1,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0132,szálláshely,videk,ok,200,1,1,ok,58,11808,0.181,72,2996,5060,2780,102,13.6.0,,,,,,,,ok,1,1,0,1,,1,1,0,0,1,0,0,2,0,,_gcl_au,1,általános,,Joomla,Joomla,0
+kkv26-0133,fogászat,videk,ok,200,1,1,ok,61,6751,0,94,3352,9855,3180,122,13.6.0,oldal,AVERAGE,2218,0,,2038,,ok,1,3,5,1,2019,0,0,0,0,0,0,0,0,0,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0134,fogászat,videk,ok,200,1,1,ok,65,4461,0.29,30,2159,4172,1030,23,13.6.0,,,,,,,,ok,1,3,2,0,,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,0,,,egyéb,nem azonosított,0
+kkv26-0135,fodrászat és szépségszalon,videk,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0136,állatorvos,videk,ok,200,0,0,ok,97,2114,0.001,0,2114,2114,20,7,13.6.0,,,,,,,,ok,0,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0137,szakiparos és építőipar,videk,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0138,virágbolt és ajándék,budapest,ok,200,0,0,ok,77,3326,0.218,1,2280,4337,1840,60,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0139,étterem,videk,ok,200,1,1,ok,89,3433,0,0,1633,4012,27710,61,13.6.0,oldal,FAST,1752,0.06,90,1151,422,ok,1,1,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0140,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,56,11717,0.002,473,2153,5575,5060,99,13.6.0,,,,,,,,ok,1,0,0,2,,1,1,0,0,0,0,0,1,1,,_ga _gid _ga_<id>,0,,,WordPress,WordPress,0
+kkv26-0141,virágbolt és ajándék,budapest,ok,200,1,1,ok,39,10185,0.144,687,2740,9562,3170,123,13.6.0,oldal,AVERAGE,1804,0.14,146,1419,893,ok,1,0,3,3,2026,1,1,1,0,0,0,1,3,1,G100,,0,,,Shoprenter,Shoprenter,0
+kkv26-0142,állatorvos,budapest,ok,200,1,1,ok,52,6601,0,311,6601,8528,3670,79,13.6.0,oldal,AVERAGE,2450,0,,2344,260,ok,1,2,0,0,2022,1,1,1,0,1,0,0,3,1,,_gcl_au _fbp,1,általános,,egyéb,nem azonosított,0
+kkv26-0143,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,98,1501,0,0,1501,3894,1120,61,13.6.0,oldal,FAST,1161,0,135,1115,493,ok,1,1,1,0,2022,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0144,virágbolt és ajándék,videk,ok,200,1,1,ok,72,15175,0,62,1372,4405,6190,52,13.6.0,,,,,,,,ok,1,0,0,35,,1,1,1,0,0,0,0,2,0,,_ga_<id> _ga,0,,,egyéb,nem azonosított,0
+kkv26-0145,ügyvéd és könyvelő,ismeretlen,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0146,állatorvos,videk,ok,200,1,1,ok,59,16351,0.029,109,4660,7065,5920,91,13.6.0,,,,,,,,ok,1,1,2,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0147,optika,ismeretlen,ok,200,1,1,ok,60,16492,0.054,174,2402,9446,2870,91,13.6.0,oldal,AVERAGE,3186,0.01,,1983,880,ok,1,6,3,0,2026,1,1,1,0,1,0,0,3,1,,_gcl_au _ga_<id> _ga _fbp,0,,,WordPress,WordPress,0
+kkv26-0148,virágbolt és ajándék,ismeretlen,ok,200,1,0,ok,72,5467,0.001,0,2963,4543,1020,34,13.6.0,,,,,,,,ok,1,2,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0149,fogászat,ismeretlen,ok,200,1,0,ok,100,838,0,0,838,2922,30,2,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,1
+kkv26-0150,szálláshely,ismeretlen,ok,200,1,1,ok,52,15451,0.036,198,11296,14316,6470,52,13.6.0,origin,AVERAGE,1872,0,,1683,1275,ok,1,0,0,1,2015,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,1,Cookie Notice,,WordPress,WordPress + WooCommerce,0
+kkv26-0151,szálláshely,videk,ok,200,1,1,ok,70,3635,0.126,0,3635,9703,4910,109,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0152,optika,ismeretlen,ok,200,1,1,ok,76,4271,0,180,1963,6185,2850,88,13.6.0,,,,,,,,ok,1,0,2,2,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0153,ügyvéd és könyvelő,videk,ok,200,1,0,ok,44,4685,0.59,6,4685,8635,1450,17,13.6.0,,,,,,,,ok,1,0,1,0,2023,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0154,szálláshely,ismeretlen,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0155,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,99,1503,0.001,0,1203,3041,420,13,13.6.0,,,,,,,,ok,1,12,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0156,állatorvos,videk,ok,200,1,1,ok,55,13818,0.033,25,7218,14236,2430,27,13.6.0,,,,,,,,ok,1,4,2,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0157,étterem,videk,ok,200,1,1,ok,56,9440,0.068,455,2993,3735,2730,112,13.6.0,oldal,AVERAGE,2470,0,285,1991,942,ok,1,0,0,7,,1,0,0,0,1,0,0,1,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0158,szálláshely,videk,ok,200,0,0,ok,100,1213,0.01,0,1213,1358,60,3,13.6.0,,,,,,,,ok,1,0,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0159,optika,videk,ok,200,1,1,ok,72,6698,0.001,0,2343,3767,2140,21,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0160,szakiparos és építőipar,budapest,ok,200,0,0,ok,,,0,,,,50,5,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0161,állatorvos,budapest,ok,200,1,1,ok,45,9157,0.004,1186,2105,5364,3050,43,13.6.0,oldal,AVERAGE,1756,0,160,1411,881,ok,1,1,0,0,2025,1,1,1,0,1,0,0,3,1,G100,_gcl_au _ga _gid _fbp,0,,,egyéb,Webnode,0
+kkv26-0162,állatorvos,videk,ok,200,1,1,ok,66,14571,0.015,190,1105,6689,4040,75,13.6.0,oldal,FAST,1124,0,,881,429,ok,1,0,1,1,2026,1,0,0,0,1,0,0,1,0,,,1,CookieYes,CookieYes,WordPress,WordPress + WooCommerce,0
+kkv26-0163,optika,budapest,ok,200,1,1,ok,66,41116,0,12,1658,9295,13280,67,13.6.0,origin,FAST,,0,,1466,,ok,1,2,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0164,optika,ismeretlen,ok,200,1,0,ok,62,23830,0.001,386,1755,4546,12310,39,13.6.0,,,,,,,,ok,1,2,3,0,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,egyéb,nem azonosított,0
+kkv26-0165,fogászat,ismeretlen,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0166,étterem,ismeretlen,ok,200,1,1,ok,,,0,,4768,8669,14930,130,13.6.0,oldal,AVERAGE,2084,0,229,1946,1084,ok,1,2,2,1,2026,1,1,1,1,0,0,0,3,1,G100,,1,CookieYes,CookieYes,egyéb,Next.js,0
+kkv26-0167,ügyvéd és könyvelő,budapest,ok,200,1,0,ok,55,6455,0.095,354,3821,5615,2840,89,13.6.0,,,,,,,,ok,1,0,1,1,,0,0,0,0,0,0,0,0,1,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0168,szálláshely,ismeretlen,ok,200,1,1,ok,72,5931,0.08,103,1899,4970,6340,79,13.6.0,,,,,,,,ok,1,0,0,0,,1,1,1,0,0,0,0,2,0,,_fbp _ga _gid _ga_<id>,0,,,WordPress,WordPress,0
+kkv26-0169,étterem,videk,ok,200,1,1,ok,72,5563,0.019,3,2403,5412,2660,60,13.6.0,,,,,,,,ok,1,4,7,0,,1,1,1,0,0,0,0,2,0,,_ga_<id> _ga,1,általános,,WordPress,WordPress,0
+kkv26-0170,étterem,ismeretlen,ok,200,1,1,ok,55,14386,0.094,0,4057,12784,26280,47,13.6.0,oldal,AVERAGE,1790,0.11,104,1168,666,ok,1,2,0,0,,0,0,0,0,0,0,0,0,0,,,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0171,étterem,videk,ok,200,1,1,ok,57,10159,0.024,604,1663,3922,1790,54,13.6.0,oldal,AVERAGE,1654,0,86,1383,1061,ok,1,1,0,0,2026,1,1,0,0,0,0,0,1,1,G101,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0172,autószerviz,videk,ok,200,1,1,ok,54,4501,0,658,3018,9175,4010,264,13.6.0,,,,,,,,ok,1,5,2,3,,1,1,1,0,1,0,0,3,1,,_ga_<id> _ga _fbp,0,,,WordPress,WordPress,0
+kkv26-0173,szakiparos és építőipar,videk,ok,200,1,0,ok,62,15184,0.003,61,3738,6710,3490,49,13.6.0,,,,,,,,ok,1,1,2,0,,1,1,0,0,0,0,0,1,0,,_ga _gid,0,,,egyéb,nem azonosított,0
+kkv26-0174,autószerviz,videk,ok,200,1,0,ok,100,1381,0,0,1381,1381,0,2,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,1
+kkv26-0175,szálláshely,videk,ok,200,1,1,ok,94,1365,0,0,1168,6061,4320,48,13.6.0,,,,,,,,ok,1,2,2,5,,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0176,szálláshely,ismeretlen,ok,200,1,0,ok,46,6573,0.06,813,4137,4842,6730,57,13.6.0,oldal,AVERAGE,1622,0,153,1619,826,ok,1,1,1,2,2026,0,0,0,0,0,0,0,0,1,,,0,,,egyéb,nem azonosított,0
+kkv26-0177,állatorvos,videk,ok,200,1,1,ok,61,8103,0.033,304,1657,7873,5580,76,13.6.0,oldal,SLOW,2952,0,,2740,2527,ok,1,4,2,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0178,állatorvos,budapest,ok,200,1,1,ok,81,4504,0.015,0,1699,4192,1490,51,13.6.0,,,,,,,,ok,0,0,0,1,,1,1,1,0,0,0,0,2,0,,,0,,,WordPress,WordPress,0
+kkv26-0179,virágbolt és ajándék,videk,ok,200,0,0,ok,73,7757,0,99,1835,3310,1450,25,13.6.0,,,,,,,,ok,0,0,4,3,,1,1,0,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0180,fogászat,ismeretlen,ok,200,1,1,ok,48,5414,0.006,1262,1260,7391,2980,81,13.6.0,,,,,,,,ok,1,2,1,1,2022,1,1,1,1,0,0,0,3,1,G100,_fbp _clck,1,Cookiebot,Cookiebot,WordPress,WordPress,0
+kkv26-0181,optika,videk,ok,200,1,1,ok,85,3403,0.082,0,1517,5722,780,22,13.6.0,,,,,,,,ok,1,3,2,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0182,fogászat,budapest,ok,200,1,1,ok,55,3311,0.045,1377,2106,12282,6290,170,13.6.0,oldal,AVERAGE,2334,0.03,180,2120,1599,ok,1,3,0,0,2026,1,1,1,1,1,0,0,4,1,G100,,1,általános,,WordPress,WordPress,0
+kkv26-0183,autószerviz,budapest,ok,200,1,1,ok,83,2857,0.084,0,2857,6499,320,30,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0184,étterem,ismeretlen,ok,200,1,1,ok,88,3563,0,0,1855,3745,420,17,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0185,szálláshely,videk,ok,200,0,0,ok,67,5671,0,1,4378,5372,3330,101,13.6.0,,,,,,,,ok,1,0,0,3,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0186,fogászat,budapest,ok,200,1,1,ok,37,5701,0,2234,2713,15631,6170,185,13.6.0,origin,SLOW,3918,0.04,241,3253,2511,ok,1,4,2,1,2026,1,0,1,0,1,0,0,2,0,G100,_fbp,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0187,optika,budapest,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0188,fodrászat és szépségszalon,budapest,http_4xx,403,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0189,szálláshely,videk,ok,200,1,0,ok,76,5931,0.001,12,1400,4443,1100,35,13.6.0,,,,,,,,ok,1,0,1,1,2015,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0190,virágbolt és ajándék,budapest,ok,200,1,1,ok,71,4508,0.024,31,3190,7630,1820,121,13.6.0,origin,AVERAGE,1546,0,100,1439,861,ok,1,3,2,0,2026,1,1,0,0,0,0,0,1,1,,,1,CookieYes,CookieYes,WordPress,WordPress + WooCommerce,0
+kkv26-0191,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,83,3310,0,19,3310,4547,1130,75,13.6.0,,,,,,,,ok,0,0,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0192,autószerviz,videk,ok,200,1,,ok,92,3243,0,0,1320,3229,1390,16,13.6.0,,,,,,,,ok,0,0,1,0,2022,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0193,optika,ismeretlen,ok,200,0,0,ok,59,5990,0.041,58,5207,12124,5930,107,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0194,virágbolt és ajándék,videk,ok,200,1,0,ok,70,5552,0,0,2423,7022,3710,44,13.6.0,,,,,,,,ok,1,0,0,0,,1,0,1,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0195,autószerviz,budapest,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0196,étterem,ismeretlen,ok,200,1,0,ok,64,10075,0,27,3707,5276,6040,98,13.6.0,,,,,,,,idotullepes,,,,,,,,,,,,,,,,,,,,egyéb,nem azonosított,0
+kkv26-0197,szakiparos és építőipar,budapest,ok,200,1,1,ok,68,19878,0.047,2,1652,6584,3810,26,13.6.0,,,,,,,,ok,1,2,3,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0198,autószerviz,videk,ok,200,1,1,ok,94,2701,0,0,1536,4120,1090,70,13.6.0,origin,SLOW,3008,0,,2848,2448,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0199,virágbolt és ajándék,ismeretlen,ok,200,1,1,ok,59,12768,0.078,107,3191,8717,2150,73,13.6.0,origin,AVERAGE,2344,0,97,2066,1627,ok,1,0,2,0,,1,1,0,0,0,0,0,1,1,G100,,1,általános,,WordPress,WordPress,0
+kkv26-0200,ügyvéd és könyvelő,ismeretlen,ok,200,1,1,ok,83,4108,0.017,40,2064,3738,1030,34,13.6.0,,,,,,,,ok,1,0,0,2,2017,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,0,,,WordPress,WordPress,0
+kkv26-0201,szálláshely,ismeretlen,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0202,szakiparos és építőipar,videk,ok,200,1,1,ok,68,4651,0.108,94,2585,7974,1980,99,13.6.0,,,,,,,,ok,1,2,2,3,2026,1,1,1,1,0,0,0,3,1,G100,_fbp _clck,1,általános,,UNAS,UNAS,0
+kkv26-0203,ügyvéd és könyvelő,videk,ok,200,1,0,ok,65,5858,0.11,0,3152,5355,780,30,13.6.0,,,,,,,,ok,0,0,2,0,2025,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0204,ügyvéd és könyvelő,videk,ok,200,1,0,lighthouse_hiba,,,,,,,,,,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,
+kkv26-0205,szálláshely,videk,ok,200,1,1,ok,62,8828,0,134,4378,5236,2120,86,13.6.0,,,,,,,,ok,1,0,0,0,,1,0,1,0,0,0,0,1,1,,_fbp,1,Cookiebot,Cookiebot,egyéb,nem azonosított,0
+kkv26-0206,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,65,9226,0.078,111,1982,6668,2320,83,13.6.0,,,,,,,,ok,1,0,0,0,2022,1,1,0,0,1,0,0,2,0,,_ga_<id> _ga,1,CookieYes,,WordPress,WordPress,0
+kkv26-0207,autószerviz,budapest,ok,200,1,1,ok,96,2401,0,2,1395,3858,380,18,13.6.0,,,,,,,,ok,1,2,1,0,,0,0,0,0,0,0,0,0,0,,,0,,Complianz,WordPress,WordPress + WooCommerce,0
+kkv26-0208,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,45,10109,0.368,298,1391,5869,2590,73,13.6.0,,,,,,,,ok,1,1,2,0,2023,1,1,0,0,1,0,0,2,1,,_ga_<id> _ga,0,,,Joomla,Joomla,0
+kkv26-0209,fodrászat és szépségszalon,budapest,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0210,étterem,ismeretlen,ok,200,1,1,ok,49,41606,0.258,11,2333,32585,10670,124,13.6.0,oldal,SLOW,3879,0.12,77,3172,3194,ok,1,1,1,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0211,fogászat,budapest,ok,200,1,0,ok,95,1694,0.11,70,1220,3662,1060,26,13.6.0,,,,,,,,ok,1,0,0,0,,1,1,1,0,0,0,0,2,1,,_fbp,1,általános,,WordPress,WordPress,0
+kkv26-0212,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,76,1704,0.024,685,1704,6599,4760,88,13.6.0,,,,,,,,ok,1,0,0,1,2026,0,0,0,0,0,0,0,0,0,,,1,CookieYes,,WordPress,WordPress + WooCommerce,0
+kkv26-0213,autószerviz,budapest,ok,200,1,1,ok,72,7622,0.002,20,1859,4084,1180,29,13.6.0,oldal,FAST,1152,0,60,803,329,ok,1,2,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0214,fogászat,budapest,ok,200,1,0,ok,100,905,0,0,905,2895,30,5,13.6.0,,,,,,,,ok,1,0,0,2,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0215,szálláshely,videk,ok,200,1,1,ok,98,2227,0,7,1534,1813,180,17,13.6.0,origin,AVERAGE,1321,0,108,1272,924,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0216,étterem,videk,ok,200,1,1,ok,82,2926,0.011,6,2926,8859,9480,79,13.6.0,origin,SLOW,3908,0,140,3340,2603,ok,1,1,1,1,2026,1,1,0,0,0,0,0,1,0,G100,,0,,,WordPress,WordPress,0
+kkv26-0217,szálláshely,videk,ok,200,1,0,ok,91,3127,0,0,1777,4028,1990,36,13.6.0,,,,,,,,ok,1,0,0,2,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0218,szálláshely,videk,ok,200,1,1,ok,67,18235,0,0,1740,7286,4700,39,13.6.0,origin,FAST,1778,0,,1349,,ok,1,1,1,2,,1,1,0,0,1,0,0,2,1,,_ga_<id> _ga,1,általános,,egyéb,nem azonosított,0
+kkv26-0219,ügyvéd és könyvelő,videk,ok,200,1,1,ok,63,4201,0.358,13,1232,6332,1060,39,13.6.0,,,,,,,,ok,1,3,3,0,2025,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0220,étterem,videk,ok,200,1,0,ok,99,2143,0.02,0,1246,2067,340,3,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0221,virágbolt és ajándék,videk,ok,200,1,1,ok,71,6173,0,173,1546,4907,1050,67,13.6.0,,,,,,,,ok,1,2,0,0,2026,1,1,0,0,0,0,0,1,1,,_ga_<id> _ga,0,,Complianz,WordPress,WordPress,0
+kkv26-0222,virágbolt és ajándék,budapest,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0223,ügyvéd és könyvelő,ismeretlen,ok,200,0,0,ok,100,1076,0.005,0,691,1191,40,2,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,1
+kkv26-0224,virágbolt és ajándék,videk,ok,200,1,0,ok,59,7528,0.112,0,3338,7787,1660,95,13.6.0,,,,,,,,idotullepes,,,,,,,,,,,,,,,,,,,,WordPress,WordPress + WooCommerce,0
+kkv26-0225,étterem,ismeretlen,ok,200,1,1,ok,78,5470,0.068,0,927,2897,1550,24,13.6.0,origin,FAST,767,0,75,539,291,ok,1,0,1,1,2026,1,1,0,0,0,0,0,1,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0226,virágbolt és ajándék,budapest,ok,200,1,1,ok,34,84017,0.62,40,4502,19501,32800,218,13.6.0,,,,,,,,ok,1,0,0,1,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0227,virágbolt és ajándék,budapest,ok,200,1,1,ok,85,3601,0,26,1655,5324,1680,59,13.6.0,,,,,,,,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,WordPress,WordPress,0
+kkv26-0228,optika,budapest,ok,200,0,1,ok,58,5551,0.076,281,3176,10688,29590,160,13.6.0,,,,,,,,ok,1,0,0,3,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0229,ügyvéd és könyvelő,budapest,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0230,optika,ismeretlen,ok,200,1,1,ok,50,17492,0,390,3304,21147,4080,187,13.6.0,oldal,SLOW,5011,0.24,156,4628,4022,ok,1,6,1,1,,1,1,1,0,0,0,0,2,1,G100,_fbp,1,Cookiebot,Cookiebot,WordPress,WordPress,0
+kkv26-0231,állatorvos,budapest,ok,200,1,1,ok,69,7439,0,2,2002,5749,1450,78,13.6.0,oldal,AVERAGE,2102,0,87,1823,1378,ok,1,2,0,0,,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0232,autószerviz,budapest,ok,200,1,1,ok,48,8739,0.009,1111,1264,5282,2500,83,13.6.0,origin,SLOW,3026,0.27,,2170,1818,ok,1,4,0,0,,1,1,1,0,1,0,0,3,1,G111,_gcl_au _ga_<id> _ga _fbp,0,,,WordPress,WordPress,0
+kkv26-0233,ügyvéd és könyvelő,videk,ok,200,1,1,ok,98,1041,0.085,0,1041,2375,650,15,13.6.0,,,,,,,,ok,1,5,2,1,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0234,virágbolt és ajándék,videk,ok,200,1,0,ok,66,5665,0.195,0,1939,4234,5150,51,13.6.0,,,,,,,,ok,1,2,3,0,2021,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0235,autószerviz,budapest,ok,200,1,1,ok,29,19726,0.446,417,4226,7597,4680,140,13.6.0,oldal,AVERAGE,2889,0.24,108,2428,1399,ok,1,2,0,0,,1,1,1,0,1,0,0,3,1,G100,_fbp,1,Termly,Termly,egyéb,nem azonosított,0
+kkv26-0236,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,64,6602,0.013,56,2588,12430,1170,25,13.6.0,,,,,,,,ok,1,1,1,0,2024,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0237,optika,budapest,ok,200,1,1,ok,40,6376,0.072,938,3212,13577,29590,160,13.6.0,,,,,,,,ok,1,0,0,3,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0238,étterem,ismeretlen,ok,200,1,1,ok,69,7951,0.002,64,2418,5057,2580,61,13.6.0,oldal,SLOW,3439,0,94,3253,2771,ok,1,0,0,0,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,1,CookieYes,,WordPress,WordPress,0
+kkv26-0239,optika,budapest,ok,200,1,1,ok,35,64201,0,1809,2291,14601,18100,220,13.6.0,,,,,,,,ok,1,1,1,2,2026,1,1,1,0,1,0,1,4,1,G111,_ga _gcl_au _ga_<id> _fbp,0,,,Shopify,Shopify,0
+kkv26-0240,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,70,15325,0.077,49,1072,5189,8020,69,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress + WooCommerce,0
+kkv26-0241,állatorvos,videk,ok,200,1,1,ok,95,2273,0.027,0,1998,4303,1210,51,13.6.0,origin,FAST,1040,0,,947,,ok,1,6,0,1,2026,0,0,0,0,0,0,0,0,0,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0242,állatorvos,videk,ok,200,0,0,ok,70,6418,0,24,1832,6510,930,63,13.6.0,,,,,,,,ok,1,0,0,0,2016,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,1,általános,,egyéb,nem azonosított,0
+kkv26-0243,virágbolt és ajándék,budapest,ok,200,1,1,ok,95,2007,0.006,86,1246,4875,1660,40,13.6.0,,,,,,,,ok,0,0,0,0,2020,1,0,0,0,1,0,0,1,0,,,0,,,WordPress,WordPress,0
+kkv26-0244,fodrászat és szépségszalon,budapest,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0245,szakiparos és építőipar,videk,ok,200,1,1,ok,60,5026,0.012,469,2010,8296,1960,70,13.6.0,oldal,AVERAGE,1756,0,238,1179,730,ok,1,5,5,6,,1,1,0,0,0,0,0,1,1,G100,,1,általános,,UNAS,UNAS,0
+kkv26-0246,autószerviz,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0247,optika,videk,ok,200,1,0,ok,62,7051,0.127,128,1901,7613,3020,94,13.6.0,,,,,,,,ok,1,0,0,0,,1,1,1,0,1,0,0,3,1,,_ga _gid _ga_<id>,1,általános,,egyéb,nem azonosított,0
+kkv26-0248,fogászat,budapest,ok,200,1,1,ok,68,2751,0.472,0,2751,5097,730,35,13.6.0,,,,,,,,ok,1,0,0,2,,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0249,állatorvos,videk,ok,429,1,0,ok,92,1810,0.001,73,1810,6196,710,88,13.6.0,oldal,FAST,1617,0,,1618,451,ok,1,0,0,0,,1,0,1,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0250,étterem,videk,ok,200,1,1,ok,65,8130,0,0,2343,7845,1270,25,13.6.0,oldal,SLOW,3901,0,,3660,3689,ok,1,1,0,0,,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0251,virágbolt és ajándék,budapest,ok,200,1,1,ok,50,14059,0.138,301,2953,9046,2110,163,13.6.0,,,,,,,,ok,1,0,3,0,2025,1,1,1,0,1,0,0,3,0,,_ga _gid _ga_<id> _fbp,0,,,WordPress,WordPress,0
+kkv26-0252,állatorvos,videk,ok,200,0,0,ok,94,2416,0.032,0,2116,3750,230,9,13.6.0,,,,,,,,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0253,ügyvéd és könyvelő,ismeretlen,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0254,autószerviz,videk,ok,200,1,0,ok,72,4825,0.007,13,3128,6089,2480,77,13.6.0,oldal,FAST,1373,0.01,,1313,583,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0255,étterem,budapest,ok,200,1,1,ok,60,16926,0.002,151,2703,10620,3360,95,13.6.0,oldal,SLOW,4276,0,218,3692,3316,idotullepes,,,,,,,,,,,,,,,,,,,,WordPress,WordPress,0
+kkv26-0256,fogászat,videk,ok,200,1,1,ok,15,30534,0.857,656,9004,11992,6290,100,13.6.0,,,,,,,,ok,1,0,0,5,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0257,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,96,2103,0.008,0,1352,4787,1640,23,13.6.0,oldal,AVERAGE,1674,0,63,1584,1550,ok,1,1,3,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0258,autószerviz,budapest,http_4xx,403,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0259,állatorvos,videk,ok,200,1,1,ok,75,2106,0.452,0,1368,5086,2250,49,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0260,étterem,videk,ok,200,1,1,ok,92,2701,0.002,0,1680,4742,880,113,13.6.0,oldal,FAST,901,0,76,873,417,ok,1,10,2,2,2025,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0261,fodrászat és szépségszalon,videk,ok,200,1,1,ok,74,5869,0.014,10,2105,4430,6580,42,13.6.0,,,,,,,,ok,1,0,0,0,,1,1,1,0,0,0,0,2,0,G100,_fbp,0,,,egyéb,Webnode,0
+kkv26-0262,állatorvos,videk,ok,200,1,1,ok,66,7845,0,0,2295,7621,1730,31,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0263,ügyvéd és könyvelő,ismeretlen,ok,200,1,1,ok,53,22357,0,223,5280,10393,5350,73,13.6.0,,,,,,,,ok,1,1,1,1,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,1,CookieYes,,WordPress,WordPress,0
+kkv26-0264,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,99,1840,0,0,1378,2838,260,9,13.6.0,,,,,,,,ok,0,0,1,0,,1,1,0,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0265,szálláshely,videk,ok,200,1,1,ok,35,8701,0.747,0,6330,7629,3810,86,13.6.0,,,,,,,,ok,1,0,0,0,2025,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,1,általános,,Joomla,Joomla,0
+kkv26-0266,szálláshely,ismeretlen,ok,200,1,1,ok,84,2264,0.126,35,2264,7736,3440,56,13.6.0,,,,,,,,ok,1,0,0,0,2019,1,1,0,0,1,0,0,2,0,,_ga _gid _ga_<id>,1,általános,,WordPress,WordPress,0
+kkv26-0267,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,98,1307,0,62,920,4348,690,41,13.6.0,,,,,,,,ok,1,9,1,0,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,egyéb,Next.js,0
+kkv26-0268,szálláshely,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0269,állatorvos,ismeretlen,http_4xx,403,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0270,autószerviz,budapest,ok,200,0,0,ok,82,4805,0,0,1227,3238,740,44,13.6.0,,,,,,,,ok,0,0,0,0,2016,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0271,étterem,videk,ok,200,1,1,ok,73,7680,0.001,0,2104,2687,2530,32,13.6.0,oldal,AVERAGE,1771,0,113,1598,931,ok,1,2,2,1,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,Webnode,0
+kkv26-0272,optika,videk,http_4xx,403,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0273,virágbolt és ajándék,ismeretlen,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0274,szakiparos és építőipar,videk,ok,200,1,1,ok,95,1202,0.116,0,910,3493,12440,17,13.6.0,origin,FAST,1155,0,80,989,465,ok,1,12,6,1,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0275,szálláshely,ismeretlen,ok,200,0,0,ok,85,3313,0,0,1981,6081,410,31,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0276,szakiparos és építőipar,videk,ok,200,1,1,ok,97,2253,0,4,932,3693,1280,32,13.6.0,oldal,AVERAGE,1710,0,140,1591,854,ok,1,3,1,0,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,Next.js,0
+kkv26-0277,autószerviz,ismeretlen,ok,200,1,1,ok,59,10629,0.045,30,6643,6643,1870,35,13.6.0,,,,,,,,ok,1,8,2,1,2026,1,0,0,0,1,0,0,1,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0278,állatorvos,budapest,ok,200,1,1,ok,68,7770,0,28,1896,6397,1640,49,13.6.0,origin,SLOW,2835,0,,5918,1549,ok,1,0,1,0,2026,1,1,1,0,0,0,0,2,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0279,autószerviz,budapest,ok,200,0,0,ok,51,5424,1.175,5,1751,5077,1540,58,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0280,fogászat,ismeretlen,ok,200,1,1,ok,37,9046,0.751,24,3567,8350,1800,97,13.6.0,,,,,,,,ok,1,1,1,2,,1,0,1,0,0,0,0,1,0,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0281,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,55,6818,0,478,3648,4509,1610,71,13.6.0,,,,,,,,ok,1,2,0,0,,1,0,1,0,0,0,0,1,0,,,1,CookieYes,CookieYes,egyéb,Weebly,0
+kkv26-0282,optika,budapest,ok,200,1,1,ok,79,5672,0,35,1542,2196,1790,158,13.6.0,,,,,,,,ok,1,6,6,0,2025,0,0,0,0,0,0,0,0,0,,,0,,,Wix,Wix,0
+kkv26-0283,étterem,videk,ok,200,1,1,ok,44,17239,0.04,499,5390,9554,4290,76,13.6.0,oldal,AVERAGE,2636,0.05,105,1271,398,ok,1,1,3,0,,1,1,1,0,1,0,0,3,1,,_gcl_au _gid _ga_<id> _ga _fbp,1,CookieYes,,WordPress,WordPress,0
+kkv26-0284,virágbolt és ajándék,budapest,ok,200,1,1,ok,34,13718,0.635,295,2419,10816,11840,140,13.6.0,origin,SLOW,3746,0.67,104,2557,2309,ok,1,0,0,2,,1,1,0,0,1,0,0,2,0,,_ga_<id> _ga _gcl_au,1,Complianz,Complianz,WordPress,WordPress + WooCommerce,0
+kkv26-0285,szálláshely,videk,ok,200,1,0,ok,65,7519,0.023,188,2262,6340,1800,82,13.6.0,,,,,,,,ok,1,3,1,0,2026,1,1,0,0,1,0,0,2,1,,_gcl_au _gid _ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0286,ügyvéd és könyvelő,videk,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0287,fodrászat és szépségszalon,videk,ok,200,0,0,ok,51,17782,0.065,261,4835,12201,12910,313,13.6.0,,,,,,,,ok,1,2,2,2,,1,1,1,0,1,0,0,3,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0288,szakiparos és építőipar,videk,ok,200,1,1,ok,27,28841,0.285,795,3227,9731,19620,119,13.6.0,,,,,,,,ok,1,0,0,1,2022,1,0,1,0,0,0,0,1,0,,_fbp,0,,,egyéb,nem azonosított,0
+kkv26-0289,szálláshely,ismeretlen,ok,200,1,1,ok,65,47101,0,26,2576,7011,14420,144,13.6.0,,,,,,,,ok,1,2,2,0,,1,0,1,0,0,0,0,1,0,,_fbp,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0290,állatorvos,budapest,ok,200,1,1,ok,68,14140,0.003,268,1521,3632,3590,45,13.6.0,oldal,FAST,1490,0,165,842,322,ok,1,4,0,1,,1,1,0,0,0,0,0,1,1,G100,,0,,,egyéb,nem azonosított,0
+kkv26-0291,fogászat,budapest,ok,200,1,1,ok,90,3309,0,0,1659,3434,1650,22,13.6.0,,,,,,,,ok,1,13,4,1,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0292,étterem,ismeretlen,ok,200,1,1,ok,84,4308,0.004,0,1907,2716,16500,20,13.6.0,oldal,FAST,1484,0,103,1439,502,ok,1,3,1,0,,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0293,állatorvos,videk,ok,200,0,0,ok,99,1877,0.031,0,752,2586,110,22,13.6.0,,,,,,,,ok,0,0,0,0,2010,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0294,étterem,ismeretlen,ok,200,1,0,ok,64,9269,0,0,2748,6835,3190,61,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0295,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,31,9901,0.235,995,1860,12064,6170,94,13.6.0,oldal,SLOW,2683,0.4,178,2501,1491,ok,1,1,2,3,2026,1,1,0,0,0,0,0,1,1,G100,,1,OneTrust,OneTrust,WordPress,WordPress,0
+kkv26-0296,állatorvos,budapest,ok,200,1,1,ok,30,43420,0.145,1797,2302,15882,8490,185,13.6.0,,,,,,,,ok,1,2,0,1,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0297,szálláshely,ismeretlen,ok,200,1,1,ok,53,15451,0.003,429,2263,10658,9420,203,13.6.0,,,,,,,,ok,1,0,0,7,2017,1,0,0,0,1,0,0,1,0,,,0,,,WordPress,WordPress,0
+kkv26-0298,állatorvos,ismeretlen,ok,200,0,0,ok,71,4752,0.227,0,1152,2769,680,13,13.6.0,,,,,,,,ok,1,0,0,0,2021,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0299,állatorvos,ismeretlen,ok,200,1,1,ok,58,7426,0,345,2430,7548,4120,71,13.6.0,origin,FAST,1278,0,92,1077,680,ok,1,1,1,3,2026,1,1,0,0,0,0,0,1,1,G100,,1,általános,,UNAS,UNAS,0
+kkv26-0300,optika,videk,ok,200,0,1,ok,88,2552,0.006,6,2552,6125,2580,95,13.6.0,,,,,,,,ok,1,4,1,1,2026,1,1,0,0,1,0,0,2,0,,_ga_<id> _ga,1,általános,,egyéb,nem azonosított,0
+kkv26-0301,optika,ismeretlen,ok,200,1,1,ok,72,3901,0.274,11,1201,4060,7520,60,13.6.0,,,,,,,,ok,1,8,0,1,2026,1,1,0,0,0,0,0,1,0,G100,,1,általános,,WordPress,WordPress,0
+kkv26-0302,autószerviz,videk,ok,200,1,1,ok,99,1656,0.043,0,1656,1656,160,8,13.6.0,origin,SLOW,3348,0,,3381,1906,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0303,étterem,videk,ok,200,1,1,ok,58,24024,0.022,0,5128,8008,4520,117,13.6.0,,,,,,,,ok,1,1,1,1,2026,1,1,0,0,0,0,0,1,0,,,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0304,étterem,videk,ok,200,1,1,ok,45,7956,0.384,173,2147,8602,2550,79,13.6.0,oldal,AVERAGE,1612,0.13,114,1411,1257,ok,1,5,0,0,,0,0,0,0,0,0,0,0,0,,,1,általános,,WordPress,WordPress + WooCommerce,0
+kkv26-0305,étterem,ismeretlen,ok,200,1,1,ok,68,9377,0.002,40,1202,7003,1670,62,13.6.0,oldal,SLOW,,0,,4016,,ok,1,0,0,0,2025,1,1,0,0,0,0,0,1,1,,_ga_<id> _ga,1,Complianz,Complianz,WordPress,WordPress,0
+kkv26-0306,virágbolt és ajándék,videk,ok,200,1,1,ok,50,4867,0.023,691,3080,12755,8750,295,13.6.0,oldal,SLOW,3580,0.07,157,3115,2573,ok,1,0,3,4,2026,1,1,1,0,0,0,0,2,1,G100,_fbp,0,,CookieYes,WordPress,WordPress + WooCommerce,0
+kkv26-0307,virágbolt és ajándék,ismeretlen,http_4xx,409,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0308,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,76,1541,0.477,0,1541,4931,2060,37,13.6.0,origin,AVERAGE,1137,0.2,72,1000,533,ok,1,1,2,0,2021,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0309,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,74,4801,0,39,2131,6931,3020,143,13.6.0,,,,,,,,ok,1,5,0,2,2026,1,1,0,0,0,0,0,1,1,G100,,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0310,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,71,6959,0.019,18,1725,5705,890,27,13.6.0,,,,,,,,ok,1,0,2,0,2017,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,0,,,egyéb,nem azonosított,0
+kkv26-0311,fogászat,ismeretlen,ok,200,1,1,ok,45,7801,0,1144,1536,7436,5020,106,13.6.0,,,,,,,,ok,1,5,2,1,2026,1,1,0,0,0,0,0,1,1,G100,,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0312,szakiparos és építőipar,budapest,ok,200,1,0,ok,67,54343,0.007,14,2178,6118,18580,52,13.6.0,,,,,,,,ok,1,2,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0313,optika,budapest,ok,200,1,1,ok,70,5702,0.002,108,2139,6676,81610,81,13.6.0,,,,,,,,ok,1,0,0,4,2024,1,1,0,0,1,0,0,2,1,,_ga_<id> _ga _gcl_au,1,Cookiebot,Cookiebot,WordPress,WordPress,0
+kkv26-0314,állatorvos,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0315,szálláshely,videk,ok,200,1,1,ok,69,4501,0.119,94,1979,9905,4970,127,13.6.0,,,,,,,,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0316,szakiparos és építőipar,videk,ok,200,1,0,ok,87,1351,0.248,0,780,2166,210,43,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0317,étterem,budapest,ok,200,1,1,ok,67,15192,0.039,173,1589,5796,5920,39,13.6.0,,,,,,,,ok,1,0,1,0,,1,1,0,0,1,0,0,2,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0318,virágbolt és ajándék,videk,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0319,autószerviz,budapest,ok,200,0,0,ok,70,5960,0.011,74,3327,3849,1440,70,13.6.0,,,,,,,,ok,0,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0320,állatorvos,videk,ok,200,0,0,ok,70,111907,0.001,0,2107,4465,21560,6,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0321,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,89,2702,0,0,1952,6037,400,53,13.6.0,,,,,,,,ok,1,5,6,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0322,állatorvos,budapest,ok,200,1,0,ok,99,1690,0,22,1090,3093,370,8,13.6.0,oldal,FAST,1105,0,,1067,331,ok,1,6,0,3,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0323,optika,ismeretlen,ok,200,1,1,ok,90,2906,0.021,0,2390,4330,2090,39,13.6.0,,,,,,,,ok,1,1,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0324,virágbolt és ajándék,budapest,ok,200,1,1,ok,50,5919,0.12,610,2122,7616,3590,274,13.6.0,oldal,FAST,1668,0,129,1250,755,ok,1,4,2,6,2026,1,1,1,0,0,0,1,3,1,G100,,1,általános,,Shoprenter,Shoprenter,0
+kkv26-0325,virágbolt és ajándék,budapest,ok,200,1,0,ok,62,6677,0.114,174,2852,5681,1560,63,13.6.0,,,,,,,,ok,1,1,1,2,2025,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,1,Moove GDPR,,WordPress,WordPress,0
+kkv26-0326,virágbolt és ajándék,ismeretlen,ok,200,1,1,ok,64,4202,0.3,0,1834,6321,6090,52,13.6.0,,,,,,,,ok,1,2,2,4,,0,0,0,0,0,0,0,0,0,,,1,általános,,UNAS,UNAS,0
+kkv26-0327,szakiparos és építőipar,budapest,ok,200,1,1,ok,66,3001,0.125,520,2401,8210,6600,184,13.6.0,,,,,,,,ok,1,0,0,4,,1,1,1,0,0,0,0,2,0,G100,,1,általános,,UNAS,UNAS,0
+kkv26-0328,virágbolt és ajándék,ismeretlen,ok,200,1,1,ok,77,5585,0.019,3,2134,2669,1680,48,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,1,,,0,,,egyéb,Webnode,0
+kkv26-0329,optika,videk,ok,200,1,1,ok,84,2189,0,301,2189,6588,35620,82,13.6.0,,,,,,,,ok,1,2,1,0,,0,0,0,0,0,0,0,0,0,,,0,,Usercentrics,egyéb,nem azonosított,0
+kkv26-0330,szálláshely,ismeretlen,ok,200,1,1,ok,21,20776,1.003,742,2318,9727,4840,114,13.6.0,oldal,FAST,1732,0,103,983,387,ok,1,3,6,0,,1,1,1,0,1,0,0,3,1,,_gcl_au _gid _ga_<id> _ga _fbp,1,CookieYes,,WordPress,WordPress,0
+kkv26-0331,ügyvéd és könyvelő,ismeretlen,ok,200,1,1,ok,80,4959,0.004,3,1550,3308,1200,42,13.6.0,,,,,,,,ok,1,0,0,1,,1,0,1,0,0,0,0,1,0,,,0,,,WordPress,WordPress,0
+kkv26-0332,szakiparos és építőipar,budapest,ok,200,1,0,ok,100,782,0,0,782,2455,0,1,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,1
+kkv26-0333,állatorvos,ismeretlen,ok,200,1,0,ok,95,2731,0.041,0,1681,2457,130,6,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0334,állatorvos,videk,http_4xx,403,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0335,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,42,17049,0.508,163,1841,8632,3960,73,13.6.0,,,,,,,,ok,1,0,0,4,2025,1,1,0,0,1,0,0,2,1,,_gcl_au _ga_<id> _ga,0,,,egyéb,nem azonosított,0
+kkv26-0336,fogászat,budapest,ok,200,1,1,ok,50,11058,0.001,612,2834,5738,6800,102,13.6.0,origin,FAST,1943,0,92,1451,508,ok,1,4,1,1,2026,1,1,0,0,1,0,0,2,1,G100,_gcl_au _ga _ga_<id>,0,,Cookiebot,egyéb,nem azonosított,0
+kkv26-0337,állatorvos,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0338,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,58,4055,0.425,122,2575,6036,1570,63,13.6.0,oldal,SLOW,2714,0.44,,2519,,ok,1,4,2,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0339,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,90,2182,0,0,2182,6856,340,41,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0340,fodrászat és szépségszalon,budapest,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0341,fogászat,budapest,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0342,állatorvos,videk,ok,200,1,1,ok,57,25352,0.022,53,6021,8691,6000,67,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,1,általános,,WordPress,WordPress,0
+kkv26-0343,szálláshely,ismeretlen,ok,200,1,1,ok,69,6751,0.037,69,1657,6684,2810,48,13.6.0,,,,,,,,ok,1,0,3,1,,1,1,0,0,0,0,0,1,1,,_ga_<id> _ga,1,Moove GDPR,,WordPress,WordPress,0
+kkv26-0344,állatorvos,ismeretlen,ok,200,1,0,ok,40,10977,0.461,0,3958,7048,4490,107,13.6.0,,,,,,,,ok,1,0,2,0,2021,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0345,állatorvos,videk,ok,200,1,1,ok,63,16593,0.001,195,2405,6656,4780,72,13.6.0,oldal,FAST,1544,0,134,1302,625,ok,1,0,0,1,2026,1,1,1,0,1,0,0,3,1,,_gcl_au _ga_<id> _ga _fbp,0,,,WordPress,WordPress,0
+kkv26-0346,virágbolt és ajándék,budapest,ok,200,1,1,ok,95,2401,0.001,85,1835,3775,1030,46,13.6.0,origin,FAST,815,0,71,694,362,ok,1,4,3,2,,1,1,0,0,0,0,0,1,0,,,1,általános,,UNAS,UNAS,0
+kkv26-0347,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,33,24815,0.061,2027,2541,13369,4500,112,13.6.0,,,,,,,,ok,0,0,0,2,,1,1,0,0,1,0,0,2,0,,_ga _gid,0,,,egyéb,nem azonosított,0
+kkv26-0348,étterem,budapest,ok,200,1,1,ok,55,9880,0.016,136,6308,10011,16160,93,13.6.0,oldal,AVERAGE,2531,0.01,128,1322,,ok,1,2,0,0,2025,1,1,1,0,1,0,1,4,0,,_gcl_au _fbp,0,,,Joomla,Joomla,0
+kkv26-0349,állatorvos,videk,ok,200,1,0,ok,84,762,0.317,0,762,2764,10,3,13.6.0,,,,,,,,ok,1,5,2,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0350,virágbolt és ajándék,budapest,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0351,autószerviz,videk,ok,200,1,0,ok,97,2272,0,0,1698,3304,940,34,13.6.0,,,,,,,,ok,0,0,0,0,2011,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0352,autószerviz,videk,ok,200,1,1,ok,61,6660,0.006,10,3740,9841,1850,43,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0353,virágbolt és ajándék,budapest,ok,200,1,1,ok,64,4651,0,502,1567,6965,3820,119,13.6.0,,,,,,,,ok,1,0,0,1,2026,1,1,0,0,1,0,0,2,1,,_gcl_au _ga_<id> _ga,1,Complianz,Complianz,WordPress,WordPress + WooCommerce,0
+kkv26-0354,virágbolt és ajándék,budapest,ok,200,1,1,ok,70,13668,0.007,101,1535,4981,3490,92,13.6.0,,,,,,,,ok,1,1,0,0,2023,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0355,optika,budapest,ok,200,1,1,ok,52,20769,0.126,8,8422,9580,3920,77,13.6.0,,,,,,,,ok,1,4,2,0,2023,1,1,1,0,0,0,0,2,1,,_fbp,1,Complianz,Complianz,WordPress,WordPress,0
+kkv26-0356,állatorvos,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0357,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,64,6601,0,234,2678,6019,2740,116,13.6.0,,,,,,,,ok,1,3,2,1,2026,1,1,1,1,0,0,0,3,1,G100,_clck _fbp,0,,Cookiebot,WordPress,WordPress,0
+kkv26-0358,autószerviz,ismeretlen,ok,200,1,1,ok,90,2589,0.16,0,1073,2739,1050,38,13.6.0,,,,,,,,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0359,virágbolt és ajándék,videk,ok,200,1,1,kvota_tullepes,,,,,,,,,,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,
+kkv26-0360,fodrászat és szépségszalon,ismeretlen,ok,200,1,0,ok,86,3501,0.005,0,1929,5167,18410,19,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0361,állatorvos,videk,ok,200,1,1,ok,89,2856,0.031,69,1655,6255,1640,42,13.6.0,oldal,AVERAGE,2731,0.04,,2224,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0362,állatorvos,videk,ok,200,1,1,ok,58,15115,0.155,53,2171,8180,15510,79,13.6.0,oldal,AVERAGE,3010,0.02,85,955,423,ok,1,4,0,0,2026,1,1,1,0,1,0,0,3,0,,_ga_<id> _ga _gcl_au,0,,,egyéb,nem azonosított,0
+kkv26-0363,fogászat,videk,ok,200,1,1,ok,85,1670,0.028,261,1670,10262,5190,175,13.6.0,oldal,SLOW,2300,0.36,153,2086,1296,ok,1,6,3,0,,1,1,1,0,1,0,0,3,1,G100,_fbp,1,Cookiebot,Cookiebot,WordPress,WordPress,0
+kkv26-0364,állatorvos,ismeretlen,ok,200,1,1,ok,71,2551,0.842,0,1237,3687,1630,42,13.6.0,oldal,FAST,658,0,70,631,284,ok,1,0,0,2,2026,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0365,ügyvéd és könyvelő,videk,ok,200,1,1,ok,99,902,0,0,902,3213,80,7,13.6.0,,,,,,,,ok,1,0,0,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0366,autószerviz,videk,ok,200,0,1,ok,70,7703,0.007,0,2854,3492,2620,30,13.6.0,origin,AVERAGE,3152,0,170,2337,1163,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0367,optika,videk,ok,200,1,1,ok,62,11863,0,69,4234,5741,3650,104,13.6.0,,,,,,,,ok,1,5,0,0,2026,1,1,1,0,0,0,0,2,0,,_ga_<id> _ga _fbp,0,,,WordPress,WordPress,0
+kkv26-0368,fogászat,budapest,ok,200,1,1,ok,38,29782,0.037,1834,1527,11287,8390,79,13.6.0,oldal,FAST,1989,0.04,93,1244,640,ok,1,6,1,1,2026,1,1,1,0,1,0,0,3,0,G111,_gcl_au _ga_<id> _ga _fbp,1,általános,,egyéb,nem azonosított,0
+kkv26-0369,étterem,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0370,optika,ismeretlen,ok,200,1,1,ok,90,2665,0,0,1810,6083,390,54,13.6.0,,,,,,,,ok,1,2,2,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0371,autószerviz,ismeretlen,ok,200,1,0,ok,73,9384,0.002,5,1683,3828,3120,108,13.6.0,origin,FAST,923,0,84,802,371,ok,1,6,2,0,,0,0,0,0,0,0,0,0,0,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0372,fodrászat és szépségszalon,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0373,optika,videk,ok,200,1,1,ok,56,10141,0.006,441,1166,7956,9760,73,13.6.0,,,,,,,,ok,1,0,0,0,2022,1,1,1,0,0,0,0,2,1,,_gid _ga_<id> _ga _fbp,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0374,ügyvéd és könyvelő,ismeretlen,ok,200,1,1,ok,40,7678,0.909,105,2123,8939,6690,103,13.6.0,,,,,,,,ok,1,5,2,1,2023,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0375,étterem,budapest,http_5xx,500,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0376,fodrászat és szépségszalon,videk,ok,200,1,1,ok,71,7396,0,185,1662,3758,2320,28,13.6.0,,,,,,,,ok,1,3,1,0,2026,1,1,0,0,0,0,0,1,0,G100,,0,,,egyéb,nem azonosított,0
+kkv26-0377,étterem,budapest,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0378,fogászat,budapest,ok,200,1,1,ok,45,12279,0.001,866,1683,10479,5970,147,13.6.0,,,,,,,,ok,1,6,2,1,2026,1,1,0,0,0,0,0,1,1,G100,,0,,,WordPress,WordPress,0
+kkv26-0379,állatorvos,budapest,ok,200,1,0,ok,68,7052,0,0,2434,6214,1370,72,13.6.0,,,,,,,,ok,1,0,0,0,2024,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0380,fogászat,budapest,ok,200,1,1,ok,89,1577,0.193,0,1052,3697,330,14,13.6.0,,,,,,,,ok,1,2,2,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0381,fogászat,videk,ok,200,1,1,ok,71,4208,0.149,151,1867,6397,1100,22,13.6.0,origin,SLOW,2572,0,94,2018,1828,ok,1,2,0,2,2018,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0382,autószerviz,videk,ok,200,1,1,ok,97,1829,0.002,17,1829,3551,2210,88,13.6.0,,,,,,,,ok,1,4,2,0,,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,Complianz,WordPress,WordPress,0
+kkv26-0383,autószerviz,videk,ok,200,1,1,ok,59,10053,0.195,0,2644,4537,2360,77,13.6.0,,,,,,,,ok,1,0,3,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0384,étterem,budapest,ok,200,1,1,ok,41,51239,0.104,478,6151,23869,14960,416,13.6.0,origin,SLOW,8610,0.1,177,5634,4628,ok,1,9,0,0,,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0385,autószerviz,ismeretlen,ok,200,0,0,ok,72,8763,0.014,14,2169,3662,3180,40,13.6.0,,,,,,,,ok,0,0,0,0,2026,1,0,1,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0386,autószerviz,budapest,ok,200,1,1,ok,63,10051,0,238,2290,5604,3310,84,13.6.0,oldal,SLOW,3154,0,80,2897,2602,ok,1,7,1,2,,0,0,0,0,0,0,0,0,1,,,0,,,WordPress,WordPress,0
+kkv26-0387,optika,budapest,ok,200,1,1,ok,46,12601,0,956,1651,7602,3860,114,13.6.0,,,,,,,,ok,1,4,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0388,fogászat,budapest,ok,200,1,1,ok,83,2644,0,111,2644,9653,3050,92,13.6.0,oldal,AVERAGE,2649,0,123,2642,1588,ok,1,10,1,3,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,Drupal,0
+kkv26-0389,szakiparos és építőipar,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0390,ügyvéd és könyvelő,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0391,étterem,budapest,ok,200,1,0,ok,97,1678,0.026,0,1678,4304,6490,49,13.6.0,oldal,AVERAGE,1891,0,119,1790,1004,ok,1,10,4,2,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0392,ügyvéd és könyvelő,videk,ok,200,1,1,ok,67,10087,0,0,1051,7983,2940,46,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0393,étterem,videk,ok,200,1,1,ok,90,3411,0,0,1273,3476,20080,81,13.6.0,,,,,,,,ok,1,0,0,0,2020,1,0,1,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0394,étterem,videk,ok,200,1,1,ok,68,8231,0.033,0,1983,6191,2120,47,13.6.0,,,,,,,,ok,1,0,1,1,2026,1,1,0,0,0,0,0,1,0,G100,,1,általános,,WordPress,WordPress,0
+kkv26-0395,autószerviz,videk,ok,200,1,1,ok,65,7658,0.122,144,1965,5253,2320,89,13.6.0,,,,,,,,ok,1,0,1,1,,1,1,0,0,0,0,0,1,1,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0396,ügyvéd és könyvelő,ismeretlen,ok,200,1,1,ok,100,925,0.003,0,925,2424,190,24,13.6.0,,,,,,,,ok,1,3,3,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,Gatsby,0
+kkv26-0397,ügyvéd és könyvelő,videk,ok,200,1,1,ok,83,3267,0,0,2163,7825,510,28,13.6.0,,,,,,,,ok,1,1,1,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0398,fodrászat és szépségszalon,budapest,ok,200,1,0,ok,72,15273,0.003,162,918,2858,17470,45,13.6.0,,,,,,,,ok,1,0,0,0,2024,1,1,0,0,1,0,0,2,0,,_ga_<id> _ga,0,,,egyéb,nem azonosított,0
+kkv26-0399,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,99,1680,0,0,1668,2466,18460,18,13.6.0,,,,,,,,ok,1,3,3,1,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0400,virágbolt és ajándék,ismeretlen,ok,200,1,1,ok,85,4217,0.003,108,916,2536,1610,43,13.6.0,,,,,,,,ok,1,1,1,0,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,egyéb,nem azonosított,0
+kkv26-0401,szakiparos és építőipar,videk,ok,200,1,1,ok,65,12628,0.028,236,1693,5923,2600,60,13.6.0,,,,,,,,ok,1,4,1,1,,0,0,0,0,0,0,0,0,1,,,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0402,optika,ismeretlen,ok,200,1,1,ok,94,2952,0,36,1260,2994,740,39,13.6.0,,,,,,,,ok,1,0,1,0,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0403,szálláshely,videk,ok,200,1,0,ok,71,8275,0.012,7,1539,5294,3910,27,13.6.0,,,,,,,,ok,1,1,1,0,2019,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0404,állatorvos,videk,ok,200,1,1,ok,73,11258,0.007,53,1583,3448,2290,191,13.6.0,,,,,,,,ok,1,6,4,0,2010,0,0,0,0,0,0,0,0,0,,,0,,,Wix,Wix,0
+kkv26-0405,optika,videk,ok,200,1,0,ok,95,2389,0,0,2389,3027,220,2,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0406,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,71,9226,0,3,2174,3918,2140,55,13.6.0,,,,,,,,ok,1,2,2,0,,1,1,1,0,0,0,0,2,0,,_ga_<id> _ga,0,,,egyéb,Webnode,0
+kkv26-0407,fogászat,videk,ok,200,1,1,ok,34,20134,0.464,200,4634,10822,5210,97,13.6.0,,,,,,,,ok,1,1,4,1,2018,0,0,0,0,0,0,0,0,0,,,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0408,szakiparos és építőipar,videk,ok,200,1,1,ok,73,5685,0.024,125,1522,5702,9260,87,13.6.0,,,,,,,,ok,1,2,1,0,2026,1,1,0,0,0,0,0,1,0,G100,,1,Complianz,Complianz,WordPress,WordPress,0
+kkv26-0409,ügyvéd és könyvelő,videk,ok,200,1,1,ok,74,5553,0.03,0,2284,4674,1350,42,13.6.0,,,,,,,,ok,1,1,2,0,,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0410,szakiparos és építőipar,videk,ok,200,1,1,ok,70,5554,0.014,51,3126,4940,19990,91,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0411,fogászat,ismeretlen,ok,200,1,1,ok,78,4876,0.013,0,1979,4500,780,45,13.6.0,,,,,,,,ok,1,0,2,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0412,autószerviz,videk,ok,200,0,1,ok,65,10577,0,1,2902,5888,3270,90,13.6.0,oldal,AVERAGE,2575,0,88,2168,1082,ok,1,1,1,0,2022,0,0,0,0,0,0,0,0,0,,,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0413,szálláshely,videk,ok,200,1,1,ok,50,15087,0.023,556,2272,9226,4880,169,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0414,fogászat,videk,ok,200,1,1,ok,73,9186,0,13,1834,3141,3380,31,13.6.0,,,,,,,,ok,1,3,3,0,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0415,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,79,2253,0.308,10,2253,3688,1590,49,13.6.0,,,,,,,,ok,1,2,1,0,2021,0,0,0,0,0,0,0,0,1,,,0,,,egyéb,Webnode,0
+kkv26-0416,étterem,videk,ok,200,1,0,ok,61,21094,0.012,0,2580,16219,5710,101,13.6.0,oldal,AVERAGE,2846,0,78,2133,,ok,1,0,0,0,,1,1,0,0,0,0,0,1,0,,_ga _ga_<id>,1,általános,,WordPress,WordPress + WooCommerce,0
+kkv26-0417,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,60,21180,0.018,156,2994,8060,4270,121,13.6.0,origin,FAST,1420,0.03,104,1154,710,ok,1,1,1,3,2025,1,1,1,0,1,0,0,3,1,G100,,0,,,Shoprenter,Shoprenter,0
+kkv26-0418,szakiparos és építőipar,budapest,ok,200,1,0,ok,95,2101,0,0,1801,4748,2280,38,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0419,autószerviz,budapest,http_4xx,403,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0420,virágbolt és ajándék,budapest,ok,200,1,0,ok,62,8295,0.004,35,3302,7460,1110,69,13.6.0,,,,,,,,ok,1,0,0,6,2025,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0421,virágbolt és ajándék,ismeretlen,ok,200,1,1,ok,99,1651,0.051,0,1651,2533,3310,51,13.6.0,,,,,,,,ok,1,0,0,4,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0422,szakiparos és építőipar,budapest,ok,200,0,0,ok,72,10149,0,124,1634,3922,1440,16,13.6.0,,,,,,,,ok,0,0,0,0,,1,1,0,0,1,0,0,2,0,,_ga _gid _ga_<id>,0,,,egyéb,nem azonosított,0
+kkv26-0423,szakiparos és építőipar,videk,ok,200,1,1,ok,22,18150,0.2,2288,3107,10409,7300,139,13.6.0,,,,,,,,ok,1,9,1,1,2026,1,1,1,1,0,0,0,3,1,G100,_fbp,1,CookieYes,CookieYes,egyéb,nem azonosított,0
+kkv26-0424,fogászat,ismeretlen,ok,200,1,1,ok,58,10687,0.049,216,2852,8580,5740,152,13.6.0,oldal,SLOW,3330,0.28,125,1690,900,ok,1,5,4,1,,1,1,1,0,1,0,0,3,1,G100,_fbp,1,Cookiebot,Cookiebot,WordPress,WordPress,0
+kkv26-0425,autószerviz,videk,ok,200,1,1,ok,72,4586,0,35,2863,7387,680,33,13.6.0,,,,,,,,ok,0,0,0,2,,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,egyéb,Drupal,0
+kkv26-0426,virágbolt és ajándék,budapest,ok,200,1,0,ok,98,1951,0.005,0,1531,3139,2250,35,13.6.0,,,,,,,,ok,1,0,1,1,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0427,fogászat,videk,ok,200,0,0,ok,85,2176,0.01,207,2176,8464,3710,75,13.6.0,,,,,,,,ok,1,0,0,1,2024,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0428,fogászat,videk,ok,200,1,1,ok,59,24692,0.015,194,2919,8457,5970,68,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0429,étterem,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0430,virágbolt és ajándék,videk,ok,200,1,1,ok,81,4660,0.002,0,1676,3635,1340,18,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0431,étterem,videk,ok,200,1,1,ok,55,16780,0.005,98,6309,11967,4720,66,13.6.0,oldal,AVERAGE,1893,0,79,1792,825,ok,1,1,0,0,,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0432,optika,budapest,ok,200,1,1,ok,48,10585,0.397,33,3269,4281,1830,47,13.6.0,,,,,,,,ok,1,1,1,0,,1,1,1,0,1,0,0,3,0,,_ga_<id> _ga _fbp,0,,,Joomla,Joomla,0
+kkv26-0433,étterem,budapest,ok,200,1,1,ok,68,25010,0.017,101,1975,5639,6460,89,13.6.0,,,,,,,,ok,1,1,1,2,2024,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0434,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,72,5401,0.085,46,1955,5380,1260,64,13.6.0,oldal,AVERAGE,1376,0.09,64,1221,1138,ok,1,0,1,0,,0,0,0,0,0,0,0,0,0,,,1,általános,,WordPress,WordPress + WooCommerce,0
+kkv26-0435,autószerviz,budapest,ok,200,0,1,ok,71,6723,0,76,1964,5318,1600,186,13.6.0,origin,FAST,1212,0,79,860,630,ok,1,0,0,1,2026,1,1,0,0,0,0,0,1,0,G111,_ga_<id> _ga,0,,,Shopify,Shopify,0
+kkv26-0436,étterem,videk,ok,200,1,1,ok,94,2854,0,0,1054,3758,1180,11,13.6.0,,,,,,,,ok,1,2,1,0,2023,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0437,virágbolt és ajándék,ismeretlen,ok,200,1,1,ok,51,4804,0.053,775,2444,12938,27810,64,13.6.0,oldal,FAST,1089,0,111,885,440,ok,1,1,1,3,,1,1,1,0,0,0,0,2,0,G100,_fbp,1,általános,,UNAS,UNAS,0
+kkv26-0438,szakiparos és építőipar,budapest,ok,200,1,0,ok,67,15704,0.009,123,2580,5126,2880,42,13.6.0,,,,,,,,ok,1,2,0,0,,1,1,0,0,1,0,0,2,0,,_ga_<id> _ga _gcl_au,1,általános,,egyéb,nem azonosított,0
+kkv26-0439,fogászat,budapest,ok,200,1,1,ok,62,3759,0,914,1208,6643,3920,99,13.6.0,oldal,AVERAGE,1412,0,113,1223,867,ok,1,2,1,0,,1,1,1,0,1,0,0,3,1,,,1,általános,,WordPress,WordPress,0
+kkv26-0440,virágbolt és ajándék,ismeretlen,ok,200,1,1,ok,61,10975,0,59,3470,7549,1660,55,13.6.0,,,,,,,,ok,1,0,0,0,,1,1,0,0,1,0,0,2,1,,_ga _ga_<id>,1,CookieYes,,WordPress,WordPress,0
+kkv26-0441,optika,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0442,optika,videk,ok,200,1,1,ok,46,32382,0.084,326,12216,19745,7440,95,13.6.0,,,,,,,,ok,1,0,0,2,2016,1,1,1,0,0,0,0,2,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0443,étterem,ismeretlen,ok,200,1,1,ok,66,7501,0,0,1376,13003,7750,76,13.6.0,oldal,AVERAGE,2049,0,84,1588,1293,ok,1,2,2,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0444,szálláshely,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0445,fogászat,budapest,ok,200,1,1,ok,66,6064,0.008,0,2946,7744,1670,28,13.6.0,,,,,,,,ok,1,3,2,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0446,autószerviz,videk,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0447,virágbolt és ajándék,ismeretlen,ok,200,1,1,ok,95,1989,0,0,1689,4895,1340,85,13.6.0,,,,,,,,ok,1,1,1,1,,1,1,0,0,0,0,0,1,0,,,0,,Cookiebot,WordPress,WordPress + WooCommerce,0
+kkv26-0448,autószerviz,videk,ok,200,1,0,ok,78,6217,0,0,991,1697,1610,16,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0449,állatorvos,budapest,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0450,optika,budapest,ok,200,1,1,ok,42,6164,0.026,1009,2864,10430,4120,117,13.6.0,,,,,,,,ok,1,1,1,0,2022,1,1,1,0,1,0,0,3,1,G1-0,_gcl_au,1,általános,,Squarespace,Squarespace,0
+kkv26-0451,virágbolt és ajándék,ismeretlen,ok,200,1,1,ok,52,69753,0.033,407,2574,11091,26490,115,13.6.0,,,,,,,,ok,1,3,3,3,2021,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress + WooCommerce,0
+kkv26-0452,ügyvéd és könyvelő,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0453,optika,videk,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0454,autószerviz,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0455,szakiparos és építőipar,ismeretlen,ok,200,0,0,ok,63,7167,0.002,0,3778,6615,960,37,13.6.0,,,,,,,,ok,1,0,0,2,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0456,szakiparos és építőipar,videk,ok,200,0,0,ok,73,10732,0,0,1537,3435,3790,14,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0457,virágbolt és ajándék,videk,ok,200,1,1,ok,56,17852,0.142,93,2787,8690,4220,105,13.6.0,,,,,,,,ok,1,0,1,0,2015,1,1,1,0,0,0,0,2,0,,_ga _gid _ga_<id>,0,,,Joomla,Joomla,0
+kkv26-0458,optika,videk,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0459,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,98,2402,0,0,975,2509,310,13,13.6.0,,,,,,,,ok,1,7,0,0,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0460,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,57,5551,0.145,0,4501,8477,3670,47,13.6.0,,,,,,,,ok,1,12,3,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0461,optika,videk,ok,200,1,0,ok,47,9112,0,802,926,9185,2500,66,13.6.0,oldal,AVERAGE,1763,0,111,1650,1242,ok,1,4,3,0,,1,1,1,0,1,0,0,3,1,,_gcl_au _ga_<id> _ga,0,,,egyéb,nem azonosított,0
+kkv26-0462,fogászat,videk,ok,200,1,1,ok,60,7052,0.032,301,1514,11057,8070,120,13.6.0,oldal,SLOW,4381,0,90,3484,3091,ok,1,0,1,0,2022,1,1,0,0,1,0,0,2,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0463,optika,videk,ok,200,1,1,ok,90,3199,0.009,87,1538,4019,2770,207,13.6.0,,,,,,,,ok,1,3,0,0,2024,0,0,0,0,0,0,0,0,0,,,0,,,Wix,Wix,0
+kkv26-0464,virágbolt és ajándék,budapest,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0465,állatorvos,budapest,ok,200,1,0,ok,58,5804,0.256,0,2570,5060,810,20,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0466,ügyvéd és könyvelő,ismeretlen,ok,200,1,0,ok,73,7363,0.007,0,1543,4601,1690,54,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0467,fodrászat és szépségszalon,ismeretlen,ok,200,1,0,ok,60,16239,0,117,3538,7379,5700,37,13.6.0,origin,AVERAGE,,0,,2409,1278,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0468,optika,budapest,ok,200,1,1,ok,41,11401,0.077,748,3359,7966,5440,83,13.6.0,origin,FAST,2011,0.05,127,1639,605,ok,1,2,1,1,,1,1,0,0,1,0,0,2,1,,_gcl_au,1,Complianz,Complianz,WordPress,WordPress,0
+kkv26-0469,optika,budapest,ok,200,1,0,ok,100,926,0,0,789,2733,110,5,13.6.0,,,,,,,,ok,1,3,2,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0470,állatorvos,budapest,http_4xx,403,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0471,fodrászat és szépségszalon,videk,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0472,étterem,ismeretlen,ok,200,1,1,ok,35,52440,0.627,171,3025,13622,37160,174,13.6.0,origin,SLOW,2709,0.41,140,1907,1266,ok,1,4,2,0,,1,0,1,0,0,0,0,1,1,,_fbp,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0473,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,59,11459,0.084,271,1681,7732,2360,116,13.6.0,oldal,AVERAGE,2106,0.08,108,1938,1499,ok,1,6,1,0,2026,1,1,1,0,1,0,0,3,1,,_gcl_au _ga _gid _ga_<id> _fbp,0,,,WordPress,WordPress,0
+kkv26-0474,szakiparos és építőipar,videk,ok,200,1,1,ok,64,6715,0.001,16,3710,6055,1030,23,13.6.0,origin,AVERAGE,2626,0,139,2198,1672,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0475,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,64,9360,0.124,0,2427,5315,1550,17,13.6.0,,,,,,,,ok,1,0,1,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0476,ügyvéd és könyvelő,videk,http_5xx,500,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0477,szálláshely,videk,ok,200,1,1,ok,71,9076,0.002,9,1083,5464,1420,93,13.6.0,,,,,,,,ok,1,2,2,2,2018,1,1,1,1,0,0,0,3,1,G100,_clck _fbp,1,általános,,WordPress,WordPress,0
+kkv26-0478,szálláshely,budapest,ok,200,1,1,ok,89,2581,0.031,0,2581,5394,570,60,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0479,autószerviz,videk,ok,200,1,0,ok,92,3027,0.016,0,1730,3800,750,24,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0480,autószerviz,budapest,ok,200,1,0,ok,92,2967,0,0,2128,3248,260,8,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0481,virágbolt és ajándék,ismeretlen,ok,200,1,0,ok,100,758,0,0,758,1272,0,1,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,1
+kkv26-0482,fogászat,budapest,ok,200,1,1,ok,67,13577,0,27,2702,5112,3270,76,13.6.0,,,,,,,,ok,1,1,1,0,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0483,szálláshely,videk,ok,200,1,1,ok,62,15526,0.011,157,2434,8090,4580,109,13.6.0,,,,,,,,ok,1,0,0,2,2026,1,1,0,0,0,0,0,1,1,G100,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0484,fogászat,budapest,ok,200,1,1,ok,57,5086,0.003,604,1562,8565,6260,68,13.6.0,,,,,,,,ok,1,6,1,1,2026,1,1,1,0,1,0,0,3,0,G111,_gcl_au _fbp _ga_<id> _ga,1,általános,,egyéb,nem azonosított,0
+kkv26-0485,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,78,4051,0,91,1523,8155,2030,76,13.6.0,,,,,,,,ok,1,6,6,0,2026,1,1,0,0,1,0,0,2,1,G100,,1,Moove GDPR,,WordPress,WordPress,0
+kkv26-0486,fogászat,ismeretlen,ok,200,1,1,ok,62,12536,0,154,2168,9699,3820,64,13.6.0,,,,,,,,ok,1,2,0,2,,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0487,szálláshely,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0488,szálláshely,videk,ok,200,1,1,ok,67,8925,0,59,1658,7343,7040,40,13.6.0,,,,,,,,ok,0,0,1,0,2021,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,0,,,egyéb,nem azonosított,0
+kkv26-0489,étterem,budapest,ok,200,1,1,ok,29,23107,0.812,545,2854,5190,5220,41,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0490,virágbolt és ajándék,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0491,szakiparos és építőipar,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0492,szakiparos és építőipar,videk,ok,200,1,1,ok,44,6976,0,1264,2000,6578,5490,125,13.6.0,origin,FAST,1139,0.05,131,1081,780,ok,1,1,4,5,,1,1,1,0,0,1,1,4,0,G100,_fbp,1,általános,,UNAS,UNAS,0
+kkv26-0493,optika,budapest,ok,200,1,1,ok,75,4281,0.192,0,1206,3337,780,13,13.6.0,,,,,,,,ok,1,2,1,2,2025,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0494,autószerviz,budapest,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0495,fodrászat és szépségszalon,ismeretlen,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0496,étterem,budapest,ok,200,1,1,kvota_tullepes,,,,,,,,,,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,
+kkv26-0497,állatorvos,ismeretlen,ok,200,1,0,ok,46,8766,0.039,481,3822,11567,3920,122,13.6.0,origin,AVERAGE,2381,0,,2074,1635,ok,1,0,0,1,2021,1,1,1,0,0,0,0,2,0,,_ga _gid _ga_<id>,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0498,szálláshely,videk,ok,200,1,1,ok,64,11851,0.024,189,2444,5977,3010,133,13.6.0,oldal,AVERAGE,2305,0,,1895,1344,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0499,autószerviz,videk,ok,200,1,1,ok,74,4807,0.089,84,2106,5358,1950,66,13.6.0,,,,,,,,ok,1,2,2,0,,1,1,0,0,1,0,0,2,0,,_gcl_au _ga_<id> _ga,0,,,egyéb,Webnode,0
+kkv26-0500,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,85,2373,0.023,148,2373,8828,3710,70,13.6.0,,,,,,,,ok,1,0,0,1,2026,1,0,0,0,1,0,0,1,0,,,1,Moove GDPR,,WordPress,WordPress,0
+kkv26-0501,szálláshely,videk,ok,200,1,,ok,86,3571,0.094,0,1305,3957,800,51,13.6.0,,,,,,,,ok,1,0,1,0,2021,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0502,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,57,15685,0,48,5139,9202,17310,197,13.6.0,oldal,SLOW,3272,0,224,3245,1030,ok,1,4,3,2,2025,1,1,0,0,0,1,0,2,0,,,1,CookieYes,CookieYes,WordPress,WordPress + WooCommerce,0
+kkv26-0503,optika,budapest,ok,200,1,0,ok,47,23864,0.019,652,2205,11017,6230,124,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0504,étterem,ismeretlen,ok,200,1,1,ok,75,5702,0.002,0,1655,4829,930,20,13.6.0,oldal,AVERAGE,2059,0,95,1936,1628,ok,1,3,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0505,szakiparos és építőipar,videk,ok,200,1,0,ok,67,6301,0.068,215,1997,5350,1200,64,13.6.0,,,,,,,,ok,1,4,1,0,2026,1,1,0,0,1,0,0,2,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0506,virágbolt és ajándék,ismeretlen,ok,200,0,1,ok,70,6901,0,10,1986,5681,2590,85,13.6.0,oldal,FAST,821,0,89,667,330,ok,1,3,1,3,,1,0,1,0,0,0,0,1,0,,,1,általános,,UNAS,UNAS,0
+kkv26-0507,fogászat,budapest,ok,200,1,0,ok,59,4951,0.001,311,3677,11734,8250,188,13.6.0,origin,AVERAGE,2002,0,,1858,1621,ok,1,19,23,2,,1,1,1,0,1,0,1,4,1,,_ga_<id> _gcl_au _ga _gid _fbp,0,,,WordPress,WordPress,0
+kkv26-0508,fodrászat és szépségszalon,budapest,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0509,állatorvos,budapest,ok,200,1,1,ok,63,9537,0.027,0,2575,9589,2070,78,13.6.0,,,,,,,,ok,1,4,0,0,2022,0,0,0,0,0,0,0,0,0,,,1,általános,,WordPress,WordPress,0
+kkv26-0510,optika,budapest,ok,200,1,1,ok,70,27026,0.015,0,1801,5142,6640,80,13.6.0,,,,,,,,ok,1,6,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0511,étterem,videk,ok,200,1,1,ok,59,19801,0.002,0,6216,6812,4130,82,13.6.0,oldal,FAST,2102,0,87,1717,,ok,1,0,0,1,2026,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress + WooCommerce,0
+kkv26-0512,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,97,1961,0.051,160,786,2010,5150,29,13.6.0,,,,,,,,ok,1,2,2,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0513,állatorvos,ismeretlen,ok,200,1,1,ok,74,2166,0.465,75,2166,4089,5680,127,13.6.0,origin,FAST,1097,0,96,1064,418,ok,1,2,0,0,,1,1,0,0,0,0,0,1,0,G100,,1,általános,,UNAS,UNAS,0
+kkv26-0514,állatorvos,ismeretlen,ok,200,1,1,ok,48,5777,0.177,350,3149,9730,2810,59,13.6.0,oldal,FAST,1129,0,78,1003,419,ok,1,2,1,2,2026,1,1,0,0,0,0,0,1,0,G100,,0,,,egyéb,nem azonosított,0
+kkv26-0515,ügyvéd és könyvelő,videk,ok,200,1,1,ok,91,2892,0.059,6,1217,5169,550,23,13.6.0,,,,,,,,ok,1,1,1,1,,0,0,0,0,0,0,0,0,0,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0516,étterem,videk,ok,200,1,1,ok,65,4526,0.392,64,933,2215,1150,51,13.6.0,oldal,FAST,1124,0,88,1063,799,ok,1,3,0,0,2024,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0517,szakiparos és építőipar,videk,ok,200,1,1,ok,66,9948,0.002,0,2484,6589,9580,48,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0518,étterem,videk,ok,200,1,1,ok,42,5251,0,1913,2788,7110,3170,97,13.6.0,origin,AVERAGE,2799,0.06,105,2156,1620,ok,1,3,3,1,2025,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0519,szálláshely,ismeretlen,ok,200,1,1,ok,72,6976,0.002,0,1970,4454,25000,91,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0520,szakiparos és építőipar,ismeretlen,ok,200,1,1,lighthouse_hiba,,,,,,,,,,,,,,,,,ok,1,4,2,1,,1,1,0,0,1,0,0,2,1,,_gcl_au,1,CookieYes,CookieYes,WordPress,WordPress,
+kkv26-0521,virágbolt és ajándék,budapest,http_4xx,404,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0522,állatorvos,videk,ok,200,1,1,ok,71,6634,0.014,211,1834,3355,3610,267,13.6.0,,,,,,,,ok,1,0,0,1,2023,0,0,0,0,0,0,0,0,0,,,0,,,Wix,Wix,0
+kkv26-0523,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,55,18468,0,244,6451,6451,4470,245,13.6.0,,,,,,,,ok,1,0,0,3,2025,1,0,1,0,0,0,0,1,1,,_fbp,1,CookieYes,,WordPress,WordPress + WooCommerce,0
+kkv26-0524,szálláshely,ismeretlen,ok,200,1,1,ok,98,1270,0.044,0,1270,3478,810,13,13.6.0,oldal,FAST,1441,0,152,1384,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0525,ügyvéd és könyvelő,ismeretlen,ok,200,1,1,ok,73,6756,0.004,0,2256,3780,5490,39,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,Webnode,0
+kkv26-0526,virágbolt és ajándék,budapest,ok,200,1,1,ok,65,4374,0.077,432,2151,6261,1110,67,13.6.0,,,,,,,,ok,1,0,1,2,2026,1,1,1,0,0,0,0,2,1,G100,_fbp,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0527,autószerviz,ismeretlen,ok,200,1,1,ok,71,6396,0.122,0,1933,3287,1620,40,13.6.0,,,,,,,,ok,1,2,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0528,ügyvéd és könyvelő,videk,ok,200,1,1,ok,76,1655,0.113,517,1655,6669,3000,69,13.6.0,,,,,,,,ok,1,4,3,1,2018,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0529,szakiparos és építőipar,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0530,optika,videk,ok,200,1,0,ok,66,6924,0,0,2574,6877,900,9,13.6.0,,,,,,,,ok,1,0,0,0,2016,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0531,virágbolt és ajándék,videk,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0532,szálláshely,ismeretlen,ok,200,1,1,ok,75,3828,0.056,199,2004,9120,5930,87,13.6.0,origin,AVERAGE,2160,0.07,93,2120,955,ok,1,1,1,1,2020,1,0,0,0,1,0,0,1,0,,,1,általános,,Joomla,Joomla,0
+kkv26-0533,szálláshely,videk,ok,200,1,1,ok,95,1981,0.001,0,1826,4836,5400,50,13.6.0,,,,,,,,ok,1,0,1,0,2015,1,1,0,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0534,szakiparos és építőipar,videk,ok,200,1,1,ok,68,13487,0,130,2506,4145,5400,55,13.6.0,,,,,,,,ok,1,0,0,0,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,1,általános,,egyéb,nem azonosított,0
+kkv26-0535,szakiparos és építőipar,videk,http_4xx,403,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0536,fogászat,videk,ok,200,1,1,ok,45,8401,0.022,885,2142,8847,3580,146,13.6.0,origin,AVERAGE,2963,0.09,188,2368,1397,ok,1,6,7,2,,1,1,0,0,1,0,0,2,0,G100,_ga _ga_<id> _gcl_au,0,,Complianz,WordPress,WordPress,0
+kkv26-0537,étterem,ismeretlen,ok,200,1,1,ok,58,6736,0.038,306,2974,7482,2950,75,13.6.0,oldal,SLOW,2815,0,118,2610,2172,ok,1,6,2,4,2026,1,1,1,0,1,0,0,3,1,G100,_fbp,1,általános,,WordPress,WordPress + WooCommerce,0
+kkv26-0538,virágbolt és ajándék,budapest,ok,200,1,1,ok,78,4201,0,10,1533,7661,5610,156,13.6.0,oldal,SLOW,3405,0,78,3361,3295,ok,1,0,0,1,,1,0,1,0,0,0,0,1,0,,,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0539,szálláshely,videk,ok,200,1,1,ok,61,16059,0,0,3335,7837,3870,64,13.6.0,,,,,,,,ok,1,4,1,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0540,autószerviz,ismeretlen,ok,200,1,0,ok,92,2646,0.002,0,2007,4503,1070,20,13.6.0,,,,,,,,ok,0,0,0,0,2026,1,0,1,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0541,ügyvéd és könyvelő,videk,ok,200,1,0,ok,56,18869,0.063,276,2274,14358,5030,87,13.6.0,,,,,,,,ok,1,2,4,0,2026,1,1,0,0,0,0,0,1,0,,_ga _ga_<id>,0,,,egyéb,nem azonosított,0
+kkv26-0542,étterem,videk,http_4xx,409,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0543,szakiparos és építőipar,videk,ok,200,1,1,ok,68,6470,0.002,1,1847,7902,1250,85,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0544,fogászat,videk,ok,200,1,0,ok,98,1952,0,0,758,3471,740,17,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0545,szakiparos és építőipar,videk,ok,200,1,1,ok,75,5986,0.053,27,1530,4331,940,33,13.6.0,,,,,,,,ok,1,0,0,8,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0546,étterem,videk,ok,200,1,1,ok,61,15163,0.128,34,2151,8135,5080,111,13.6.0,oldal,SLOW,3849,0.13,104,3016,2238,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0547,virágbolt és ajándék,videk,ok,200,1,1,ok,79,3233,0,84,3233,7740,1580,34,13.6.0,,,,,,,,ok,1,0,1,0,2019,1,1,1,0,0,0,0,2,0,,_ga _ga_<id>,1,általános,,egyéb,nem azonosított,0
+kkv26-0548,szakiparos és építőipar,videk,ok,200,1,1,ok,75,5552,0,189,1836,3312,2850,201,13.6.0,,,,,,,,ok,1,3,1,0,2025,0,0,0,0,0,0,0,0,0,,,1,általános,,Wix,Wix,0
+kkv26-0549,állatorvos,budapest,ok,200,1,1,ok,35,12759,0.688,372,1224,7730,3600,79,13.6.0,,,,,,,,ok,1,2,0,1,2025,1,1,0,0,0,0,0,1,1,,_ga_<id> _ga,0,,Complianz,WordPress,WordPress,0
+kkv26-0550,autószerviz,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0551,szálláshely,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0552,ügyvéd és könyvelő,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0553,fogászat,budapest,ok,200,1,1,ok,91,2661,0.069,0,1835,4692,550,34,13.6.0,oldal,FAST,855,0,78,847,424,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0554,optika,budapest,ok,200,1,1,ok,51,5419,0,801,2165,8341,3790,138,13.6.0,oldal,FAST,1172,0,115,1165,734,ok,1,3,1,0,2026,1,1,1,1,1,0,0,4,1,G111,_clck _gcl_au _ga _ga_<id>,1,általános,,Shoprenter,Shoprenter,0
+kkv26-0555,ügyvéd és könyvelő,budapest,ok,200,0,0,ok,92,2916,0.043,0,2058,3240,270,23,13.6.0,,,,,,,,ok,1,0,0,0,,1,1,0,0,0,0,0,1,0,,,0,,,WordPress,WordPress,0
+kkv26-0556,ügyvéd és könyvelő,ismeretlen,ok,200,1,0,ok,88,3035,0,0,2249,5194,260,20,13.6.0,,,,,,,,ok,0,0,0,0,,1,1,0,0,0,0,0,1,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0557,szálláshely,videk,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0558,szakiparos és építőipar,videk,ok,200,1,1,ok,77,5152,0,0,1979,4473,2740,66,13.6.0,,,,,,,,ok,1,0,1,1,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0559,szakiparos és építőipar,videk,ok,200,1,1,ok,44,7651,0.367,120,2557,11339,1750,61,13.6.0,,,,,,,,ok,1,2,2,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0560,optika,budapest,ok,200,1,1,ok,57,57988,0.006,92,4083,18805,34640,155,13.6.0,,,,,,,,ok,1,2,1,3,2024,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0561,optika,ismeretlen,ok,200,1,1,ok,78,4723,0.093,0,2173,3308,1170,36,13.6.0,oldal,FAST,1306,0,80,1271,744,ok,1,2,2,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,Webnode,0
+kkv26-0562,állatorvos,videk,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0563,virágbolt és ajándék,budapest,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0564,autószerviz,budapest,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0565,állatorvos,videk,ok,200,1,1,ok,65,9151,0.012,49,2285,7898,5600,81,13.6.0,oldal,AVERAGE,2772,0,89,1842,1562,ok,1,3,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0566,virágbolt és ajándék,videk,ok,200,0,0,ok,92,3141,0.055,0,1299,2924,9900,17,13.6.0,,,,,,,,ok,0,0,0,1,,1,1,0,0,0,0,0,1,0,,,0,,,Joomla,Joomla,0
+kkv26-0567,fogászat,ismeretlen,ok,200,1,1,ok,57,10957,0.195,0,2272,6577,1920,46,13.6.0,origin,SLOW,2714,0,86,2525,2201,ok,1,0,1,1,2026,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0568,optika,ismeretlen,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0569,autószerviz,budapest,ok,200,1,1,ok,68,5705,0,258,1995,5336,2540,60,13.6.0,origin,AVERAGE,2301,0,98,2005,,ok,1,3,2,0,2026,1,1,0,0,0,0,0,1,1,G100,,1,Complianz,Complianz,WordPress,WordPress,0
+kkv26-0570,szakiparos és építőipar,budapest,ok,200,1,1,ok,59,25951,0.001,213,3322,6996,7080,206,13.6.0,oldal,AVERAGE,3083,0,136,2249,1061,ok,1,3,3,3,2026,1,1,0,0,0,0,0,1,1,G100,,1,Complianz,Complianz,WordPress,WordPress,0
+kkv26-0571,szálláshely,videk,ok,200,1,,ok,49,14630,0.358,36,1683,7732,3380,42,13.6.0,oldal,SLOW,4839,0.45,,2429,1870,ok,1,0,1,1,2020,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0572,állatorvos,videk,ok,200,1,0,ok,60,12503,0,0,4665,6421,2070,20,13.6.0,oldal,AVERAGE,1821,0,64,1685,1156,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0573,szálláshely,videk,ok,200,1,1,ok,67,14475,0.07,59,1882,6214,2510,45,13.6.0,,,,,,,,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0574,autószerviz,videk,ok,200,0,0,ok,99,2104,0.019,0,1252,1807,110,13,13.6.0,,,,,,,,ok,1,0,1,2,,1,1,0,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0575,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,85,2225,0.038,175,2225,9548,4080,57,13.6.0,,,,,,,,ok,1,2,0,1,,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0576,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,53,18948,0,530,2150,6720,4620,108,13.6.0,oldal,FAST,2100,0,147,1376,,ok,1,3,0,5,,1,1,0,0,1,1,0,3,1,G100,_gcl_au,1,általános,,egyéb,nem azonosított,0
+kkv26-0577,szálláshely,videk,ok,200,1,1,ok,94,2908,0,0,1633,2488,3450,26,13.6.0,,,,,,,,ok,1,0,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0578,étterem,budapest,ok,200,1,,ok,97,2140,0,15,1168,4041,390,12,13.6.0,origin,FAST,1641,0.01,120,1506,773,ok,1,3,0,0,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0579,szakiparos és építőipar,videk,ok,200,1,1,ok,62,5753,0.116,54,2909,8629,6400,112,13.6.0,origin,FAST,1048,0,81,765,288,ok,1,7,2,0,2017,1,1,1,0,1,0,0,3,1,,_ga_<id> _ga _gid,1,általános,,egyéb,nem azonosított,0
+kkv26-0580,állatorvos,videk,ok,200,1,1,ok,55,18686,0.018,0,10860,13234,2970,56,13.6.0,,,,,,,,ok,1,0,0,1,2017,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0581,autószerviz,budapest,ok,200,1,1,ok,75,4351,0.002,0,1201,12609,940,51,13.6.0,,,,,,,,ok,1,4,1,0,2020,0,0,0,0,0,0,0,0,0,,,1,általános,,WordPress,WordPress,0
+kkv26-0582,fogászat,budapest,ok,200,1,1,ok,50,27451,0.162,322,1832,16451,5760,102,13.6.0,,,,,,,,ok,1,3,0,3,,1,1,0,0,1,0,0,2,1,G1--,_ga_<id> _ga _gcl_au,1,Complianz,Complianz,WordPress,WordPress,0
+kkv26-0583,állatorvos,videk,http_5xx,500,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0584,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,73,5734,0,0,2646,4438,1250,44,13.6.0,,,,,,,,ok,0,0,0,0,2010,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0585,autószerviz,videk,ok,200,1,1,ok,69,17048,0,56,2147,5171,4090,51,13.6.0,origin,SLOW,3889,0.05,127,2829,1836,ok,1,2,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0586,szakiparos és építőipar,budapest,ok,200,1,1,ok,54,9001,0,537,1834,6572,4410,129,13.6.0,,,,,,,,ok,1,4,2,0,,1,1,1,0,0,0,0,2,1,G100,_fbp,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0587,optika,budapest,ok,200,1,1,ok,95,2414,0,0,1664,4182,370,9,13.6.0,,,,,,,,ok,1,4,4,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0588,állatorvos,ismeretlen,ok,200,1,0,ok,65,6001,0,59,2864,8629,1490,104,13.6.0,,,,,,,,ok,1,0,0,2,,1,1,1,0,0,0,0,2,0,,_ga _gid _ga_<id>,0,,,WordPress,WordPress,0
+kkv26-0589,szálláshely,videk,ok,200,0,0,ok,68,9204,0.031,21,1697,6640,7790,74,13.6.0,,,,,,,,ok,1,0,0,0,2017,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0590,optika,ismeretlen,ok,200,1,1,ok,52,6451,0.019,957,1663,4858,2930,111,13.6.0,,,,,,,,ok,1,2,1,3,2026,1,1,1,1,1,0,0,4,1,,_gid _ga_<id> _ga _clck _fbp,1,Complianz,Complianz,WordPress,WordPress,0
+kkv26-0591,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,97,1385,0,40,1385,4424,1320,92,13.6.0,,,,,,,,ok,1,1,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0592,virágbolt és ajándék,ismeretlen,ok,200,1,0,ok,100,999,0.003,0,999,2611,270,3,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0593,autószerviz,ismeretlen,ok,200,1,1,ok,42,6751,0.348,66,5092,9335,1370,173,13.6.0,,,,,,,,ok,1,2,2,0,2025,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0594,optika,budapest,ok,200,1,0,ok,76,4651,0,63,2132,6003,2540,128,13.6.0,oldal,SLOW,2975,0,185,2801,2042,ok,1,5,1,1,2026,1,1,0,0,0,0,0,1,1,,,1,Complianz,Complianz,WordPress,WordPress + WooCommerce,0
+kkv26-0595,autószerviz,videk,ok,200,1,1,ok,69,5329,0,88,2572,7747,2920,78,13.6.0,,,,,,,,ok,1,2,2,1,2022,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0596,fogászat,videk,ok,200,1,1,ok,56,26027,0.116,117,2942,10387,7320,95,13.6.0,oldal,AVERAGE,2187,0.03,108,1811,895,ok,1,18,1,1,2026,1,1,1,0,1,0,0,3,0,,_ga_<id> _ga _gcl_au _fbp,1,Cookiebot,Cookiebot,egyéb,nem azonosított,0
+kkv26-0597,fogászat,videk,ok,200,1,1,ok,61,24464,0,112,2889,9690,5730,131,13.6.0,origin,AVERAGE,2753,0,96,2002,1514,ok,1,9,2,2,2026,1,1,0,0,0,0,0,1,1,G100,,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0598,autószerviz,videk,ok,200,1,1,ok,65,11884,0.003,48,2424,7334,3230,37,13.6.0,,,,,,,,ok,1,0,0,1,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0599,fogászat,budapest,ok,200,1,1,ok,79,5698,0,29,1568,1801,1700,147,13.6.0,,,,,,,,ok,1,6,4,0,,0,0,0,0,0,0,0,0,0,,,0,,,Wix,Wix,0
+kkv26-0600,szálláshely,videk,ok,200,1,1,ok,57,6015,0,510,905,9306,3210,86,13.6.0,,,,,,,,ok,1,2,2,1,2026,1,1,0,0,0,0,0,1,1,G100,,1,általános,,egyéb,nem azonosított,0
+kkv26-0601,állatorvos,videk,ok,200,1,1,ok,91,2239,0.072,0,2239,5419,500,19,13.6.0,origin,FAST,1295,0.01,,1167,655,ok,1,1,1,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,Drupal,0
+kkv26-0602,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,66,15241,0,0,1548,8954,6960,29,13.6.0,,,,,,,,ok,1,4,0,1,,1,1,0,0,0,0,0,1,0,G111,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0603,ügyvéd és könyvelő,videk,ok,200,1,1,ok,77,4893,0.033,150,793,4607,1050,28,13.6.0,,,,,,,,ok,1,3,2,0,2026,1,1,0,0,0,0,0,1,1,G100,,1,általános,,egyéb,nem azonosított,0
+kkv26-0604,autószerviz,budapest,ok,200,0,0,ok,94,2344,0,28,2344,3307,550,27,13.6.0,,,,,,,,ok,0,0,0,0,,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,0,,,egyéb,nem azonosított,0
+kkv26-0605,autószerviz,ismeretlen,ok,200,1,1,ok,22,11351,0.465,729,3081,20002,14900,120,13.6.0,origin,AVERAGE,1816,0,240,1531,,ok,1,0,0,0,,1,1,1,0,1,0,0,3,1,G100,_fbp,1,OneTrust,OneTrust,egyéb,nem azonosított,0
+kkv26-0606,virágbolt és ajándék,videk,ok,200,0,0,ok,100,1386,0.019,0,1386,2482,260,8,13.6.0,,,,,,,,ok,0,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0607,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,67,9601,0.005,3,1656,7736,3290,118,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0608,virágbolt és ajándék,videk,ok,200,1,1,ok,54,20476,0.007,213,5007,8738,3820,152,13.6.0,oldal,FAST,2004,0,104,1456,739,ok,1,2,1,3,,1,1,0,0,1,0,0,2,0,G1--,,1,CookieYes,CookieYes,WordPress,WordPress + WooCommerce,0
+kkv26-0609,autószerviz,videk,ok,200,1,1,ok,77,1427,0.631,0,902,2685,790,18,13.6.0,,,,,,,,ok,0,0,0,0,2005,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0610,ügyvéd és könyvelő,videk,ok,200,1,1,ok,66,5551,0,0,2586,14387,8030,82,13.6.0,,,,,,,,ok,1,1,1,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0611,virágbolt és ajándék,budapest,ok,200,1,1,ok,85,1801,0.231,50,1513,4136,2200,134,13.6.0,oldal,FAST,1316,0,106,1307,612,ok,1,2,4,0,,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0612,fogászat,budapest,ok,200,1,1,ok,56,10201,0.077,387,1708,8370,5150,58,13.6.0,oldal,SLOW,2644,0.05,,2324,2151,ok,1,3,4,1,2026,0,0,0,0,0,0,0,0,0,,,1,Moove GDPR,,WordPress,WordPress,0
+kkv26-0613,szálláshely,ismeretlen,ok,200,1,0,ok,70,15694,0.022,0,1775,4947,6080,53,13.6.0,,,,,,,,ok,1,0,0,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0614,ügyvéd és könyvelő,videk,ok,200,1,0,ok,83,3727,0.114,0,1522,4085,11440,32,13.6.0,,,,,,,,ok,1,0,1,1,2018,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0615,ügyvéd és könyvelő,budapest,ok,200,1,0,ok,81,4952,0,0,902,2965,840,13,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0616,virágbolt és ajándék,budapest,ok,200,0,1,ok,33,33108,1.083,334,910,11663,17250,84,13.6.0,oldal,SLOW,2914,1.11,121,3081,444,ok,1,1,1,3,2024,0,0,0,0,0,0,0,0,1,,,0,,,egyéb,nem azonosított,0
+kkv26-0617,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,69,14176,0.002,0,2114,5452,7590,119,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0618,virágbolt és ajándék,videk,ok,200,1,1,ok,78,3213,0,81,3213,9796,1570,35,13.6.0,,,,,,,,ok,1,0,1,0,2019,1,1,1,0,0,0,0,2,0,,_ga _ga_<id>,1,általános,,egyéb,nem azonosított,0
+kkv26-0619,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,42,10347,0,1407,1213,7580,1240,47,13.6.0,origin,AVERAGE,2377,0,160,1884,1585,ok,1,0,0,1,2026,1,1,1,0,0,0,0,2,1,G100,_fbp _ga _gid,0,,CookieFirst,egyéb,nem azonosított,0
+kkv26-0620,étterem,videk,ok,200,1,1,ok,47,22457,0.169,109,19799,19799,4410,71,13.6.0,,,,,,,,ok,1,2,1,0,,1,0,1,0,0,0,0,1,0,,_fbp,0,,,egyéb,nem azonosított,0
+kkv26-0621,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,80,4824,0.027,107,1538,3562,2190,161,13.6.0,,,,,,,,ok,1,8,2,0,2015,0,0,0,0,0,0,0,0,0,,,0,,,Wix,Wix,0
+kkv26-0622,fodrászat és szépségszalon,videk,ok,200,1,1,ok,98,1111,0,0,1111,4083,330,12,13.6.0,,,,,,,,ok,1,0,0,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0623,ügyvéd és könyvelő,budapest,ok,200,0,0,ok,100,920,0.028,0,920,2159,140,32,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0624,virágbolt és ajándék,videk,ok,200,1,1,ok,86,3906,0.029,0,2105,2971,800,29,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,1,,,0,,,egyéb,Webnode,0
+kkv26-0625,fodrászat és szépségszalon,budapest,http_5xx,500,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0626,szakiparos és építőipar,budapest,ok,200,1,0,ok,100,784,0,0,784,1455,110,3,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0627,optika,budapest,ok,200,1,1,ok,62,9226,0.001,0,3533,6795,2030,71,13.6.0,,,,,,,,ok,1,0,2,2,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0628,fodrászat és szépségszalon,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0629,autószerviz,ismeretlen,ok,200,1,1,ok,77,4772,0,131,1679,5318,3330,73,13.6.0,,,,,,,,ok,1,2,1,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0630,állatorvos,ismeretlen,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0631,fodrászat és szépségszalon,videk,ok,200,1,1,ok,73,5266,0,81,1364,7447,1770,53,13.6.0,,,,,,,,ok,1,1,0,0,2026,1,1,1,0,0,0,0,2,1,G100,_fbp,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0632,ügyvéd és könyvelő,ismeretlen,ok,200,1,1,ok,49,8187,0.532,23,932,5631,2280,40,13.6.0,,,,,,,,ok,1,0,6,2,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0633,autószerviz,budapest,ok,200,1,1,ok,90,1516,0.2,0,1516,1806,200,10,13.6.0,,,,,,,,ok,1,2,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0634,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,58,12162,0.027,297,2463,7336,2360,79,13.6.0,,,,,,,,ok,1,1,1,0,2026,1,1,1,0,0,0,0,2,1,G100,_fbp,0,,,WordPress,WordPress,0
+kkv26-0635,fodrászat és szépségszalon,videk,ok,200,1,1,ok,93,2303,0.001,63,2303,4521,2910,69,13.6.0,oldal,FAST,1153,0,,1123,763,ok,1,0,0,1,2026,1,1,0,0,0,0,0,1,1,G100,,0,,,egyéb,Webnode,0
+kkv26-0636,fogászat,ismeretlen,ok,200,1,1,ok,62,39611,0.002,0,2418,14013,10200,108,13.6.0,,,,,,,,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0637,autószerviz,ismeretlen,ok,200,1,1,ok,85,2143,0.11,0,2143,8437,3140,33,13.6.0,,,,,,,,ok,1,0,0,1,,1,1,0,0,0,0,0,1,0,,_ga _gid,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0638,virágbolt és ajándék,videk,ok,200,1,0,ok,73,8372,0,0,1176,4104,1480,2,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0639,optika,budapest,ok,200,1,1,ok,85,2643,0.063,149,2643,5971,3940,121,13.6.0,,,,,,,,ok,1,2,2,2,2026,1,1,1,0,0,0,0,2,1,G100,_fbp,1,Cookiebot,Cookiebot,WordPress,WordPress,0
+kkv26-0640,szakiparos és építőipar,budapest,ok,200,1,1,ok,75,3035,0.162,223,3035,4695,2060,58,13.6.0,origin,FAST,963,0,96,893,408,ok,1,14,3,0,,1,1,1,0,1,0,0,3,0,,_gcl_au _ga_<id>,1,CookieYes,CookieYes,egyéb,nem azonosított,0
+kkv26-0641,étterem,videk,ok,200,1,1,ok,67,9274,0.029,0,2290,6006,2640,69,13.6.0,oldal,SLOW,3319,0,121,3072,2671,ok,1,2,1,1,,0,0,0,0,0,0,0,0,0,,,1,általános,,WordPress,WordPress + WooCommerce,0
+kkv26-0642,optika,budapest,ok,200,1,0,ok,93,2871,0,0,1855,3469,670,21,13.6.0,oldal,FAST,1331,0,73,1186,778,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0643,optika,budapest,ok,200,1,1,ok,65,5754,0.225,0,1876,3976,1050,33,13.6.0,,,,,,,,ok,1,0,0,0,,1,1,0,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0644,autószerviz,videk,ok,200,0,0,ok,75,4021,0,18,4021,5252,1770,39,13.6.0,origin,FAST,896,0,,845,97,ok,1,0,0,0,2013,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0645,virágbolt és ajándék,ismeretlen,ok,200,1,0,ok,75,5695,0.024,112,1874,3843,2710,95,13.6.0,,,,,,,,ok,1,2,2,0,,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,egyéb,nem azonosított,0
+kkv26-0646,fogászat,ismeretlen,ok,200,1,0,ok,67,10201,0,0,3469,3931,2270,37,13.6.0,,,,,,,,ok,0,0,0,1,2012,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0647,szakiparos és építőipar,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0648,szakiparos és építőipar,budapest,ok,200,1,1,ok,58,6465,0.004,0,5336,12995,1860,53,13.6.0,,,,,,,,ok,1,0,5,3,2026,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0649,optika,budapest,ok,200,1,1,ok,100,1201,0,0,761,2766,260,11,13.6.0,,,,,,,,ok,0,0,0,0,2011,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0650,ügyvéd és könyvelő,videk,ok,200,1,1,ok,100,882,0,0,882,1676,70,3,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0651,autószerviz,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0652,optika,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0653,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,61,7463,0.02,132,3372,7436,1450,135,13.6.0,,,,,,,,ok,0,0,0,1,2013,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,0,,,Joomla,Joomla,0
+kkv26-0654,állatorvos,budapest,ok,200,1,0,ok,81,4089,0.003,42,2468,4120,760,29,13.6.0,,,,,,,,ok,1,0,2,0,2026,1,1,0,0,1,0,0,2,0,,_ga _gid _ga_<id>,0,,,egyéb,Drupal,0
+kkv26-0655,ügyvéd és könyvelő,videk,ok,200,1,1,ok,95,1951,0.067,0,1951,3856,1960,21,13.6.0,,,,,,,,ok,1,0,0,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0656,szakiparos és építőipar,budapest,ok,200,1,1,ok,46,32956,0.168,401,2321,12737,7240,73,13.6.0,origin,FAST,1460,0.07,100,1434,753,ok,1,2,1,0,,1,1,1,0,1,0,0,3,1,G111,_ga_<id> _ga _gcl_au _fbp,1,általános,,egyéb,OpenCart,0
+kkv26-0657,étterem,videk,ok,200,1,1,ok,33,8560,1.338,319,925,19466,16550,42,13.6.0,,,,,,,,ok,1,6,3,2,2026,1,1,1,0,0,0,0,2,0,G100,_fbp,1,általános,,egyéb,nem azonosított,0
+kkv26-0658,étterem,ismeretlen,ok,200,1,1,ok,75,4963,0.013,246,1812,3333,1750,66,13.6.0,oldal,FAST,1783,0,143,1590,746,ok,1,0,0,0,2026,1,1,0,0,1,0,0,2,1,,_ga_<id> _ga _gcl_au,1,CookieYes,,WordPress,WordPress,0
+kkv26-0659,étterem,budapest,ok,200,1,1,ok,80,3505,0.173,0,1812,4371,660,15,13.6.0,,,,,,,,ok,1,1,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0660,étterem,budapest,ok,200,1,1,ok,73,9454,0.027,68,1997,2553,3450,273,13.6.0,,,,,,,,ok,1,2,1,0,,0,0,0,0,0,0,0,0,0,,,1,Usercentrics,Usercentrics,Wix,Wix,0
+kkv26-0661,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,86,2656,0.006,145,2656,5930,1570,59,13.6.0,origin,AVERAGE,1530,0,113,1504,968,ok,1,0,0,1,2017,1,1,0,0,1,0,1,3,1,,_ga_<id> _ga,1,Cookiebot,Cookiebot,egyéb,nem azonosított,0
+kkv26-0662,optika,ismeretlen,ok,200,1,1,ok,41,9828,0,708,3544,11514,8940,178,13.6.0,origin,SLOW,4296,0,,3753,3008,ok,1,7,1,0,,1,1,0,0,1,0,0,2,1,,_ga_<id> _gcl_au _ga _gid,1,CookieYes,CookieYes,WordPress,WordPress + WooCommerce,0
+kkv26-0663,autószerviz,videk,ok,200,1,0,ok,54,7259,0.077,328,2883,9200,2340,38,13.6.0,,,,,,,,ok,1,4,1,2,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0664,fodrászat és szépségszalon,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0665,fogászat,videk,ok,200,1,1,ok,73,2728,0.475,0,1877,3515,680,25,13.6.0,oldal,FAST,1077,0,69,858,425,ok,1,0,0,0,2026,1,1,0,0,0,0,0,1,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0666,állatorvos,budapest,ok,200,1,1,ok,87,2117,0.001,17,2117,14097,7970,62,13.6.0,oldal,SLOW,3867,0,104,2775,3461,ok,1,5,4,3,2026,1,1,0,0,0,0,0,1,1,,_ga_<id> _ga,0,,Complianz,WordPress,WordPress + WooCommerce,0
+kkv26-0667,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,69,10964,0.067,0,1818,5040,3510,75,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0668,fogászat,budapest,ok,200,1,1,ok,95,2783,0.055,0,1071,2571,28470,30,13.6.0,oldal,SLOW,1903,0.57,87,1208,806,ok,1,3,2,3,2026,1,1,0,0,1,0,0,2,0,G100,,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0669,szálláshely,ismeretlen,ok,200,1,0,ok,49,54752,0.083,268,4526,15394,15310,223,13.6.0,,,,,,,,ok,1,1,1,1,2026,1,1,1,0,0,0,0,2,1,G100,,1,CookieYes,CookieYes,WordPress,WordPress + WooCommerce,0
+kkv26-0670,optika,videk,ok,200,0,0,ok,85,2489,0.209,51,927,4169,2290,107,13.6.0,,,,,,,,ok,0,0,1,1,,1,0,1,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0671,szálláshely,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0672,szálláshely,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0673,virágbolt és ajándék,budapest,ok,200,0,0,ok,96,2179,0.001,0,2179,2264,20,7,13.6.0,,,,,,,,ok,0,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0674,állatorvos,budapest,ok,200,1,1,ok,67,11476,0,0,1997,7049,2520,70,13.6.0,,,,,,,,ok,1,4,2,0,,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0675,virágbolt és ajándék,budapest,ok,200,1,1,ok,50,31102,0.105,163,9326,12610,6000,273,13.6.0,origin,AVERAGE,2319,0,128,2044,1694,ok,1,0,0,3,2026,1,1,1,0,1,1,0,4,1,,_ga _gcl_au _fbp _ga_<id>,1,általános,,egyéb,OpenCart,0
+kkv26-0676,étterem,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0677,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,67,12481,0.028,114,1833,6765,3200,43,13.6.0,,,,,,,,ok,1,1,2,1,2024,1,1,0,0,0,0,0,1,1,G101,_ga_<id> _ga,1,általános,,WordPress,WordPress,0
+kkv26-0678,optika,ismeretlen,ok,200,1,1,ok,98,1351,0.003,0,916,4069,10350,35,13.6.0,,,,,,,,ok,1,0,2,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0679,optika,videk,ok,200,1,0,ok,69,7859,0.144,46,1542,3153,1640,46,13.6.0,,,,,,,,ok,1,3,1,0,2022,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,Webflow,Webflow,0
+kkv26-0680,szálláshely,ismeretlen,ok,200,1,1,ok,43,12694,0.34,233,1986,11411,4210,139,13.6.0,,,,,,,,ok,1,0,0,1,,1,1,0,0,1,0,0,2,0,G100,,1,általános,,WordPress,WordPress,0
+kkv26-0681,étterem,ismeretlen,ok,200,0,0,ok,75,5435,0.008,0,2191,4273,2370,36,13.6.0,origin,FAST,1206,0,84,984,438,ok,1,0,0,0,2016,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0682,virágbolt és ajándék,videk,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0683,állatorvos,budapest,ok,200,1,1,ok,55,6151,0,469,2441,8916,1990,78,13.6.0,oldal,FAST,1718,0,,932,313,ok,1,2,2,0,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,1,Moove GDPR,,WordPress,WordPress,0
+kkv26-0684,szálláshely,ismeretlen,ok,200,1,1,ok,47,15170,0.217,156,5885,6452,2670,64,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0685,állatorvos,videk,ok,200,1,1,ok,50,4367,0.062,815,3187,10137,2280,109,13.6.0,,,,,,,,ok,1,0,0,1,,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0686,fodrászat és szépségszalon,budapest,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0687,fogászat,budapest,ok,200,1,1,ok,61,9483,0.088,21,2544,9089,1850,75,13.6.0,,,,,,,,ok,1,4,3,0,2022,1,1,0,1,0,0,0,2,1,G100,_clck,1,Cookiebot,Cookiebot,WordPress,WordPress,0
+kkv26-0688,fogászat,budapest,ok,200,1,1,ok,65,8040,0,128,1823,8123,2210,77,13.6.0,,,,,,,,ok,1,4,2,1,,1,1,1,0,1,0,0,3,1,,_ga_<id> _ga _gcl_au _fbp,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0689,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,19,18020,1.352,1052,1998,7172,3350,77,13.6.0,oldal,SLOW,3296,0.11,87,2895,2557,ok,1,3,3,2,2026,1,1,1,0,1,0,0,3,1,,_gcl_au _ga_<id> _ga _fbp,1,CookieYes,,WordPress,WordPress,0
+kkv26-0690,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,54,6769,0.03,385,4720,5336,4680,70,13.6.0,,,,,,,,ok,1,4,3,0,2026,1,1,1,0,0,0,0,2,1,,_ga_<id> _ga _fbp,0,,,egyéb,nem azonosított,0
+kkv26-0691,étterem,budapest,ok,200,1,1,ok,62,28137,0,53,2722,9892,6690,108,13.6.0,,,,,,,,ok,1,0,0,0,2026,1,1,0,0,1,0,0,2,1,,_ga_<id> _ga,1,CookieYes,,WordPress,WordPress,0
+kkv26-0692,optika,ismeretlen,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0693,szálláshely,videk,ok,200,1,1,ok,44,60252,0.017,526,3944,20044,17240,156,13.6.0,,,,,,,,ok,1,0,0,2,,1,1,1,0,0,0,0,2,0,,_ga_<id> _ga _fbp,0,,,WordPress,WordPress,0
+kkv26-0694,állatorvos,budapest,ok,200,1,1,ok,79,2362,0.182,0,2212,8582,2650,39,13.6.0,oldal,AVERAGE,1458,0.21,,1317,946,ok,1,0,0,0,2023,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0695,optika,ismeretlen,ok,200,1,1,ok,38,7017,1.873,197,1508,13423,7790,86,13.6.0,oldal,FAST,1006,0,179,863,388,ok,1,1,1,2,,1,1,1,0,0,1,0,3,1,G100,,0,,,egyéb,nem azonosított,0
+kkv26-0696,szakiparos és építőipar,videk,ok,200,1,1,ok,52,3452,0.238,746,1201,8695,3300,86,13.6.0,oldal,AVERAGE,2153,0.07,232,770,372,ok,1,0,0,1,2026,1,1,0,0,0,0,0,1,0,G100,,1,Usercentrics,Usercentrics,egyéb,nem azonosított,0
+kkv26-0697,ügyvéd és könyvelő,videk,ok,200,1,1,ok,57,8913,0.074,37,3623,11986,1080,49,13.6.0,,,,,,,,ok,1,2,1,1,2026,1,1,0,0,1,0,0,2,0,,_ga _gid _ga_<id>,1,CookieYes,,WordPress,WordPress,0
+kkv26-0698,állatorvos,videk,ok,200,1,1,ok,42,6988,0.156,521,3127,10434,4030,72,13.6.0,origin,FAST,1166,0,79,1124,478,ok,1,2,1,3,2026,1,1,0,0,0,0,0,1,0,G100,,0,,,egyéb,nem azonosított,0
+kkv26-0699,optika,ismeretlen,ok,200,1,1,ok,57,14927,0,118,3792,15777,3810,94,13.6.0,,,,,,,,ok,1,1,2,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0700,szakiparos és építőipar,videk,ok,200,1,1,ok,78,3861,0,21,2492,7160,2730,43,13.6.0,,,,,,,,ok,0,6,7,1,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0701,autószerviz,videk,ok,200,1,0,ok,60,13201,0,135,3601,6860,2760,51,13.6.0,,,,,,,,ok,1,0,0,0,,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,egyéb,nem azonosított,0
+kkv26-0702,autószerviz,ismeretlen,ok,200,1,1,ok,98,1824,0,0,1824,3252,1180,13,13.6.0,,,,,,,,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0703,autószerviz,videk,ok,200,1,1,ok,87,3599,0.023,0,1916,4160,3150,44,13.6.0,,,,,,,,ok,1,0,1,2,,1,0,1,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0704,fogászat,budapest,ok,200,1,1,ok,29,11852,0.102,1109,7070,25300,10910,195,13.6.0,oldal,AVERAGE,2152,0.12,135,1896,1393,ok,1,2,3,0,2018,1,1,1,0,1,0,0,3,0,,_ga_<id> _ga _gcl_au,1,Moove GDPR,,WordPress,WordPress,0
+kkv26-0705,állatorvos,videk,ok,200,1,1,ok,69,8379,0.003,47,1744,6106,1970,50,13.6.0,,,,,,,,ok,1,2,0,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0706,fogászat,ismeretlen,ok,200,1,1,ok,36,10393,0,1071,3540,12400,5410,125,13.6.0,oldal,SLOW,5537,0,,5037,4513,ok,1,2,2,0,2019,1,1,1,0,0,0,0,2,1,G100,_fbp,1,Cookiebot,Cookiebot,WordPress,WordPress,0
+kkv26-0707,állatorvos,ismeretlen,ok,200,1,1,ok,41,7580,0.346,355,792,12730,1310,62,13.6.0,,,,,,,,ok,1,0,0,0,2014,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0708,állatorvos,videk,ok,200,1,0,ok,58,11564,0,49,6515,7406,2890,46,13.6.0,oldal,FAST,2138,0,106,1599,457,ok,1,0,0,0,,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,0,,,Joomla,Joomla,0
+kkv26-0709,fogászat,videk,ok,200,1,1,ok,74,5310,0.032,67,2358,4469,2140,58,13.6.0,oldal,AVERAGE,1875,0,145,1726,1000,ok,1,3,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0710,optika,videk,ok,200,1,0,ok,46,15247,1.002,52,1562,5188,4340,102,13.6.0,,,,,,,,ok,1,0,3,0,2016,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,0,,,egyéb,nem azonosított,0
+kkv26-0711,szálláshely,videk,ok,200,1,1,ok,85,3163,0,0,3163,4512,960,46,13.6.0,,,,,,,,ok,1,2,4,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0712,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,69,7433,0,5,2653,4581,2850,77,13.6.0,,,,,,,,ok,1,2,1,1,2026,1,1,0,0,0,0,0,1,0,,,1,Cookiebot,Cookiebot,egyéb,nem azonosított,0
+kkv26-0713,optika,budapest,ok,200,0,0,ok,52,5279,0.735,0,1486,5523,790,14,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0714,szálláshely,videk,ok,200,1,1,ok,67,6001,0.002,0,3044,6533,2320,109,13.6.0,,,,,,,,ok,1,0,2,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0715,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,99,1516,0,0,1234,3501,26920,53,13.6.0,oldal,SLOW,2864,0,76,2831,2393,ok,1,0,0,0,2024,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0716,virágbolt és ajándék,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0717,fogászat,ismeretlen,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0718,autószerviz,videk,http_4xx,404,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0719,fogászat,ismeretlen,ok,200,1,1,ok,72,2264,0,852,2264,5135,3690,173,13.6.0,,,,,,,,ok,1,0,0,0,2015,1,0,0,0,1,0,0,1,0,,,0,,,Wix,Wix,0
+kkv26-0720,optika,budapest,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0721,fogászat,ismeretlen,ok,200,1,1,ok,53,9191,0.155,204,2479,9467,3160,159,13.6.0,oldal,SLOW,3220,0,,2704,2119,ok,1,4,2,4,2026,1,1,1,0,1,0,0,3,1,G111,_gcl_au _ga_<id> _ga _fbp,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0722,szakiparos és építőipar,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0723,virágbolt és ajándék,budapest,ok,200,1,1,ok,63,5726,0,25,5726,7145,1860,108,13.6.0,oldal,FAST,1704,0,104,1384,388,ok,1,1,1,5,,0,0,0,0,0,0,0,0,0,,,0,,,Shoprenter,Shoprenter,0
+kkv26-0724,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,42,12648,0,526,7516,11251,72670,192,13.6.0,,,,,,,,ok,1,7,1,0,2025,1,1,1,0,1,0,1,4,1,G111,_gcl_au _ga_<id> _ga _fbp,0,,Cookiebot,egyéb,nem azonosított,0
+kkv26-0725,fogászat,budapest,ok,200,1,1,ok,79,5048,0.036,155,1278,2737,1150,28,13.6.0,origin,AVERAGE,1494,0,118,1511,1563,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0726,virágbolt és ajándék,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0727,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,95,1842,0,0,1842,4870,700,30,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0728,fogászat,videk,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0729,optika,videk,http_4xx,403,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0730,autószerviz,budapest,ok,200,1,1,ok,91,2102,0,0,1708,7205,480,26,13.6.0,,,,,,,,ok,1,8,1,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0731,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,90,2745,0,242,1980,2722,2300,15,13.6.0,oldal,FAST,1154,0,114,1168,578,ok,1,5,1,1,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0732,étterem,ismeretlen,ok,200,1,0,ok,100,777,0,0,777,2229,10,4,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0733,szálláshely,videk,ok,200,1,1,ok,68,18390,0.018,5,1719,6342,5140,68,13.6.0,,,,,,,,ok,1,1,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0734,virágbolt és ajándék,budapest,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0735,étterem,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0736,állatorvos,videk,ok,200,1,1,ok,87,3015,0.045,0,2595,4858,670,57,13.6.0,,,,,,,,ok,1,1,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0737,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,68,3572,0,694,2024,4931,1580,94,13.6.0,oldal,AVERAGE,1492,0.01,202,1088,575,ok,1,0,0,1,2026,1,1,1,0,1,0,0,3,1,G111,_gcl_au _ga_<id> _ga _fbp,0,,,WordPress,WordPress,0
+kkv26-0738,szálláshely,videk,ok,200,1,1,ok,67,18226,0.008,0,1364,8160,4820,95,13.6.0,,,,,,,,ok,1,1,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0739,autószerviz,budapest,ok,200,1,1,ok,,,0.001,,,,3300,220,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,Wix,Wix,0
+kkv26-0740,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,66,10858,0,185,2383,4922,2610,62,13.6.0,,,,,,,,ok,1,0,2,0,2026,1,1,0,0,0,0,0,1,1,G100,,0,,,egyéb,Webnode,0
+kkv26-0741,fogászat,videk,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0742,étterem,videk,ok,200,1,1,ok,63,36720,0,0,2861,7931,11450,121,13.6.0,oldal,FAST,1695,0,88,1244,738,ok,1,1,1,0,2026,0,0,0,0,0,0,0,0,0,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0743,fogászat,videk,ok,200,1,1,ok,55,16801,0,0,9931,15887,7310,112,13.6.0,,,,,,,,ok,1,0,1,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0744,étterem,budapest,ok,200,1,1,ok,60,16147,0.007,106,3020,11422,3530,63,13.6.0,oldal,SLOW,4490,1.04,101,2438,1899,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0745,autószerviz,videk,ok,200,1,1,ok,98,2402,0,16,902,1971,15740,34,13.6.0,,,,,,,,ok,1,3,1,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,Next.js,0
+kkv26-0746,szakiparos és építőipar,ismeretlen,ok,200,1,0,ok,69,5074,0.019,0,3509,6165,980,30,13.6.0,,,,,,,,ok,1,0,0,2,,1,1,0,0,1,0,0,2,0,,_ga _ga_<id>,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0747,autószerviz,videk,ok,200,1,1,ok,69,5551,0,26,2120,9713,2190,42,13.6.0,,,,,,,,ok,1,0,0,0,2026,1,1,0,0,0,0,0,1,1,G100,,1,Complianz,Complianz,WordPress,WordPress,0
+kkv26-0748,fogászat,videk,ok,200,1,1,ok,98,1502,0,0,1125,4122,450,23,13.6.0,origin,AVERAGE,1751,0.01,,1405,842,ok,1,5,2,1,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0749,ügyvéd és könyvelő,videk,ok,200,1,1,ok,63,11854,0.039,0,2552,8624,1810,107,13.6.0,,,,,,,,ok,1,0,1,0,,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0750,optika,videk,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0751,szálláshely,videk,ok,200,1,1,ok,58,10669,0.025,0,7233,7233,6330,111,13.6.0,,,,,,,,ok,1,2,0,0,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0752,autószerviz,videk,ok,200,1,1,ok,92,2739,0.033,0,1526,4674,1500,47,13.6.0,,,,,,,,ok,1,2,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0753,autószerviz,videk,ok,200,1,1,ok,73,4255,0.024,23,2754,8709,5060,92,13.6.0,origin,FAST,1353,0.01,109,1191,402,ok,1,2,1,0,,1,1,1,0,1,0,0,3,0,,_ga _gid _ga_<id>,0,,,egyéb,Drupal,0
+kkv26-0754,étterem,budapest,ok,200,1,1,ok,49,11851,0,735,1774,7075,4320,102,13.6.0,origin,AVERAGE,2126,0,227,1581,805,ok,1,1,0,0,2023,1,1,1,0,0,0,0,2,1,G100,_fbp,0,,Complianz,WordPress,WordPress,0
+kkv26-0755,állatorvos,videk,ok,200,1,1,ok,65,7740,0.008,34,3562,5324,980,19,13.6.0,oldal,FAST,1357,0.06,,1315,374,ok,1,2,1,0,,1,1,0,0,1,0,0,2,1,,_gcl_au _ga _ga_<id>,0,,,egyéb,nem azonosított,0
+kkv26-0756,virágbolt és ajándék,budapest,ok,200,1,1,ok,89,2551,0.029,41,1814,7412,1460,72,13.6.0,oldal,AVERAGE,1437,0,112,1382,1137,ok,1,1,1,2,2026,1,1,0,0,0,0,0,1,0,G100,,1,általános,,WordPress,WordPress + WooCommerce,0
+kkv26-0757,fodrászat és szépségszalon,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0758,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,100,1051,0.016,4,1051,1693,630,2,13.6.0,,,,,,,,ok,0,0,2,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0759,fodrászat és szépségszalon,videk,ok,200,1,1,ok,95,2551,0.012,166,930,2402,900,70,13.6.0,,,,,,,,ok,1,0,0,0,,1,1,1,0,0,0,0,2,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0760,optika,videk,ok,200,1,0,ok,100,1476,0,0,1212,2050,1160,14,13.6.0,,,,,,,,ok,1,4,1,0,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0761,szálláshely,videk,ok,200,1,1,ok,55,5851,0,385,3134,8789,6090,128,13.6.0,,,,,,,,ok,1,1,1,2,2026,1,0,0,0,1,0,0,1,0,,,0,,,WordPress,WordPress,0
+kkv26-0762,virágbolt és ajándék,videk,http_4xx,403,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0763,étterem,videk,ok,200,1,1,ok,64,18679,0.071,0,1228,13428,6510,100,13.6.0,origin,SLOW,4689,0.09,103,2971,2894,ok,1,0,1,2,,1,0,1,0,0,0,0,1,0,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0764,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,98,2352,0,0,864,1807,210,5,13.6.0,,,,,,,,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0765,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,66,4727,0.184,55,2279,6148,2020,68,13.6.0,,,,,,,,ok,1,0,0,0,,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0766,autószerviz,videk,ok,200,1,1,ok,81,4517,0.006,0,2429,2629,1130,97,13.6.0,oldal,AVERAGE,1433,0.1,,1391,886,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0767,optika,videk,ok,200,1,1,ok,62,15901,0.042,174,2265,7693,2890,62,13.6.0,origin,SLOW,3805,0.03,112,3551,3240,ok,1,3,1,3,2026,1,1,1,0,0,0,0,2,1,G100,_fbp,1,Moove GDPR,,WordPress,WordPress,0
+kkv26-0768,szakiparos és építőipar,budapest,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0769,virágbolt és ajándék,budapest,ok,200,1,1,ok,74,4952,0.029,79,2477,5407,2420,137,13.6.0,oldal,AVERAGE,1943,0,106,1584,1088,ok,1,4,3,3,2026,1,0,0,0,1,0,0,1,0,,,0,,,Shoprenter,Shoprenter,0
+kkv26-0770,ügyvéd és könyvelő,ismeretlen,ok,200,1,0,ok,,,0.028,,,,220,27,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0771,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,45,12765,0,739,2556,8289,2670,78,13.6.0,origin,AVERAGE,1899,0,89,1854,1313,ok,1,6,4,0,2026,1,1,0,0,1,0,0,2,1,,_gcl_au _gid _ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0772,autószerviz,ismeretlen,http_4xx,404,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0773,autószerviz,budapest,ok,200,1,1,ok,91,3109,0.021,0,1597,4235,820,59,13.6.0,,,,,,,,ok,0,0,1,0,,1,1,0,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0774,étterem,videk,ok,200,1,1,ok,81,4882,0,2,1072,3543,2400,9,13.6.0,oldal,FAST,1843,0,158,1632,485,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0775,autószerviz,videk,ok,200,1,1,ok,47,16802,0.16,280,4356,7293,5520,119,13.6.0,origin,AVERAGE,2718,0.04,159,2201,1321,ok,1,0,1,35,,1,1,0,0,0,0,0,1,1,G100,,1,általános,,egyéb,nem azonosított,0
+kkv26-0776,szálláshely,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0777,szakiparos és építőipar,ismeretlen,ok,200,0,0,ok,44,13091,0.635,0,2381,5708,2160,28,13.6.0,,,,,,,,ok,1,4,6,1,,1,1,0,0,0,0,0,1,0,,_ga _gid,0,,,egyéb,nem azonosított,0
+kkv26-0778,fogászat,videk,ok,200,1,1,ok,62,11688,0.096,56,1814,9813,1960,57,13.6.0,oldal,AVERAGE,2664,0.02,,1910,1537,ok,1,0,4,0,,0,0,0,0,0,0,0,0,0,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0779,virágbolt és ajándék,ismeretlen,ok,200,1,1,ok,81,4053,0.001,15,2293,4837,1150,25,13.6.0,,,,,,,,ok,1,1,1,0,,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0780,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,54,16494,0,137,13794,13794,7420,78,13.6.0,,,,,,,,ok,1,2,0,0,2025,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0781,optika,ismeretlen,ok,200,1,1,ok,92,3001,0,73,1682,3794,1990,103,13.6.0,origin,AVERAGE,1614,0,94,1519,1185,ok,1,0,0,2,2024,1,1,1,0,0,0,0,2,1,G100,_fbp,1,Complianz,Complianz,WordPress,WordPress + WooCommerce,0
+kkv26-0782,szálláshely,videk,ok,200,1,1,ok,63,15076,0,0,2725,8800,4280,97,13.6.0,origin,AVERAGE,3011,0,,1926,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0783,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,95,2702,0.007,0,1125,3153,1810,31,13.6.0,,,,,,,,ok,1,1,1,2,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0784,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,68,8402,0,51,1839,6640,1890,60,13.6.0,,,,,,,,ok,1,0,0,0,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0785,étterem,budapest,ok,200,1,1,ok,48,15411,0.307,47,3474,5556,8050,86,13.6.0,oldal,SLOW,2776,0.26,229,1874,811,ok,1,1,1,1,,1,1,0,0,0,0,0,1,1,G100,,1,általános,,egyéb,nem azonosított,0
+kkv26-0786,autószerviz,videk,ok,200,1,1,ok,98,1659,0,0,1659,3565,780,9,13.6.0,,,,,,,,ok,0,0,0,0,,1,1,0,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0787,fogászat,budapest,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0788,étterem,budapest,ok,200,1,1,ok,43,9941,0.475,0,4042,4817,3210,69,13.6.0,,,,,,,,ok,1,0,0,2,2021,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0789,szakiparos és építőipar,budapest,ok,200,1,1,ok,44,6636,0.539,0,1983,11736,3340,57,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0790,ügyvéd és könyvelő,budapest,ok,200,1,0,ok,57,7010,0,586,1581,5116,1580,39,13.6.0,,,,,,,,ok,1,2,2,0,,1,1,0,0,1,0,0,2,1,,_ga_<id> _gcl_au _ga _gid,0,,,WordPress,WordPress,0
+kkv26-0791,szakiparos és építőipar,videk,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0792,autószerviz,ismeretlen,ok,200,1,1,ok,54,5552,0,662,2552,6363,2670,49,13.6.0,oldal,FAST,1423,0,126,1400,730,ok,1,4,3,2,,1,1,1,0,1,0,0,3,1,G111,_fbp _gcl_au _ga_<id> _ga,0,,Cookiebot,egyéb,nem azonosított,0
+kkv26-0793,étterem,budapest,ok,200,1,1,lighthouse_hiba,,,,,,,,,,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,
+kkv26-0794,fodrászat és szépségszalon,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0795,optika,videk,ok,200,0,0,ok,99,2103,0.007,0,902,2122,250,10,13.6.0,,,,,,,,ok,0,0,0,0,2009,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0796,ügyvéd és könyvelő,budapest,http_5xx,500,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0797,szálláshely,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0798,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,56,12374,0.003,102,5075,9677,3850,89,13.6.0,,,,,,,,ok,1,0,0,0,2026,1,1,0,0,0,0,0,1,0,,_ga _ga_<id>,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0799,szálláshely,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0800,állatorvos,videk,ok,200,1,1,ok,73,11313,0.019,18,1575,3532,2290,191,13.6.0,oldal,FAST,1353,0,,891,570,ok,1,3,2,0,2010,0,0,0,0,0,0,0,0,0,,,0,,,Wix,Wix,0
+kkv26-0801,autószerviz,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0802,állatorvos,videk,ok,200,1,1,ok,94,1818,0,160,1818,4623,2610,36,13.6.0,,,,,,,,ok,1,4,1,0,,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,egyéb,nem azonosított,0
+kkv26-0803,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,66,3347,0.296,0,2462,8065,650,53,13.6.0,,,,,,,,ok,1,0,0,0,,1,1,0,0,0,0,0,1,0,,_ga _gid,0,,,Joomla,Joomla,0
+kkv26-0804,virágbolt és ajándék,ismeretlen,ok,200,1,1,ok,62,29429,0,59,2433,12523,5810,124,13.6.0,oldal,SLOW,5546,0,97,5206,4949,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0805,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,38,23900,0.507,181,2847,9996,6800,49,13.6.0,,,,,,,,ok,1,0,1,2,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0806,állatorvos,ismeretlen,ok,200,1,0,ok,90,2680,0.05,0,1529,5982,330,10,13.6.0,oldal,AVERAGE,2455,0,,2381,,ok,1,0,0,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0807,ügyvéd és könyvelő,budapest,ok,200,1,0,ok,84,4051,0,0,2123,3612,600,51,13.6.0,origin,AVERAGE,2379,0,,2375,,ok,1,2,1,1,2024,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0808,szálláshely,videk,ok,200,1,1,ok,54,5102,0.335,47,2893,6306,2720,115,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0809,fogászat,videk,ok,200,1,1,ok,61,10862,0.002,77,3851,6856,5750,118,13.6.0,,,,,,,,ok,1,0,1,1,,1,1,1,0,0,0,0,2,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0810,autószerviz,videk,ok,200,1,1,ok,84,4388,0,0,1504,2498,810,31,13.6.0,origin,FAST,,0,,1477,794,ok,1,1,0,0,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0811,szálláshely,videk,ok,200,0,0,ok,89,3607,0.047,12,1436,3280,470,28,13.6.0,,,,,,,,ok,0,0,0,0,2012,1,1,0,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0812,optika,ismeretlen,ok,200,1,1,ok,39,42463,0.074,593,5766,21334,8990,167,13.6.0,,,,,,,,ok,1,0,0,0,2018,1,1,0,0,1,0,0,2,0,,_gcl_au,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0813,állatorvos,videk,ok,200,1,1,ok,98,1723,0.006,35,1723,2909,10700,27,13.6.0,,,,,,,,ok,1,0,0,0,,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,egyéb,nem azonosított,0
+kkv26-0814,szakiparos és építőipar,videk,ok,200,1,1,ok,50,5461,0.513,236,1576,5242,1710,47,13.6.0,,,,,,,,ok,1,0,0,0,,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,1,általános,,egyéb,nem azonosított,0
+kkv26-0815,szakiparos és építőipar,ismeretlen,ok,200,1,0,ok,100,785,0,0,785,2407,0,1,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,1
+kkv26-0816,szakiparos és építőipar,videk,ok,200,0,0,ok,90,1520,0.168,0,1520,4052,1100,24,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0817,szakiparos és építőipar,budapest,ok,200,1,1,ok,77,3601,0.065,170,1814,10287,4210,133,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0818,szálláshely,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0819,fogászat,videk,ok,200,1,0,ok,66,6496,0,145,3633,4696,1140,40,13.6.0,,,,,,,,ok,1,0,1,0,2015,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,0,,,egyéb,nem azonosított,0
+kkv26-0820,étterem,ismeretlen,ok,200,1,0,ok,66,11513,0.026,21,2279,6710,7170,92,13.6.0,origin,AVERAGE,2307,0,,1860,1461,ok,1,1,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0821,állatorvos,ismeretlen,ok,200,1,1,ok,99,771,0,0,771,3711,180,4,13.6.0,,,,,,,,ok,1,0,1,0,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0822,fogászat,videk,ok,200,1,0,ok,75,3947,0.142,0,2301,5842,1500,45,13.6.0,,,,,,,,ok,1,2,2,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0823,autószerviz,budapest,ok,200,1,1,ok,75,4658,0,0,2256,6451,3190,38,13.6.0,,,,,,,,ok,1,2,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0824,szálláshely,ismeretlen,ok,200,1,0,ok,65,6142,0.099,19,3166,5468,770,84,13.6.0,,,,,,,,ok,0,0,1,0,,1,0,1,0,0,0,0,1,0,,,0,,,Joomla,Joomla,0
+kkv26-0825,virágbolt és ajándék,budapest,ok,200,1,1,ok,52,7201,0.258,56,3658,5419,1250,67,13.6.0,,,,,,,,ok,1,3,1,1,,1,1,0,0,0,0,0,1,0,G100,,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0826,szálláshely,videk,ok,200,0,0,ok,84,3559,0,0,3113,3113,520,59,13.6.0,,,,,,,,ok,1,0,0,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0827,fogászat,budapest,ok,200,1,1,ok,72,4951,0,0,3013,5543,1150,33,13.6.0,oldal,AVERAGE,1822,0,116,1466,927,ok,1,6,2,2,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,WordPress,WordPress,0
+kkv26-0828,fogászat,budapest,ok,200,1,1,ok,41,28646,0.977,166,1901,6826,7170,32,13.6.0,,,,,,,,ok,1,1,1,0,,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,egyéb,nem azonosított,0
+kkv26-0829,optika,budapest,ok,200,1,1,ok,52,10277,0.063,599,1514,6718,2900,111,13.6.0,oldal,AVERAGE,2763,0.06,97,2209,1463,ok,1,1,0,0,,0,0,0,0,0,0,0,0,0,,,0,,Complianz,WordPress,WordPress,0
+kkv26-0830,autószerviz,videk,ok,200,1,1,ok,94,2552,0,0,1652,4389,500,21,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0831,autószerviz,budapest,ok,200,1,1,ok,79,1426,0.473,0,782,2329,250,21,13.6.0,,,,,,,,ok,1,2,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0832,állatorvos,videk,ok,200,1,0,ok,94,2028,0.081,0,2028,4140,4790,49,13.6.0,,,,,,,,ok,1,0,0,0,2020,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0833,autószerviz,ismeretlen,ok,200,1,1,ok,99,1698,0.001,0,1543,2761,240,39,13.6.0,,,,,,,,ok,0,0,0,0,,1,1,0,0,0,0,0,1,0,,,0,,,egyéb,Drupal,0
+kkv26-0834,fogászat,videk,ok,200,1,1,ok,62,16196,0,221,2851,5557,3280,104,13.6.0,oldal,AVERAGE,2377,0.03,118,1544,1051,ok,1,6,3,1,2026,1,1,0,0,1,0,0,2,1,G111,_ga_<id> _ga _gcl_au,0,,Cookiebot,WordPress,WordPress,0
+kkv26-0835,állatorvos,ismeretlen,ok,200,0,1,ok,45,11326,0.175,623,1247,6644,2340,116,13.6.0,oldal,AVERAGE,2450,0.06,,2157,1657,ok,1,0,0,3,,1,1,0,0,1,0,0,2,0,,_ga_<id> _ga,0,,Google CMP,WordPress,WordPress,0
+kkv26-0836,optika,videk,ok,200,1,1,ok,49,24180,0.009,277,7842,17373,4800,85,13.6.0,,,,,,,,ok,1,0,0,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0837,étterem,videk,ok,200,1,1,ok,68,5628,0.146,0,2548,4032,2140,25,13.6.0,oldal,AVERAGE,1079,0.17,,941,391,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0838,fodrászat és szépségszalon,budapest,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0839,fogászat,ismeretlen,ok,200,1,0,ok,76,4428,0.183,61,1519,2326,7280,19,13.6.0,,,,,,,,ok,1,0,0,0,,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,0,,,egyéb,nem azonosított,0
+kkv26-0840,szálláshely,videk,ok,200,1,1,ok,45,35488,0,403,15322,15322,7570,95,13.6.0,,,,,,,,ok,1,0,0,2,2019,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0841,étterem,budapest,ok,200,1,0,ok,86,2389,0.218,0,1204,3348,3380,45,13.6.0,origin,FAST,813,0,88,796,533,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0842,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,53,12232,0.008,373,2434,13900,4200,299,13.6.0,,,,,,,,ok,1,2,0,0,2025,1,1,0,0,1,0,0,2,0,,_gcl_au,0,,,Wix,Wix,0
+kkv26-0843,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,40,10825,0.834,3,2570,7486,2340,107,13.6.0,oldal,SLOW,4422,0,,3807,2727,ok,1,1,1,0,,1,1,0,0,0,0,0,1,0,,,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0844,állatorvos,videk,ok,200,1,1,ok,65,4696,0.157,155,1333,13939,3040,33,13.6.0,,,,,,,,ok,1,0,0,0,2022,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0845,szálláshely,videk,ok,200,1,1,ok,43,7502,0.01,1277,1352,8178,3700,88,13.6.0,,,,,,,,ok,1,2,4,2,,1,1,0,0,1,0,0,2,1,,_ga_<id> _ga _gcl_au,1,Moove GDPR,,WordPress,WordPress,0
+kkv26-0846,étterem,ismeretlen,ok,200,1,1,ok,68,16504,0.016,0,2417,5204,4320,125,13.6.0,oldal,AVERAGE,2084,0,89,1752,1085,ok,1,1,1,0,2023,0,0,0,0,0,0,0,0,0,,,1,általános,,WordPress,WordPress + WooCommerce,0
+kkv26-0847,szálláshely,videk,ok,200,1,0,ok,66,7313,0.048,0,2327,6975,3960,57,13.6.0,,,,,,,,ok,1,1,1,0,2026,1,0,1,0,0,0,0,1,0,,,0,,,WordPress,WordPress,0
+kkv26-0848,optika,budapest,ok,200,1,1,ok,90,1814,0.001,342,1260,3710,8770,53,13.6.0,oldal,AVERAGE,2508,0,,2411,1622,ok,1,2,2,0,,1,1,1,0,1,0,0,3,0,,_fbp _gcl_au _ga _ga_<id>,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0849,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,75,4366,0.001,160,2701,5307,1360,58,13.6.0,,,,,,,,ok,1,0,0,1,2024,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,0,,,WordPress,WordPress,0
+kkv26-0850,szakiparos és építőipar,videk,http_4xx,403,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0851,szálláshely,videk,ok,200,1,1,ok,63,17195,0.047,59,2589,8009,3390,59,13.6.0,,,,,,,,ok,1,0,1,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0852,étterem,videk,ok,200,1,1,ok,65,27662,0.003,32,1877,10377,16210,88,13.6.0,oldal,SLOW,2391,0,80,2121,1856,ok,1,3,0,0,,0,0,0,0,0,0,0,0,0,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0853,fodrászat és szépségszalon,ismeretlen,ok,200,1,0,ok,61,20702,0,178,2436,9815,10360,155,13.6.0,,,,,,,,ok,1,3,0,0,,1,0,0,0,1,0,0,1,0,,,0,,,WordPress,WordPress,0
+kkv26-0854,optika,videk,ok,200,1,1,ok,81,5130,0.002,48,1381,1381,1680,152,13.6.0,,,,,,,,ok,1,1,2,0,,1,1,0,0,0,0,0,1,0,G111,_ga_<id> _ga,0,,,Wix,Wix,0
+kkv26-0855,optika,budapest,ok,200,1,1,ok,63,4531,0,423,2819,6774,1850,96,13.6.0,oldal,AVERAGE,1832,0,135,1542,1004,ok,1,0,1,9,,1,1,0,1,0,0,0,2,1,G100,_clck,1,általános,,UNAS,UNAS,0
+kkv26-0856,fodrászat és szépségszalon,ismeretlen,http_4xx,403,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0857,virágbolt és ajándék,budapest,ok,200,1,1,ok,87,2860,0.01,24,2102,6617,1990,95,13.6.0,,,,,,,,ok,1,3,1,0,2015,1,1,0,1,0,0,0,2,1,G100,,1,általános,,Shoprenter,Shoprenter,0
+kkv26-0858,szakiparos és építőipar,videk,http_5xx,525,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0859,ügyvéd és könyvelő,budapest,ok,200,0,0,ok,61,7253,0.022,0,6013,6098,1230,21,13.6.0,,,,,,,,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0860,optika,ismeretlen,ok,200,1,1,ok,43,13738,0.001,484,7672,25437,8320,149,13.6.0,origin,SLOW,5836,0.05,88,5384,4344,ok,1,1,0,0,2024,1,0,0,0,1,0,0,1,0,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0861,optika,videk,ok,200,1,1,ok,69,7102,0,87,2477,4773,1280,35,13.6.0,,,,,,,,ok,1,1,2,1,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0862,optika,budapest,ok,200,1,1,ok,68,6546,0,88,1827,7734,1150,58,13.6.0,,,,,,,,ok,1,2,0,1,2026,1,1,0,0,1,0,0,2,1,G100,_gcl_au,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0863,fodrászat és szépségszalon,ismeretlen,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0864,virágbolt és ajándék,budapest,http_4xx,403,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0865,ügyvéd és könyvelő,budapest,ok,200,0,0,ok,100,689,0,0,689,1098,20,2,13.6.0,,,,,,,,ok,0,0,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,1
+kkv26-0866,szakiparos és építőipar,budapest,ok,200,1,1,ok,62,11480,0.001,180,2774,6939,1580,52,13.6.0,origin,AVERAGE,1890,0.09,87,1684,866,ok,1,0,0,0,,1,1,0,0,1,0,0,2,1,G111,_gcl_au _ga_<id> _ga,0,,,egyéb,OpenCart,0
+kkv26-0867,fogászat,budapest,ok,200,1,1,ok,20,12526,0.366,915,3628,10212,3550,88,13.6.0,,,,,,,,ok,1,2,0,3,,1,1,1,0,1,0,0,3,1,,_fbp _gcl_au _ga_<id> _ga _gid,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0868,optika,budapest,ok,200,1,,ok,79,2002,0.288,64,784,6026,1520,36,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,Next.js,0
+kkv26-0869,étterem,videk,ok,200,1,1,ok,53,6830,0.003,474,1991,13386,5660,261,13.6.0,oldal,FAST,1150,0,130,795,344,ok,1,1,0,1,2021,1,1,1,0,1,0,1,4,1,G111,_fbp _ga_<id> _ga,0,,,Wix,Wix,0
+kkv26-0870,ügyvéd és könyvelő,ismeretlen,ok,403,1,1,ok,97,2485,0.006,0,917,2942,320,11,13.6.0,,,,,,,,ok,0,0,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0871,fogászat,videk,ok,200,1,1,ok,55,11853,0.037,240,4826,6663,2160,47,13.6.0,origin,AVERAGE,1545,0,70,1475,1105,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0872,virágbolt és ajándék,videk,ok,200,1,1,ok,68,4563,0,98,4563,6481,1250,27,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0873,étterem,videk,ok,200,1,1,ok,87,2969,0.003,0,2969,4585,690,28,13.6.0,,,,,,,,ok,1,1,1,0,,0,0,0,0,0,0,0,0,0,,,1,általános,,Joomla,Joomla,0
+kkv26-0874,virágbolt és ajándék,budapest,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0875,optika,videk,ok,200,1,1,ok,76,4366,0.046,0,1965,7507,2050,82,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0876,fodrászat és szépségszalon,videk,ok,200,1,1,ok,77,6258,0.036,73,1414,2854,2390,169,13.6.0,oldal,FAST,1088,0,53,729,325,ok,1,4,2,0,,0,0,0,0,0,0,0,0,0,,,0,,,Wix,Wix,0
+kkv26-0877,állatorvos,ismeretlen,ok,200,1,1,ok,67,10217,0,130,2772,4446,1390,34,13.6.0,oldal,FAST,1449,0,,1057,748,ok,1,0,0,0,2026,1,1,0,0,0,0,0,1,1,G100,,1,Cookiebot,Cookiebot,egyéb,nem azonosított,0
+kkv26-0878,étterem,videk,ok,200,1,1,ok,80,3171,0.037,204,3171,5416,5210,118,13.6.0,oldal,AVERAGE,2278,0.04,63,2289,1204,ok,1,1,1,0,2026,1,1,0,0,1,0,0,2,1,,_ga_<id> _ga _gid,0,,,egyéb,Drupal,0
+kkv26-0879,fodrászat és szépségszalon,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0880,étterem,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0881,ügyvéd és könyvelő,videk,ok,200,1,1,ok,76,4823,0,1,2057,5666,810,38,13.6.0,,,,,,,,ok,1,2,2,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0882,szálláshely,videk,ok,200,1,0,ok,96,2633,0.013,0,1582,2034,130,6,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0883,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,88,2551,0.191,7,1110,2575,890,75,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0884,szakiparos és építőipar,budapest,ok,200,1,1,ok,58,9169,0.231,0,2578,4113,2660,92,13.6.0,oldal,FAST,1269,0.09,109,913,405,ok,1,1,1,4,,0,0,0,0,0,0,0,0,0,,,1,általános,,UNAS,UNAS,0
+kkv26-0885,állatorvos,ismeretlen,ok,200,1,0,ok,56,17096,0.01,0,7992,10818,3280,24,13.6.0,,,,,,,,ok,1,2,1,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,Webflow,Webflow,0
+kkv26-0886,állatorvos,budapest,ok,200,1,1,ok,82,2875,0.096,237,1401,6612,3850,114,13.6.0,,,,,,,,ok,1,0,2,0,2023,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,1,CookieYes,,WordPress,WordPress,0
+kkv26-0887,fodrászat és szépségszalon,budapest,ok,200,1,0,ok,63,15982,0,0,3757,5460,3430,26,13.6.0,,,,,,,,ok,1,4,0,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0888,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,95,1687,0,137,1687,4203,16150,52,13.6.0,,,,,,,,ok,1,2,3,0,,1,1,0,0,1,0,0,2,1,,_ga_<id> _ga _gcl_au,1,Complianz,Complianz,WordPress,WordPress + WooCommerce,0
+kkv26-0889,étterem,budapest,ok,200,1,1,ok,25,5551,0.752,722,2631,10632,8330,141,13.6.0,oldal,SLOW,3290,0.5,113,2400,2028,ok,1,0,0,0,,1,1,1,0,1,0,0,3,1,G100,_gcl_au _ga _ga_<id> _fbp,1,CookieYes,Cookiebot,WordPress,WordPress,0
+kkv26-0890,optika,budapest,ok,200,1,1,ok,65,9001,0.053,129,2287,6241,3610,116,13.6.0,,,,,,,,ok,1,1,1,0,2026,1,1,1,0,1,0,0,3,1,,_ga _ga_<id> _fbp,1,Complianz,Complianz,WordPress,WordPress,0
+kkv26-0891,autószerviz,videk,ok,200,1,1,ok,81,4150,0,17,1686,5605,1380,27,13.6.0,,,,,,,,ok,1,6,0,1,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0892,szálláshely,videk,ok,200,1,0,ok,88,2711,0.001,107,1656,7131,3710,71,13.6.0,,,,,,,,ok,1,0,0,0,,1,1,1,0,0,0,0,2,0,,_ga_<id> _ga _fbp,0,,,WordPress,WordPress,0
+kkv26-0893,szakiparos és építőipar,budapest,ok,200,1,1,ok,58,6403,0.031,23,6087,19457,1690,133,13.6.0,,,,,,,,ok,1,0,0,0,2019,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress + WooCommerce,0
+kkv26-0894,állatorvos,budapest,ok,200,1,1,ok,51,8144,0.253,0,3088,6776,1950,25,13.6.0,,,,,,,,ok,1,1,3,0,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,Drupal,0
+kkv26-0895,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,55,15163,0.001,238,5137,6660,6700,69,13.6.0,origin,FAST,1299,0,,998,331,ok,1,0,0,1,2026,1,1,0,0,1,0,0,2,1,,_gcl_au _ga_<id> _ga,0,,,egyéb,nem azonosított,0
+kkv26-0896,szálláshely,videk,ok,200,1,1,ok,71,5240,0.025,9,2151,7585,5430,116,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0897,állatorvos,videk,ok,200,1,1,ok,75,6304,0,0,1101,4304,1140,24,13.6.0,,,,,,,,ok,1,0,0,0,2014,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0898,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,56,6929,0,122,6929,11566,5040,116,13.6.0,,,,,,,,ok,1,0,2,0,2016,1,0,0,0,1,0,0,1,0,,,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0899,szakiparos és építőipar,budapest,ok,200,1,0,ok,61,6865,0.012,148,2784,14472,13590,122,13.6.0,origin,AVERAGE,1733,0.11,81,1395,874,ok,1,4,0,2,2021,1,1,1,0,0,0,0,2,1,G100,,0,,,Joomla,Joomla,0
+kkv26-0900,ügyvéd és könyvelő,ismeretlen,ok,200,0,0,ok,68,11763,0,0,2911,4278,2030,32,13.6.0,,,,,,,,ok,0,0,0,0,,1,1,0,0,0,0,0,1,0,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0901,optika,videk,ok,200,1,1,ok,67,12451,0,0,2129,6632,2070,79,13.6.0,,,,,,,,ok,1,1,0,1,2026,0,0,0,0,0,0,0,0,0,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0902,autószerviz,videk,ok,200,1,1,ok,60,7780,0.03,105,5626,6082,1500,44,13.6.0,oldal,FAST,1446,0.02,80,1389,476,ok,1,0,3,2,,1,1,0,0,1,0,0,2,1,,_ga _gid _ga_<id>,0,,,egyéb,nem azonosított,0
+kkv26-0903,fogászat,budapest,ok,200,1,1,ok,50,10596,0.284,19,3124,5855,2100,54,13.6.0,,,,,,,,ok,1,2,0,0,2026,1,1,0,0,0,0,0,1,1,,_ga_<id> _ga,1,általános,,egyéb,nem azonosított,0
+kkv26-0904,ügyvéd és könyvelő,videk,ok,200,1,1,ok,93,3021,0.004,0,1520,3355,1070,32,13.6.0,,,,,,,,ok,1,1,4,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,Drupal,0
+kkv26-0905,ügyvéd és könyvelő,videk,ok,200,1,1,ok,37,21451,0,806,5701,10164,4630,80,13.6.0,,,,,,,,ok,1,1,2,1,2026,1,0,0,0,1,0,0,1,0,,,0,,,WordPress,WordPress,0
+kkv26-0906,fogászat,ismeretlen,ok,200,1,1,ok,65,7651,0,100,3225,5553,2400,84,13.6.0,,,,,,,,ok,1,2,2,4,2026,1,0,1,0,1,0,0,2,0,,_fbp,1,általános,,WordPress,WordPress,0
+kkv26-0907,virágbolt és ajándék,videk,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0908,autószerviz,budapest,ok,200,0,0,ok,63,8759,0.022,7,4526,5309,2630,148,13.6.0,,,,,,,,ok,1,11,4,0,,1,1,0,0,1,0,0,2,0,,_ga_<id> _ga,0,,,egyéb,nem azonosított,0
+kkv26-0909,étterem,budapest,ok,200,1,1,ok,72,7728,0,41,1069,4898,1980,32,13.6.0,,,,,,,,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,Next.js,0
+kkv26-0910,szakiparos és építőipar,ismeretlen,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0911,szakiparos és építőipar,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0912,fogászat,ismeretlen,ok,200,1,1,ok,77,5056,0.007,0,2131,4325,3770,44,13.6.0,,,,,,,,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,Webnode,0
+kkv26-0913,étterem,budapest,http_5xx,530,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0914,virágbolt és ajándék,budapest,http_4xx,403,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0915,állatorvos,budapest,ok,200,1,0,ok,61,8970,0,0,4190,6530,1940,38,13.6.0,oldal,FAST,1279,0,,1103,457,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0916,állatorvos,videk,ok,200,1,1,ok,65,10737,0.008,64,1817,9944,2540,54,13.6.0,oldal,SLOW,4970,0.01,109,3421,3378,ok,1,0,0,0,2025,0,0,0,0,0,0,0,0,0,,,1,általános,OneTrust,WordPress,WordPress,0
+kkv26-0917,autószerviz,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0918,szálláshely,videk,ok,200,1,1,ok,36,18183,0.443,0,11885,11885,7250,181,13.6.0,,,,,,,,ok,1,0,5,0,,1,1,0,0,0,0,1,2,0,,,0,,Cookiebot,WordPress,WordPress,0
+kkv26-0919,szálláshely,videk,ok,200,1,0,ok,66,9119,0.017,0,1923,8094,27950,36,13.6.0,,,,,,,,ok,1,2,2,0,2026,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0920,optika,ismeretlen,ok,200,1,1,ok,63,9301,0.012,219,2003,7533,5740,140,13.6.0,,,,,,,,ok,1,4,2,1,,1,1,1,0,1,0,0,3,0,,_ga_<id> _ga _fbp,1,CookieYes,,WordPress,WordPress,0
+kkv26-0921,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,58,15751,0.055,0,6482,7051,2860,65,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0922,fodrászat és szépségszalon,videk,ok,200,1,1,ok,54,15359,0.114,87,3758,13219,9190,42,13.6.0,,,,,,,,ok,1,0,0,1,2020,1,1,1,0,0,0,0,2,0,,_ga _ga_<id> _fbp,0,,,WordPress,WordPress,0
+kkv26-0923,optika,ismeretlen,ok,200,1,1,ok,88,3676,0.001,0,1951,2966,2070,96,13.6.0,,,,,,,,ok,1,6,4,2,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,WordPress,WordPress,0
+kkv26-0924,ügyvéd és könyvelő,videk,ok,200,1,1,ok,97,1802,0.003,0,1652,4184,190,19,13.6.0,origin,AVERAGE,1965,0,89,1757,1197,ok,1,1,1,0,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,WordPress,WordPress,0
+kkv26-0925,fodrászat és szépségszalon,ismeretlen,ok,200,1,1,ok,60,5291,0.026,556,1391,6180,2540,83,13.6.0,origin,SLOW,3191,0,,3257,399,ok,1,2,2,1,2025,1,1,0,0,1,0,0,2,1,,_ga_<id> _ga _gcl_au,0,,,WordPress,WordPress,0
+kkv26-0926,optika,budapest,ok,200,0,0,ok,100,1208,0.01,0,1208,1208,50,3,13.6.0,,,,,,,,ok,1,0,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0927,optika,budapest,ok,200,1,1,ok,70,9667,0,94,1272,5254,2130,47,13.6.0,,,,,,,,ok,1,1,1,0,2026,1,1,0,0,0,0,0,1,1,G100,,1,általános,,egyéb,Next.js,0
+kkv26-0928,ügyvéd és könyvelő,ismeretlen,ok,200,1,0,ok,54,19251,0,175,6158,9235,6840,76,13.6.0,,,,,,,,ok,0,0,0,0,,1,0,0,0,1,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0929,állatorvos,budapest,ok,200,1,1,ok,49,10717,0.4,29,2627,5139,1980,82,13.6.0,oldal,AVERAGE,2422,0,,1874,1308,ok,1,2,2,1,,1,1,1,0,1,0,0,3,0,G111,_gcl_au _ga_<id> _ga,0,,,Shoprenter,Shoprenter,0
+kkv26-0930,optika,budapest,ok,200,1,1,ok,71,4201,0.003,280,1839,9304,4730,47,13.6.0,,,,,,,,ok,1,1,1,0,2026,1,1,0,0,0,0,0,1,1,,_ga_<id> _ga,1,Moove GDPR,,WordPress,WordPress,0
+kkv26-0931,fogászat,videk,ok,200,1,1,lighthouse_hiba,,,,,,,,,,,,,,,,,ok,1,0,0,3,2026,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,
+kkv26-0932,fogászat,videk,ok,200,1,0,ok,88,3565,0.011,46,1522,3835,1360,30,13.6.0,oldal,AVERAGE,1966,0.01,203,1316,703,ok,1,2,0,0,2026,1,1,0,0,0,0,0,1,0,,_ga _gid _ga_<id>,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0933,fodrászat és szépségszalon,videk,ok,200,1,0,ok,77,777,0,630,777,7583,1690,19,13.6.0,origin,AVERAGE,2845,0,,1940,1496,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0934,szakiparos és építőipar,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0935,étterem,videk,ok,200,1,1,ok,65,12054,0.057,284,1657,4324,2550,60,13.6.0,oldal,SLOW,2522,0,74,2341,2131,ok,1,2,1,0,2026,1,1,0,0,0,0,0,1,1,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0936,étterem,videk,ok,200,1,1,ok,66,6906,0.061,116,2856,5063,2560,33,13.6.0,origin,FAST,1086,0.08,129,969,537,ok,1,6,1,0,,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0937,autószerviz,videk,ok,200,1,1,ok,26,37615,0.769,556,3166,5815,9080,119,13.6.0,,,,,,,,ok,1,18,8,1,,1,1,0,0,1,0,0,2,0,,_ga_<id> _ga,1,általános,,Joomla,Joomla,0
+kkv26-0938,étterem,videk,http_4xx,403,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0939,fogászat,videk,ok,200,1,1,ok,73,4508,0.106,22,1662,7406,920,30,13.6.0,,,,,,,,ok,1,0,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0940,étterem,budapest,ok,200,1,0,ok,100,1080,0,0,773,2921,150,7,13.6.0,,,,,,,,ok,0,0,0,0,,1,1,0,0,0,0,0,1,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0941,fodrászat és szépségszalon,budapest,ok,200,1,0,lighthouse_hiba,,,,,,,,,,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,
+kkv26-0942,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,26,9831,0.771,340,4192,11079,32200,151,13.6.0,oldal,SLOW,1822,0.38,189,1371,545,ok,1,0,0,0,2026,1,1,0,0,0,0,0,1,0,,,1,Cookiebot,Cookiebot,egyéb,nem azonosított,0
+kkv26-0943,ügyvéd és könyvelő,budapest,ok,200,1,1,ok,67,12527,0.001,95,2300,5816,2850,83,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0944,szálláshely,videk,ok,200,1,1,ok,41,25331,0.063,818,3039,9493,5200,84,13.6.0,,,,,,,,ok,1,1,3,0,2026,1,1,1,0,1,0,0,3,1,G100,_ga _ga_<id> _fbp _gcl_au,0,,Cookiebot,WordPress,WordPress,0
+kkv26-0945,állatorvos,videk,ok,200,1,1,ok,53,4502,0.004,941,2184,7804,5270,287,13.6.0,origin,FAST,1858,0,,1375,601,ok,1,4,2,2,2023,0,0,0,0,0,0,0,0,0,,,1,általános,,Wix,Wix,0
+kkv26-0946,szálláshely,ismeretlen,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0947,ügyvéd és könyvelő,videk,ok,200,1,0,ok,93,2851,0.001,0,1351,4032,450,48,13.6.0,,,,,,,,ok,0,0,1,0,,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0948,szakiparos és építőipar,ismeretlen,ok,200,1,0,ok,80,4503,0,0,1926,4348,990,33,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,Joomla,Joomla,0
+kkv26-0949,étterem,budapest,ok,200,1,1,ok,65,50633,0,10,1634,11736,10850,30,13.6.0,oldal,AVERAGE,3449,0,117,2123,1799,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0950,állatorvos,videk,ok,200,1,1,ok,99,901,0,0,901,2954,30,7,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0951,fodrászat és szépségszalon,videk,ok,200,1,0,ok,47,7915,0.471,72,2166,6319,1540,63,13.6.0,,,,,,,,ok,1,2,0,0,2024,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,egyéb,nem azonosított,0
+kkv26-0952,szakiparos és építőipar,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0953,szakiparos és építőipar,videk,ok,200,1,1,ok,63,9355,0.151,0,1974,5684,6850,78,13.6.0,,,,,,,,ok,1,3,3,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0954,állatorvos,budapest,ok,200,1,0,ok,100,756,0,0,756,1506,0,1,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,1
+kkv26-0955,szálláshely,videk,http_4xx,403,1,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0956,fogászat,ismeretlen,ok,200,1,1,ok,48,4056,0.024,1259,3006,11630,5250,150,13.6.0,,,,,,,,ok,1,3,1,2,,1,1,0,0,1,0,0,2,1,,_gid _ga_<id> _ga,1,CookieYes,,WordPress,WordPress,0
+kkv26-0957,étterem,videk,ok,200,0,0,ok,55,46714,0.001,0,8568,21605,16980,40,13.6.0,,,,,,,,ok,1,0,0,2,,0,0,0,0,0,0,0,0,0,,,1,CookieYes,,WordPress,WordPress,0
+kkv26-0958,szakiparos és építőipar,videk,ok,200,1,1,ok,57,18154,0.01,241,3210,7414,9940,74,13.6.0,,,,,,,,ok,1,3,4,1,2021,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,1,Cookie Notice,,WordPress,WordPress,0
+kkv26-0959,szálláshely,videk,dns_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0960,ügyvéd és könyvelő,videk,http_4xx,404,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0961,optika,budapest,ok,200,1,1,ok,48,3901,0.018,2332,1831,22010,20360,368,13.6.0,,,,,,,,ok,1,10,0,16,2026,0,0,0,0,0,0,0,0,0,,,0,,,WordPress,WordPress,0
+kkv26-0962,étterem,videk,ok,200,1,1,ok,42,35467,0.189,347,3306,17334,6680,119,13.6.0,oldal,AVERAGE,3846,0.19,112,1806,1228,ok,1,3,2,0,2025,1,1,0,0,0,0,0,1,1,G100,,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0963,szakiparos és építőipar,videk,ok,200,1,1,ok,59,13292,0,118,3640,8529,3350,133,13.6.0,,,,,,,,ok,1,0,1,1,,1,1,1,0,1,0,0,3,0,,_gcl_au _fbp,0,,,egyéb,nem azonosított,0
+kkv26-0964,fogászat,videk,ok,200,1,1,ok,66,8701,0,66,2591,6224,2620,126,13.6.0,oldal,AVERAGE,1858,0.14,,1759,1394,ok,1,3,4,1,2024,1,1,0,0,0,0,0,1,0,,,1,CookieYes,CookieYes,WordPress,WordPress,0
+kkv26-0965,autószerviz,videk,kapcsolodasi_hiba,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0966,virágbolt és ajándék,videk,ok,200,1,1,ok,48,6151,0.696,21,1655,6454,980,31,13.6.0,,,,,,,,ok,1,0,1,1,2022,0,0,0,0,0,0,0,0,0,,,1,általános,,WordPress,WordPress,0
+kkv26-0967,autószerviz,videk,ok,200,1,1,ok,100,785,0,0,785,2438,10,5,13.6.0,,,,,,,,ok,1,0,0,0,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0968,állatorvos,budapest,ok,200,1,1,ok,57,5401,0,303,4433,8603,3000,115,13.6.0,oldal,AVERAGE,2463,0,94,2397,1656,ok,1,3,0,0,,1,1,0,0,1,0,1,3,1,,_gcl_au _ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0969,szálláshely,videk,ok,200,1,1,ok,86,2884,0,0,2722,5612,440,30,13.6.0,,,,,,,,ok,1,0,0,1,,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,nem azonosított,0
+kkv26-0970,szakiparos és építőipar,ismeretlen,ok,200,1,1,ok,59,12904,0.013,308,2123,7676,2320,156,13.6.0,,,,,,,,ok,1,4,1,1,,1,1,0,0,1,0,0,2,0,,_gcl_au _ga_<id> _ga,1,Complianz,Complianz,WordPress,WordPress + WooCommerce,0
+kkv26-0971,szakiparos és építőipar,videk,ok,200,1,1,ok,51,6367,0.007,714,2219,6921,4850,276,13.6.0,,,,,,,,ok,1,2,2,2,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,Wix,Wix,0
+kkv26-0972,szálláshely,videk,ok,200,1,,ok,43,21323,0.313,267,2010,11180,4650,104,13.6.0,,,,,,,,ok,1,4,3,1,,1,1,0,0,0,0,0,1,1,,_ga_<id> _ga,1,Moove GDPR,,WordPress,WordPress,0
+kkv26-0973,étterem,videk,ok,200,1,0,ok,86,3480,0,0,1680,5246,860,30,13.6.0,,,,,,,,ok,1,1,0,0,2016,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0974,szakiparos és építőipar,videk,ok,200,1,1,ok,46,12076,0,945,1549,7261,5320,325,13.6.0,oldal,SLOW,2570,0,580,1921,787,ok,1,14,13,90,2026,1,1,0,1,0,0,0,2,1,,,0,,,Shopify,Shopify,0
+kkv26-0975,fogászat,budapest,ok,200,1,1,ok,77,4567,0,96,2277,4872,1270,28,13.6.0,,,,,,,,ok,1,1,2,1,,1,1,0,0,1,0,0,2,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0976,ügyvéd és könyvelő,ismeretlen,ok,200,1,1,ok,44,73666,0.018,730,2306,19100,26240,135,13.6.0,,,,,,,,ok,1,3,0,1,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,WordPress,WordPress,0
+kkv26-0977,virágbolt és ajándék,ismeretlen,ok,200,1,1,ok,92,1615,0.05,18,1615,7424,470,24,13.6.0,oldal,FAST,1261,0,136,1183,555,ok,1,0,1,2,,0,0,0,0,0,0,0,0,0,,,1,általános,,UNAS,UNAS,0
+kkv26-0978,állatorvos,videk,ok,200,1,0,ok,59,7051,0.126,93,4085,5809,1500,41,13.6.0,,,,,,,,ok,1,0,0,0,2026,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,0,,,egyéb,OpenCart,0
+kkv26-0979,autószerviz,videk,ok,200,1,0,ok,94,1555,0.001,0,1555,5666,780,12,13.6.0,,,,,,,,ok,0,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0980,optika,videk,ok,200,1,1,ok,75,6826,0,0,937,3735,1360,74,13.6.0,origin,FAST,2248,0,,1304,629,ok,1,10,4,0,2026,0,0,0,0,0,0,0,0,0,,,1,általános,,egyéb,Next.js,0
+kkv26-0981,étterem,videk,http_4xx,403,1,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kkv26-0982,fodrászat és szépségszalon,videk,ok,200,1,0,ok,62,2049,1,228,2049,7201,4330,32,13.6.0,,,,,,,,ok,1,2,0,0,,1,1,1,0,0,0,0,2,0,,_ga _ga_<id>,0,,,egyéb,nem azonosított,0
+kkv26-0983,állatorvos,videk,ok,200,1,1,ok,71,5702,0,0,1531,7249,5500,100,13.6.0,origin,SLOW,3550,0,,3414,3006,ok,1,0,0,0,,1,0,1,0,0,0,0,1,0,,,0,,,WordPress,WordPress,0
+kkv26-0984,virágbolt és ajándék,videk,ok,200,1,1,ok,65,12750,0,217,1679,6085,2400,33,13.6.0,,,,,,,,ok,1,2,1,0,2018,1,1,0,0,0,0,0,1,0,,_ga_<id> _ga,1,általános,,egyéb,nem azonosított,0
+kkv26-0985,virágbolt és ajándék,videk,ok,200,1,1,ok,98,1352,0,0,1352,3640,1080,40,13.6.0,oldal,FAST,1095,0,,1037,474,ok,0,0,1,1,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
+kkv26-0986,fodrászat és szépségszalon,budapest,ok,200,1,1,ok,61,4801,0.322,30,2105,4732,770,25,13.6.0,,,,,,,,ok,1,0,0,0,,0,0,0,0,0,0,0,0,0,,,0,,,egyéb,nem azonosított,0
