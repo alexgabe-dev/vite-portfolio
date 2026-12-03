@@ -1,5 +1,6 @@
-/** A kkv-weboldalak-2026.csv oszlopai az adatszotar.csv alapján (generált, az id oszlop nélkül). */
-export const kkvVariables = [
+/** A kkv-weboldalak-2026 oszlopai az adatszotar.csv alapján (generálva: node scripts/dataset-variables.mjs kkv-weboldalak-2026). */
+import type { DatasetVariable } from "./types";
+export const variables: DatasetVariable[] = [
  {
   "name": "iparag",
   "description": "Az iparág, amelyben az oldal a mintába került (10 érték)."
@@ -200,4 +201,4 @@ export const kkvVariables = [
   "name": "kozel_ures_oldal",
   "description": "Származtatott jelző: 1, ha a főoldal 50 kB alatti, és legfeljebb 2 kérésből állt (valószínűleg parkoló vagy üres oldal)."
  }
-] as const;
+];

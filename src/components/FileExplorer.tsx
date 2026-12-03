@@ -1,8 +1,8 @@
-import type { DataFileKind } from '../content/datasets';
+import type { DataFileKind } from '../content/datasets/types';
 
-export type ExplorerRow = { name: string; href: string; kind: DataFileKind; type: string; size: string; modified: string; note?: string; download?: boolean };
+export type ExplorerRow = { name: string; href: string; kind: DataFileKind; type: string; size: string; modified: string; modifiedIso: string; note?: string; download?: boolean };
 
-const extLabel: Record<DataFileKind, string> = { folder: '', csv: 'CSV', json: 'JSON', md: 'MD', zip: 'ZIP' };
+const extLabel: Record<DataFileKind, string> = { folder: '', csv: 'CSV', json: 'JSON', md: 'MD', zip: 'ZIP', xlsx: 'XLSX', pdf: 'PDF', txt: 'TXT' };
 
 function ItemIcon({ kind }: { kind: DataFileKind }) {
  if (kind === 'folder') return <svg className="fx-icon fx-icon-folder" viewBox="0 0 40 32" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h9.2a4 4 0 0 1 3 1.4L20.6 6H34a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path className="fx-icon-tab" d="M2 11h36v15a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>;
@@ -23,7 +23,7 @@ export function FileExplorer({ crumbs, rows, label, status }: { crumbs: { label:
      <span className="fx-name"><ItemIcon kind={row.kind}/><span><strong>{row.name}</strong>{row.note && <small>{row.note}</small>}</span></span>
      <span className="fx-type">{row.type}</span>
      <span className="fx-size">{row.size}</span>
-     <span className="fx-date"><time dateTime="2026-12-03">{row.modified}</time></span>
+     <span className="fx-date"><time dateTime={row.modifiedIso}>{row.modified}</time></span>
      <span className="fx-go" aria-hidden="true">{row.kind === 'folder' ? '→' : '↓'}</span>
     </a>
    </li>)}

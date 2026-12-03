@@ -7,7 +7,7 @@ const decode=value=>value.replaceAll('&amp;','&').replaceAll('&quot;','"').repla
 const sitemap=await readFile('dist/sitemap.xml','utf8');
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>decode(match[1]));
 const isBlog=url=>new URL(url).pathname.startsWith('/blog/');
-assert.equal(urls.filter(url=>!isBlog(url)).length,20,'Expected 20 canonical site pages');assert.equal(new Set(urls).size,urls.length,'Duplicate sitemap URL');
+const isData=url=>new URL(url).pathname.startsWith('/adatok/');assert.equal(urls.filter(url=>!isBlog(url)&&!isData(url)).length,18,'Expected 18 canonical site pages');assert.ok(urls.some(url=>new URL(url).pathname==='/adatok/')&&urls.filter(isData).length>=2,'Expected the /adatok/ catalogue and at least one dataset page');assert.equal(new Set(urls).size,urls.length,'Duplicate sitemap URL');
 const pages=new Map();const titles=new Set(),descriptions=new Set();
 for(const url of urls){
  assert.equal(new URL(url).origin,origin);assert.ok(url.endsWith('/'));assert.ok(!url.includes('?')&&!url.includes('#'));
@@ -50,4 +50,4 @@ const robots=await readFile('dist/robots.txt','utf8');assert.ok(robots.includes(
 const headers=await readFile('dist/_headers','utf8');assert.equal(headers.includes('X-Robots-Tag: noindex'),!indexable);
 const png=await readFile('dist/og/vizitor-share-2026.png');assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);
 const blogCount=[...pages.keys()].filter(r=>r.startsWith('/blog/')).length;
-console.log(`SEO checks passed: ${pages.size-blogCount} canonical pages${blogCount?` + ${blogCount} blog pages`:''}, unique titles/descriptions, H1, schemas, images, internal links, 404 and ${indexable?'public':'private'} indexing.`);
+console.log(`SEO checks passed: ${pages.size-blogCount} canonical pages (${urls.filter(isData).length} on /adatok/)${blogCount?` + ${blogCount} blog pages`:''}, unique titles/descriptions, H1, schemas, images, internal links, 404 and ${indexable?'public':'private'} indexing.`);
