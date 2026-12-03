@@ -36,7 +36,7 @@ export const dataset: Dataset = {
   'Chrome User Experience Report (CrUX) terepi adat a PageSpeed Insights válaszából',
   'Playwright által vezérelt Chromium, friss böngészőkontextus, kattintás nélkül',
  ],
- article: { url: 'https://vizitor.hu/blog/vizitor-kkv-weboldal-felmeres-2026/', title: 'Lassú, nehezen elérhető, idő előtt mér: 986 magyar kkv-weboldal felmérése (2026)' },
+ article: { url: 'https://vizitor.hu/blog/vizitor-kkv-weboldal-felmeres-2026/', title: '986 magyar kkv-weboldalt mértem meg: mobilon 6 másodperc, mire megjelenik a tartalom' },
  facts: [
   { value: '986', label: 'mért főoldal' },
   { value: '10', label: 'iparág' },
