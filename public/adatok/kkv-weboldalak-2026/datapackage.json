@@ -1,0 +1,383 @@
+{
+  "name": "kkv-weboldalak-2026",
+  "title": "Magyar kkv-weboldalak 2026 – nyílt adatkészlet",
+  "description": "986 magyarországi kkv főoldalának mérése 10 iparágban (2026. december 3.): mobil laborsebesség (PageSpeed Insights v5, Lighthouse 13.6.0), CrUX terepi adat, használhatósági alapok, valamint mérőkódok és sütik a hozzájárulás előtt. Anonimizált.",
+  "version": "1.0.0",
+  "created": "2026-12-03",
+  "homepage": "https://vizitor.hu/",
+  "keywords": [
+    "kkv",
+    "weboldal",
+    "Core Web Vitals",
+    "PageSpeed Insights",
+    "Lighthouse",
+    "CrUX",
+    "sütibanner",
+    "consent mode",
+    "Magyarország"
+  ],
+  "licenses": [
+    {
+      "name": "ODbL-1.0",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "title": "Open Data Commons Open Database License 1.0"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "vizitor",
+      "path": "https://vizitor.hu/",
+      "role": "author"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenStreetMap (© az OpenStreetMap közreműködői, ODbL)",
+      "path": "https://www.openstreetmap.org/copyright"
+    }
+  ],
+  "resources": [
+    {
+      "name": "oldalak",
+      "path": "kkv-weboldalak-2026.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Véletlen sorszám-azonosító. Nem a domainből származik, a sorok sorrendje véletlen."
+          },
+          {
+            "name": "iparag",
+            "type": "string",
+            "description": "Az iparág, amelyben az oldal a mintába került (10 érték)."
+          },
+          {
+            "name": "regio",
+            "type": "string",
+            "description": "budapest / videk / ismeretlen – az OpenStreetMap addr:city címkéje alapján."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Elérhetőség: ok, dns_hiba, http_4xx, http_5xx, kapcsolodasi_hiba. A 4xx/5xx csak akkor, ha böngészőben is hibakódot kapott."
+          },
+          {
+            "name": "http_status",
+            "type": "integer",
+            "description": "A főoldal HTTP-válaszkódja (sima HTTP-kérésre). Üres, ha nem jött válasz."
+          },
+          {
+            "name": "https_ok",
+            "type": "boolean",
+            "trueValues": [
+              "1"
+            ],
+            "falseValues": [
+              "0"
+            ],
+            "description": "1, ha a https:// cím választ ad, és nem irányít vissza http-re."
+          },
+          {
+            "name": "http_to_https",
+            "type": "boolean",
+            "trueValues": [
+              "1"
+            ],
+            "falseValues": [
+              "0"
+            ],
+            "description": "1, ha a http:// cím végül https-re érkezik. Üres, ha a http-s cím nem válaszolt."
+          },
+          {
+            "name": "psi_status",
+            "type": "string",
+            "description": "PageSpeed-mérés: ok, lighthouse_hiba, kvota_tullepes. Üres, ha az oldal elérhetetlen volt."
+          },
+          {
+            "name": "psi_score",
+            "type": "integer",
+            "description": "Lighthouse teljesítménypontszám, mobil. Mértékegység: pont (0–100)."
+          },
+          {
+            "name": "lcp_ms",
+            "type": "integer",
+            "description": "Largest Contentful Paint, labor (Lighthouse). Mértékegység: ms."
+          },
+          {
+            "name": "cls",
+            "type": "number",
+            "description": "Cumulative Layout Shift, labor (Lighthouse), 3 tizedesre kerekítve."
+          },
+          {
+            "name": "tbt_ms",
+            "type": "integer",
+            "description": "Total Blocking Time, labor (Lighthouse). Mértékegység: ms."
+          },
+          {
+            "name": "fcp_ms",
+            "type": "integer",
+            "description": "First Contentful Paint, labor (Lighthouse). Mértékegység: ms."
+          },
+          {
+            "name": "speed_index_ms",
+            "type": "integer",
+            "description": "Speed Index, labor (Lighthouse). Mértékegység: ms."
+          },
+          {
+            "name": "total_kb",
+            "type": "integer",
+            "description": "A főoldal betöltésekor letöltött összes bájt (Lighthouse total-byte-weight), 1 kB = 1000 bájt. Mértékegység: kB (10 kB-ra kerekítve)."
+          },
+          {
+            "name": "request_count",
+            "type": "integer",
+            "description": "Hálózati kérések száma a betöltés során (Lighthouse network-requests). Mértékegység: db."
+          },
+          {
+            "name": "lighthouse_version",
+            "type": "string",
+            "description": "A PageSpeed Insights által futtatott Lighthouse verziója."
+          },
+          {
+            "name": "crux_scope",
+            "type": "string",
+            "description": "Terepi (CrUX) adat szintje: oldal (a főoldal URL-jére), origin (a teljes domainre), üres = nincs terepi adat."
+          },
+          {
+            "name": "crux_overall",
+            "type": "string",
+            "description": "A CrUX összesített besorolása: FAST, AVERAGE, SLOW."
+          },
+          {
+            "name": "crux_lcp_p75_ms",
+            "type": "integer",
+            "description": "Terepi LCP, 75. percentilis (CrUX, 28 nap). Mértékegység: ms."
+          },
+          {
+            "name": "crux_cls_p75",
+            "type": "number",
+            "description": "Terepi CLS, 75. percentilis."
+          },
+          {
+            "name": "crux_inp_p75_ms",
+            "type": "integer",
+            "description": "Terepi Interaction to Next Paint, 75. percentilis. Mértékegység: ms."
+          },
+          {
+            "name": "crux_fcp_p75_ms",
+            "type": "integer",
+            "description": "Terepi First Contentful Paint, 75. percentilis. Mértékegység: ms."
+          },
+          {
+            "name": "crux_ttfb_p75_ms",
+            "type": "integer",
+            "description": "Terepi Time to First Byte, 75. percentilis. Mértékegység: ms."
+          },
+          {
+            "name": "browser_status",
+            "type": "string",
+            "description": "Böngészős mérés: ok, idotullepes. Üres, ha az oldal elérhetetlen volt."
+          },
+          {
+            "name": "has_viewport",
+            "type": "boolean",
+            "trueValues": [
+              "1"
+            ],
+            "falseValues": [
+              "0"
+            ],
+            "description": "1, ha a főoldalon van <meta name=\"viewport\"> elem."
+          },
+          {
+            "name": "tel_link_count",
+            "type": "integer",
+            "description": "tel: hivatkozások száma a főoldalon. Mértékegység: db."
+          },
+          {
+            "name": "mailto_link_count",
+            "type": "integer",
+            "description": "mailto: hivatkozások száma a főoldalon. Mértékegység: db."
+          },
+          {
+            "name": "form_count",
+            "type": "integer",
+            "description": "<form> elemek száma a főoldalon. Mértékegység: db."
+          },
+          {
+            "name": "footer_year",
+            "type": "integer",
+            "description": "A láblécben talált legnagyobb ©-évszám (1995 és a mérés éve + 1 között). Üres, ha nem található. Mértékegység: év."
+          },
+          {
+            "name": "tracker_before_consent",
+            "type": "boolean",
+            "trueValues": [
+              "1"
+            ],
+            "falseValues": [
+              "0"
+            ],
+            "description": "1, ha kattintás nélkül legalább egy mérőkód kérése elindult, vagy követősüti jött létre."
+          },
+          {
+            "name": "tracker_google_analytics",
+            "type": "boolean",
+            "trueValues": [
+              "1"
+            ],
+            "falseValues": [
+              "0"
+            ],
+            "description": "Google Analytics / gtag kérés, vagy _ga*, _gid, _gcl_* süti."
+          },
+          {
+            "name": "tracker_facebook",
+            "type": "boolean",
+            "trueValues": [
+              "1"
+            ],
+            "falseValues": [
+              "0"
+            ],
+            "description": "Meta (Facebook) Pixel kérés, vagy _fbp süti."
+          },
+          {
+            "name": "tracker_clarity",
+            "type": "boolean",
+            "trueValues": [
+              "1"
+            ],
+            "falseValues": [
+              "0"
+            ],
+            "description": "Microsoft Clarity kérés, vagy _clck süti."
+          },
+          {
+            "name": "tracker_doubleclick",
+            "type": "boolean",
+            "trueValues": [
+              "1"
+            ],
+            "falseValues": [
+              "0"
+            ],
+            "description": "DoubleClick kérés."
+          },
+          {
+            "name": "tracker_tiktok",
+            "type": "boolean",
+            "trueValues": [
+              "1"
+            ],
+            "falseValues": [
+              "0"
+            ],
+            "description": "TikTok Pixel kérés."
+          },
+          {
+            "name": "tracker_hotjar",
+            "type": "boolean",
+            "trueValues": [
+              "1"
+            ],
+            "falseValues": [
+              "0"
+            ],
+            "description": "Hotjar kérés."
+          },
+          {
+            "name": "tracker_count",
+            "type": "integer",
+            "description": "Hány különböző mérőeszköz (a fenti hat közül) indult el kattintás nélkül. Mértékegység: db."
+          },
+          {
+            "name": "google_tag_manager_loaded",
+            "type": "boolean",
+            "trueValues": [
+              "1"
+            ],
+            "falseValues": [
+              "0"
+            ],
+            "description": "1, ha betöltött a Google Tag Manager-tároló (gtm.js). Önmagában nem számít mérőkódnak."
+          },
+          {
+            "name": "google_consent_gcs",
+            "type": "string",
+            "description": "A Google Consent Mode gcs paramétere az első GA-kérésben (pl. G100 = hirdetési és analitikai tárolás megtagadva, G111 = mindkettő megadva). Üres, ha nem volt."
+          },
+          {
+            "name": "tracking_cookies",
+            "type": "string",
+            "description": "A kattintás nélkül létrejött követősütik nevei szóközzel elválasztva (_ga, _ga_<azonosító>, _gid, _fbp, _clck, _gcl_*)."
+          },
+          {
+            "name": "banner_visible",
+            "type": "boolean",
+            "trueValues": [
+              "1"
+            ],
+            "falseValues": [
+              "0"
+            ],
+            "description": "1, ha látható sütibannert azonosítottunk."
+          },
+          {
+            "name": "banner_provider",
+            "type": "string",
+            "description": "A felismert bannermegoldás neve, vagy „általános” (látható, sütikről szóló elem elfogadó/elutasító gombbal)."
+          },
+          {
+            "name": "cmp_scripts",
+            "type": "string",
+            "description": "A betöltött hozzájárulás-kezelő (CMP) szkriptek felismert nevei, szóközzel elválasztva."
+          },
+          {
+            "name": "cms",
+            "type": "string",
+            "description": "Platform: WordPress, Joomla, Wix, UNAS, Shoprenter, Shopify, Webflow, Squarespace, egyéb."
+          },
+          {
+            "name": "cms_detail",
+            "type": "string",
+            "description": "Részletezés: „WordPress + WooCommerce”, illetve az „egyéb” kategórián belül a felismert rendszer, vagy „nem azonosított”."
+          },
+          {
+            "name": "kozel_ures_oldal",
+            "type": "boolean",
+            "trueValues": [
+              "1"
+            ],
+            "falseValues": [
+              "0"
+            ],
+            "description": "Származtatott jelző: 1, ha a főoldal 50 kB alatti, és legfeljebb 2 kérésből állt (valószínűleg parkoló vagy üres oldal)."
+          }
+        ],
+        "primaryKey": "id",
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "iparagak",
+      "path": "kkv-weboldalak-2026-iparagak.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig"
+    },
+    {
+      "name": "adatszotar",
+      "path": "adatszotar.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig"
+    }
+  ]
+}

@@ -621,6 +621,23 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{wi
 @media(max-width:600px){.imprint-wrap{padding-block:24px 56px}.imprint-body dl{grid-template-columns:1fr 1fr;gap:14px 18px}.imprint-body dl>div.is-wide{grid-column:1/-1}}
 @media(max-width:380px){.imprint-body dl{grid-template-columns:1fr}}
 @media print{.imprint-page,.imprint-page *{background:none!important;color:#111!important}}
+.dataset-head h1{max-width:760px}
+.dataset-summary{max-width:720px;margin-top:22px;display:grid;gap:10px}
+.dataset-summary p{font-size:1rem;line-height:1.7;color:#c9d0d4}
+.dataset-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:28px}
+.dataset-article{font-size:.875rem;color:#d9dee1;border-bottom:1px solid #ff5c3566;padding-block:3px;transition:color .2s,border-color .2s}
+.dataset-article:hover{color:var(--accent);border-color:var(--accent)}
+.dataset-table-wrap{overflow-x:auto;border:1px solid #ffffff14;border-radius:10px}
+.dataset-table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.55}
+.dataset-table th{text-align:left;font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:#8c969d;font-weight:500;padding:12px 16px;border-bottom:1px solid #ffffff14}
+.dataset-table td{padding:12px 16px;border-bottom:1px solid #ffffff0d;color:#d9dee1;vertical-align:top}
+.dataset-table tr:last-child td{border-bottom:0}
+.dataset-table td:first-child{white-space:nowrap}
+.dataset-table a,.dataset-text a,.dataset-page .imprint-note a{color:#eef1f2;border-bottom:1px solid #ff5c3566;transition:color .2s,border-color .2s;overflow-wrap:anywhere}
+.dataset-table a:hover,.dataset-text a:hover,.dataset-page .imprint-note a:hover{color:var(--accent);border-color:var(--accent)}
+.dataset-text{font-size:.9375rem;line-height:1.7;color:#d9dee1;max-width:720px}
+.dataset-citation{margin:0;padding:16px 18px;border-left:2px solid var(--accent);background:#ffffff08;border-radius:0 8px 8px 0;font-size:.875rem;line-height:1.7;color:#d9dee1;overflow-wrap:anywhere}
+@media(max-width:600px){.dataset-table thead{display:none}.dataset-table tr{display:block;padding:12px 14px;border-bottom:1px solid #ffffff0d}.dataset-table tr:last-child{border-bottom:0}.dataset-table td{display:block;padding:0;border:0}.dataset-table td:first-child{margin-bottom:4px;white-space:nowrap}.dataset-table td:first-child a{overflow-wrap:normal}}
 /* The 3D camera keeps a fixed vertical field of view, so the baked frame must scale with height too. */
 @media(min-width:601px){.sculpture-signature .sculpture-fallback{overflow:hidden}.sculpture-signature .sculpture-fallback>picture>img{position:absolute;top:0;left:50%;width:auto;max-width:none;height:100%;aspect-ratio:660/600;transform:translateX(-50%)}}
 html:not(.consent-pending) .consent-banner{display:none}

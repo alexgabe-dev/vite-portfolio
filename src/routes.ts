@@ -46,7 +46,8 @@ export const sectionPages = [
  { path:'/kapcsolat/', id:'kapcsolat', label:'Kapcsolat', title:'Kapcsolat és ajánlatkérés | vizitor.hu', description:'Írd meg, milyen weboldalra, fejlesztésre vagy marketinges segítségre van szükséged. Egyszerű kapcsolatfelvétel a Vizitorral: e-mail-cím és néhány mondat elég.' },
 ];
 export const sectionPath = (id:string) => sectionPages.find(page=>page.id===id)?.path || '/';
-export const canonicalRoutes=['/','/munkak/','/adatvedelem/','/impresszum/',...sectionPages.map(item=>item.path),...serviceLinks.map(item=>item.path)];
+export const datasetPaths=['/adatok/kkv-weboldalak-2026/'];
+export const canonicalRoutes=['/','/munkak/','/adatvedelem/','/impresszum/',...datasetPaths,...sectionPages.map(item=>item.path),...serviceLinks.map(item=>item.path)];
 /** Service areas on /szolgaltatasok/, kept here (not in the page chunk) so the header menu stays light. */
 export const serviceAreas=[
  {id:'webfejlesztes',number:'01',title:'Webfejlesztés',short:'Weboldal, landing, webshop, webalkalmazás',links:[['/weboldalkeszites/','Weboldalkészítés'],['/egyedi-webfejlesztes/','Egyedi webfejlesztés'],['/weboldal-karbantartas/','Weboldal-karbantartás']]},

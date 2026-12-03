@@ -1,0 +1,48 @@
+﻿oszlop,tipus,mertekegyseg,leiras
+id,szöveg,,"Véletlen sorszám-azonosító. Nem a domainből származik, a sorok sorrendje véletlen."
+iparag,kategória,,"Az iparág, amelyben az oldal a mintába került (10 érték)."
+regio,kategória,,budapest / videk / ismeretlen – az OpenStreetMap addr:city címkéje alapján.
+status,kategória,,"Elérhetőség: ok, dns_hiba, http_4xx, http_5xx, kapcsolodasi_hiba. A 4xx/5xx csak akkor, ha böngészőben is hibakódot kapott."
+http_status,egész,,"A főoldal HTTP-válaszkódja (sima HTTP-kérésre). Üres, ha nem jött válasz."
+https_ok,1/0,,"1, ha a https:// cím választ ad, és nem irányít vissza http-re."
+http_to_https,1/0,,"1, ha a http:// cím végül https-re érkezik. Üres, ha a http-s cím nem válaszolt."
+psi_status,kategória,,"PageSpeed-mérés: ok, lighthouse_hiba, kvota_tullepes. Üres, ha az oldal elérhetetlen volt."
+psi_score,egész,pont (0–100),"Lighthouse teljesítménypontszám, mobil."
+lcp_ms,egész,ms,"Largest Contentful Paint, labor (Lighthouse)."
+cls,tizedes,,"Cumulative Layout Shift, labor (Lighthouse), 3 tizedesre kerekítve."
+tbt_ms,egész,ms,"Total Blocking Time, labor (Lighthouse)."
+fcp_ms,egész,ms,"First Contentful Paint, labor (Lighthouse)."
+speed_index_ms,egész,ms,"Speed Index, labor (Lighthouse)."
+total_kb,egész,kB (10 kB-ra kerekítve),"A főoldal betöltésekor letöltött összes bájt (Lighthouse total-byte-weight), 1 kB = 1000 bájt."
+request_count,egész,db,Hálózati kérések száma a betöltés során (Lighthouse network-requests).
+lighthouse_version,szöveg,,A PageSpeed Insights által futtatott Lighthouse verziója.
+crux_scope,kategória,,"Terepi (CrUX) adat szintje: oldal (a főoldal URL-jére), origin (a teljes domainre), üres = nincs terepi adat."
+crux_overall,kategória,,"A CrUX összesített besorolása: FAST, AVERAGE, SLOW."
+crux_lcp_p75_ms,egész,ms,"Terepi LCP, 75. percentilis (CrUX, 28 nap)."
+crux_cls_p75,tizedes,,"Terepi CLS, 75. percentilis."
+crux_inp_p75_ms,egész,ms,"Terepi Interaction to Next Paint, 75. percentilis."
+crux_fcp_p75_ms,egész,ms,"Terepi First Contentful Paint, 75. percentilis."
+crux_ttfb_p75_ms,egész,ms,"Terepi Time to First Byte, 75. percentilis."
+browser_status,kategória,,"Böngészős mérés: ok, idotullepes. Üres, ha az oldal elérhetetlen volt."
+has_viewport,1/0,,"1, ha a főoldalon van <meta name=""viewport""> elem."
+tel_link_count,egész,db,tel: hivatkozások száma a főoldalon.
+mailto_link_count,egész,db,mailto: hivatkozások száma a főoldalon.
+form_count,egész,db,<form> elemek száma a főoldalon.
+footer_year,egész,év,"A láblécben talált legnagyobb ©-évszám (1995 és a mérés éve + 1 között). Üres, ha nem található."
+tracker_before_consent,1/0,,"1, ha kattintás nélkül legalább egy mérőkód kérése elindult, vagy követősüti jött létre."
+tracker_google_analytics,1/0,,"Google Analytics / gtag kérés, vagy _ga*, _gid, _gcl_* süti."
+tracker_facebook,1/0,,"Meta (Facebook) Pixel kérés, vagy _fbp süti."
+tracker_clarity,1/0,,"Microsoft Clarity kérés, vagy _clck süti."
+tracker_doubleclick,1/0,,DoubleClick kérés.
+tracker_tiktok,1/0,,TikTok Pixel kérés.
+tracker_hotjar,1/0,,Hotjar kérés.
+tracker_count,egész,db,Hány különböző mérőeszköz (a fenti hat közül) indult el kattintás nélkül.
+google_tag_manager_loaded,1/0,,"1, ha betöltött a Google Tag Manager-tároló (gtm.js). Önmagában nem számít mérőkódnak."
+google_consent_gcs,szöveg,,"A Google Consent Mode gcs paramétere az első GA-kérésben (pl. G100 = hirdetési és analitikai tárolás megtagadva, G111 = mindkettő megadva). Üres, ha nem volt."
+tracking_cookies,szöveg,,"A kattintás nélkül létrejött követősütik nevei szóközzel elválasztva (_ga, _ga_<azonosító>, _gid, _fbp, _clck, _gcl_*)."
+banner_visible,1/0,,"1, ha látható sütibannert azonosítottunk."
+banner_provider,kategória,,"A felismert bannermegoldás neve, vagy „általános” (látható, sütikről szóló elem elfogadó/elutasító gombbal)."
+cmp_scripts,szöveg,,"A betöltött hozzájárulás-kezelő (CMP) szkriptek felismert nevei, szóközzel elválasztva."
+cms,kategória,,"Platform: WordPress, Joomla, Wix, UNAS, Shoprenter, Shopify, Webflow, Squarespace, egyéb."
+cms_detail,kategória,,"Részletezés: „WordPress + WooCommerce”, illetve az „egyéb” kategórián belül a felismert rendszer, vagy „nem azonosított”."
+kozel_ures_oldal,1/0,,"Származtatott jelző: 1, ha a főoldal 50 kB alatti, és legfeljebb 2 kérésből állt (valószínűleg parkoló vagy üres oldal)."
