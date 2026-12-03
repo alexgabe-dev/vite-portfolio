@@ -3,6 +3,7 @@ import { categories } from './content/packages';
 import { services } from './content/services';
 import { projects } from './content/projects';
 import { hubAreas, hubFaq } from './content/services-hub';
+import { kkvDataset } from './content/datasets';
 import { canonicalRoutes, normalizePath, sectionPages } from './routes';
 export { canonicalRoutes } from './routes';
 export const siteOrigin='https://vizitor.hu';
@@ -17,14 +18,14 @@ function offerCatalog(categoryId:string,planNames:string[]=[]){
 export function pageMetadata(input:string,socialOrigin=siteOrigin){
  const image=new URL('/og/vizitor-share-2026.png',socialOrigin).href;
  const route=normalizePath(input);
- const archive=route==='/munkak/',legal=route==='/adatvedelem/',imprint=route==='/impresszum/';
+ const archive=route==='/munkak/',legal=route==='/adatvedelem/',imprint=route==='/impresszum/',dataset=route===kkvDataset.path;
  const service=services.find(item=>item.path===route);
  const sectionPage=sectionPages.find(item=>item.path===route);
  const notFound=!canonicalRoutes.includes(route);
- const title=notFound?'Az oldal nem található | vizitor.hu':service?.title||sectionPage?.title||(imprint?'Impresszum | vizitor.hu':legal?'Adatkezelési tájékoztató | vizitor.hu':archive?'Referenciák: weboldalak és webalkalmazások | vizitor.hu':'Weboldal készítés és online marketing | vizitor.hu');
- const description=notFound?'A keresett oldal nem található. A Vizitor főoldalán eléred a szolgáltatásokat, árakat és elérhetőségeket.':service?.description||sectionPage?.description||(imprint?'A Vizitor impresszuma: Gábor Sándor egyéni vállalkozó adatai, elérhetőségek, a tárhelyszolgáltató (Vercel) és a domainregisztrátor (Rackhost) adatai.':legal?'A Vizitor adatkezelési tájékoztatója: kezelt adatok, megőrzési idők, sütik, érintetti jogok és az adatkezelő elérhetőségei.':archive?'Nézd meg a Vizitor referenciáit: Palackverseny, Budafoki Zarándokház, Recruit Planner, KÉRA és Kiwi Reels. Weboldalak és egyedi webalkalmazások, rövid projektleírásokkal.':'Weboldal készítés Budapesten és országosan 99 990 Ft-tól, Google Ads, SEO és karbantartás. Közvetlenül a fejlesztővel, több mint 4 év tapasztalattal.');
+ const title=notFound?'Az oldal nem található | vizitor.hu':service?.title||sectionPage?.title||(dataset?kkvDataset.title:imprint?'Impresszum | vizitor.hu':legal?'Adatkezelési tájékoztató | vizitor.hu':archive?'Referenciák: weboldalak és webalkalmazások | vizitor.hu':'Weboldal készítés és online marketing | vizitor.hu');
+ const description=notFound?'A keresett oldal nem található. A Vizitor főoldalán eléred a szolgáltatásokat, árakat és elérhetőségeket.':service?.description||sectionPage?.description||(dataset?kkvDataset.description:imprint?'A Vizitor impresszuma: Gábor Sándor egyéni vállalkozó adatai, elérhetőségek, a tárhelyszolgáltató (Vercel) és a domainregisztrátor (Rackhost) adatai.':legal?'A Vizitor adatkezelési tájékoztatója: kezelt adatok, megőrzési idők, sütik, érintetti jogok és az adatkezelő elérhetőségei.':archive?'Nézd meg a Vizitor referenciáit: Palackverseny, Budafoki Zarándokház, Recruit Planner, KÉRA és Kiwi Reels. Weboldalak és egyedi webalkalmazások, rövid projektleírásokkal.':'Weboldal készítés Budapesten és országosan 99 990 Ft-tól, Google Ads, SEO és karbantartás. Közvetlenül a fejlesztővel, több mint 4 év tapasztalattal.');
  const url=siteOrigin+(notFound?'/404.html':route);
- const breadcrumbLabel=service?.label||sectionPage?.label||(archive?'Projektek':imprint?'Impresszum':'Adatvédelem');
+ const breadcrumbLabel=service?.label||sectionPage?.label||(archive?'Projektek':imprint?'Impresszum':dataset?kkvDataset.label:'Adatvédelem');
  const serviceNodes=services.filter(item=>route==='/'||route==='/szolgaltatasok/'||item.path===route).map(item=>({'@type':'Service','@id':siteOrigin+item.path+'#service',name:item.label,serviceType:item.label,url:siteOrigin+item.path,description:item.lead,provider:{'@id':organizationId},areaServed:{'@type':'Country',name:'Magyarország'},...(item.category?{hasOfferCatalog:offerCatalog(item.category,item.planNames)}:{})}));
  const hub=route==='/szolgaltatasok/';
  const hubNodes=hub?[
@@ -36,10 +37,19 @@ export function pageMetadata(input:string,socialOrigin=siteOrigin){
    {...organizationNode,...(hub?{hasOfferCatalog:{'@id':siteOrigin+'/szolgaltatasok/#catalog'}}:{})},
    {'@type':'WebSite','@id':siteOrigin+'/#website',name:'vizitor.hu',alternateName:'vizitor',url:siteOrigin+'/',inLanguage:'hu-HU',publisher:{'@id':organizationId}},
    {'@type':'ImageObject','@id':siteOrigin+'/#social-image',url:image,contentUrl:image,width:1200,height:630,caption:'Vizitor — Weboldal. Marketing. Karbantartás.'},
-   {'@type':sectionPage?.id==='kapcsolat'?'ContactPage':archive?'CollectionPage':'WebPage','@id':url+'#webpage',url,name:title,description,inLanguage:'hu-HU',isPartOf:{'@id':siteOrigin+'/#website'},about:{'@id':organizationId},primaryImageOfPage:{'@id':siteOrigin+'/#social-image'},...(!notFound&&route!=='/'?{breadcrumb:{'@id':url+'#breadcrumb'}}:{}),...(service?{mainEntity:{'@id':url+'#service'}}:hub?{mainEntity:{'@id':url+'#catalog'},hasPart:{'@id':url+'#faq'}}:imprint?{mainEntity:{'@id':organizationId}}:archive?{mainEntity:{'@id':url+'#projects'}}:{})},
+   {'@type':sectionPage?.id==='kapcsolat'?'ContactPage':archive?'CollectionPage':'WebPage','@id':url+'#webpage',url,name:title,description,inLanguage:'hu-HU',isPartOf:{'@id':siteOrigin+'/#website'},about:{'@id':organizationId},primaryImageOfPage:{'@id':siteOrigin+'/#social-image'},...(!notFound&&route!=='/'?{breadcrumb:{'@id':url+'#breadcrumb'}}:{}),...(service?{mainEntity:{'@id':url+'#service'}}:hub?{mainEntity:{'@id':url+'#catalog'},hasPart:{'@id':url+'#faq'}}:imprint?{mainEntity:{'@id':organizationId}}:dataset?{mainEntity:{'@id':url+'#dataset'}}:archive?{mainEntity:{'@id':url+'#projects'}}:{})},
    ...(!notFound&&route!=='/'?[{'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:[{'@type':'ListItem',position:1,name:'Főoldal',item:siteOrigin+'/'},...(service?[{'@type':'ListItem',position:2,name:'Szolgáltatások',item:siteOrigin+'/szolgaltatasok/'}]:[]),{'@type':'ListItem',position:service?3:2,name:breadcrumbLabel,item:url}]}]:[]),
    ...serviceNodes,
    ...hubNodes,
+   ...(dataset?[{
+    '@type':'Dataset','@id':url+'#dataset',name:kkvDataset.name,description:kkvDataset.summary.join(' '),url,
+    license:kkvDataset.license,
+    creator:{'@type':'Organization','@id':organizationId,name:'vizitor',url:siteOrigin+'/'},
+    temporalCoverage:kkvDataset.temporalCoverage,spatialCoverage:'Magyarország',version:kkvDataset.version,
+    isBasedOn:kkvDataset.osmCopyright,inLanguage:'hu',isAccessibleForFree:true,
+    keywords:['kkv','weboldal','Core Web Vitals','PageSpeed Insights','CrUX','sütibanner','Consent Mode','Magyarország'],
+    distribution:[...kkvDataset.files.filter(file=>file.format==='text/csv'),kkvDataset.zip].map(file=>({'@type':'DataDownload',name:'name' in file?file.name:file.file,encodingFormat:file.format,contentUrl:siteOrigin+kkvDataset.path+file.file})),
+   }]:[]),
    ...(archive?[{'@type':'ItemList','@id':url+'#projects',name:'A Vizitor válogatott munkái',numberOfItems:projects.length,itemListElement:projects.map((project,index)=>({'@type':'ListItem',position:index+1,item:{'@type':'CreativeWork',name:project.name,url:project.href,description:project.description,...(project.image?{image:siteOrigin+project.image}:{})}}))}]:[]),
   ]
  }};
