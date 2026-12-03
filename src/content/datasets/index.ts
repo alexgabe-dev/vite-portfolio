@@ -31,6 +31,9 @@ export const fileUrl = (item: Dataset, file: string) => datasetPath(item.slug) +
 export const allFiles = (item: Dataset): DatasetFile[] => item.bundle ? [item.bundle, ...item.files] : item.files;
 export const totalBytes = (item: Dataset) => allFiles(item).reduce((sum, file) => sum + file.bytes, 0);
 export const citationFor = (item: Dataset) => `${item.citation} https://vizitor.hu${datasetPath(item.slug)}`;
+export const doiUrl = (doi: string) => `https://doi.org/${doi}`;
+/** A cikkhez tartozó adatkészlet verzió-DOI-ja (a BlogPosting isBasedOn mezőjéhez). */
+export const datasetDoiForArticle = (url: string) => datasets.find(item => item.article?.url === url && item.doi)?.doi?.version;
 export const latestModified = () => { const dates = datasets.map(item => item.dateModified).sort(); return dates[dates.length - 1] || ''; };
 
 /** Magyar formátumú méret: 1 kB = 1000 bájt. */

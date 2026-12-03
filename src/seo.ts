@@ -3,7 +3,7 @@ import { categories } from './content/packages';
 import { services } from './content/services';
 import { projects } from './content/projects';
 import { hubAreas, hubFaq } from './content/services-hub';
-import { datasets, dataIndex, datasetByPath, datasetPath, fileUrl, formatBytes, type Dataset, type DatasetFile } from './content/datasets';
+import { datasets, dataIndex, datasetByPath, datasetPath, fileUrl, formatBytes, doiUrl, type Dataset, type DatasetFile } from './content/datasets';
 import { canonicalRoutes, normalizePath, sectionPages } from './routes';
 export { canonicalRoutes } from './routes';
 export const siteOrigin='https://vizitor.hu';
@@ -19,7 +19,8 @@ function offerCatalog(categoryId:string,planNames:string[]=[]){
 function datasetNode(d:Dataset,full:boolean){
  const url=siteOrigin+datasetPath(d.slug);
  const base={'@type':'Dataset','@id':url+'#dataset',name:d.name,description:d.summary.join(' '),url,license:d.license.url,
-  creator:{'@type':'Organization','@id':organizationId,name:'vizitor',url:siteOrigin+'/'},temporalCoverage:d.temporalCoverage,spatialCoverage:d.spatialCoverage,version:d.version,dateModified:d.dateModified};
+  creator:{'@type':'Organization','@id':organizationId,name:'vizitor',url:siteOrigin+'/'},temporalCoverage:d.temporalCoverage,spatialCoverage:d.spatialCoverage,version:d.version,dateModified:d.dateModified,
+  ...(d.doi?{identifier:doiUrl(d.doi.concept),sameAs:doiUrl(d.doi.concept)}:{})};
  if(!full)return base;
  const download=(file:DatasetFile)=>({'@type':'DataDownload',name:file.file,encodingFormat:file.format,contentUrl:siteOrigin+fileUrl(d,file.file),contentSize:formatBytes(file.bytes)});
  // Letöltésként a táblázatok és a teljes csomag szerepel; a leíró fájlok (README, JSON) nem adatterjesztések.
