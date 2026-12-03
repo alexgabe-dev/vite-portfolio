@@ -7,11 +7,10 @@ import { Impressum } from './components/Impressum';
 export { ServicePage } from './components/ServicePage';
 export { ServicesHub } from './components/ServicesHub';
 import { NotFound } from './components/NotFound';
-import { DatasetPage } from './components/DatasetPage';
-import { DataIndexPage } from './components/DataIndexPage';
+export { DataPage } from './components/DataPages';
 import { takeInquiry, rememberSelection, rememberPackageCategory, takePackageCategory } from './contact-intent';
 import { projects } from './content/projects';
-import { canonicalRoutes, normalizePath, isServicePath, sectionPages, datasetPaths } from './routes';
+import { canonicalRoutes, normalizePath, isServicePath, sectionPages, isDataPath } from './routes';
 import { SwipeDeck } from './components/SwipeDeck';
 import { Hero } from './components/Hero';
 import { Header } from './components/Header';
@@ -72,14 +71,14 @@ function ServicesSection({request,setPricingCategory,standalone=false}:{request:
 }
 function ProcessSection({standalone=false}:{standalone?:boolean}){return <section className="process-section section" id="folyamat" aria-labelledby="process-title"><div className="wrap"><ProcessStudio standalone={standalone}/><div className="archive-teaser"><span>Nézd meg, milyen feladatokon dolgoztam.</span><a href="/munkak/">Projektek megtekintése<span aria-hidden="true"><Icon name="plus"/></span></a></div></div></section>;}
 
-export default function App({page='/',privacyContent,serviceContent,hubContent}:{page?:string;privacyContent?:ReactNode;serviceContent?:ReactNode;hubContent?:ReactNode}) {
+export default function App({page='/',privacyContent,serviceContent,hubContent,dataContent}:{page?:string;privacyContent?:ReactNode;serviceContent?:ReactNode;hubContent?:ReactNode;dataContent?:ReactNode}) {
   page=normalizePath(page);
   const service=isServicePath(page);
   const sectionPage=sectionPages.find(item=>item.path===page);
   const missing=!canonicalRoutes.includes(page);
   const archive=/^\/munkak\/?$/.test(page);
   const imprint=page==='/impresszum/';
-  const dataset=datasetPaths.includes(page);
+  const dataset=isDataPath(page);
   const legal=/^\/adatvedelem\/?$/.test(page)||imprint||dataset;
 
   const [intent,setIntent]=useState<ContactIntent>();
@@ -88,7 +87,7 @@ export default function App({page='/',privacyContent,serviceContent,hubContent}:
   usePageExperience();
   const request=(service:string,plan?:string)=>{rememberSelection(service,plan);setIntent({service,plan,key:Date.now()});};
   const showPackages=(category:PackageCategory)=>{rememberPackageCategory(category);setPricingCategory(category);};
-  return <><a href="#main" className="skip-link">Ugrás a tartalomhoz</a><Header archive={archive} legal={legal||service||missing} activeSection={sectionPage?.id}/>{missing?<NotFound/>:service?serviceContent:sectionPage?.id==='szolgaltatasok'?hubContent:imprint?<Impressum/>:dataset?(page==='/adatok/'?<DataIndexPage/>:<DatasetPage/>):legal?privacyContent:archive?<ProjectArchive/>:<main id="main" className={sectionPage?'section-page section-page-'+sectionPage.id:undefined}>
+  return <><a href="#main" className="skip-link">Ugrás a tartalomhoz</a><Header archive={archive} legal={legal||service||missing} activeSection={sectionPage?.id}/>{missing?<NotFound/>:service?serviceContent:sectionPage?.id==='szolgaltatasok'?hubContent:imprint?<Impressum/>:dataset?dataContent:legal?privacyContent:archive?<ProjectArchive/>:<main id="main" className={sectionPage?'section-page section-page-'+sectionPage.id:undefined}>
     {sectionPage&&<nav className="page-breadcrumb wrap section-breadcrumb" aria-label="Morzsamenü"><a href="/">Főoldal</a><span aria-hidden="true">/</span><span aria-current="page">{sectionPage.label}</span></nav>}
     {!sectionPage&&<Hero/>}
     {(!sectionPage||sectionPage.id==='szolgaltatasok')&&<ServicesSection request={request} setPricingCategory={showPackages} standalone={!!sectionPage}/>}
