@@ -8,6 +8,7 @@ export { ServicePage } from './components/ServicePage';
 export { ServicesHub } from './components/ServicesHub';
 import { NotFound } from './components/NotFound';
 import { DatasetPage } from './components/DatasetPage';
+import { DataIndexPage } from './components/DataIndexPage';
 import { takeInquiry, rememberSelection, rememberPackageCategory, takePackageCategory } from './contact-intent';
 import { projects } from './content/projects';
 import { canonicalRoutes, normalizePath, isServicePath, sectionPages, datasetPaths } from './routes';
@@ -87,7 +88,7 @@ export default function App({page='/',privacyContent,serviceContent,hubContent}:
   usePageExperience();
   const request=(service:string,plan?:string)=>{rememberSelection(service,plan);setIntent({service,plan,key:Date.now()});};
   const showPackages=(category:PackageCategory)=>{rememberPackageCategory(category);setPricingCategory(category);};
-  return <><a href="#main" className="skip-link">Ugrás a tartalomhoz</a><Header archive={archive} legal={legal||service||missing} activeSection={sectionPage?.id}/>{missing?<NotFound/>:service?serviceContent:sectionPage?.id==='szolgaltatasok'?hubContent:imprint?<Impressum/>:dataset?<DatasetPage/>:legal?privacyContent:archive?<ProjectArchive/>:<main id="main" className={sectionPage?'section-page section-page-'+sectionPage.id:undefined}>
+  return <><a href="#main" className="skip-link">Ugrás a tartalomhoz</a><Header archive={archive} legal={legal||service||missing} activeSection={sectionPage?.id}/>{missing?<NotFound/>:service?serviceContent:sectionPage?.id==='szolgaltatasok'?hubContent:imprint?<Impressum/>:dataset?(page==='/adatok/'?<DataIndexPage/>:<DatasetPage/>):legal?privacyContent:archive?<ProjectArchive/>:<main id="main" className={sectionPage?'section-page section-page-'+sectionPage.id:undefined}>
     {sectionPage&&<nav className="page-breadcrumb wrap section-breadcrumb" aria-label="Morzsamenü"><a href="/">Főoldal</a><span aria-hidden="true">/</span><span aria-current="page">{sectionPage.label}</span></nav>}
     {!sectionPage&&<Hero/>}
     {(!sectionPage||sectionPage.id==='szolgaltatasok')&&<ServicesSection request={request} setPricingCategory={showPackages} standalone={!!sectionPage}/>}
