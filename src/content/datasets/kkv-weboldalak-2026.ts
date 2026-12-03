@@ -80,5 +80,6 @@ export const dataset: Dataset = {
   { file: 'adatszotar.csv', content: 'Az oszlopok típusa, mértékegysége és leírása.', format: 'text/csv', kind: 'csv', bytes: 4641 },
   { file: 'datapackage.json', content: 'Gépi leírás (Frictionless Data Package).', format: 'application/json', kind: 'json', bytes: 12839 },
   { file: 'README.md', content: 'Ez a leírás: módszertan, felismerési szabályok, korlátok, hivatkozás.', format: 'text/markdown', kind: 'md', bytes: 15048 },
+  { file: 'SHA256SUMS.txt', content: 'SHA-256 ellenőrzőösszegek a többi fájlhoz. Ellenőrzés: sha256sum -c SHA256SUMS.txt', format: 'text/plain', kind: 'txt', bytes: 519 },
  ],
 };

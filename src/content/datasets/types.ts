@@ -1,4 +1,4 @@
-/** A nyílt adatkészletek közös leírása. Egy új kutatás felvétele: lásd ADATOK.md. */
+/** A nyílt adatkészletek közös leírása. Egy új kutatás felvétele: lásd docs/ADATOK.md. */
 export type DataFileKind = 'folder' | 'csv' | 'json' | 'md' | 'zip' | 'xlsx' | 'pdf' | 'txt';
 
 export type DatasetFile = {

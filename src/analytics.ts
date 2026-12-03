@@ -22,7 +22,7 @@ export function track(name: AnalyticsEvent, params: EventParams = {}) {
  if (!analytics) return recording;
  const context = safePageContext(location.href, document.referrer, document.title, choice?.googleAds === true);
  const { dataLayer, gtag } = window as unknown as { dataLayer: unknown[]; gtag?: (...args: unknown[]) => void };
- if (name.startsWith('calculator_')) {
+ if (name.startsWith('calculator_') || name === 'dataset_download') {
   // Use the Google tag already initialized by GTM. Only send to Vizitor's GA4 destination.
   if (!gtag) return false;
   gtag('event', name, { ...clean, ...context, send_to: consentConfig.analyticsId });
