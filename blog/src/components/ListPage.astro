@@ -14,8 +14,8 @@ const title = category ? `${category.name}${pageSuffix} – blog | vizitor.hu` :
 const description = (category ? (category.description || `${category.name}: gyakorlati írások a Vizitor blogján weboldalakról, marketingről és működésről, vállalkozásoknak.`) : intro).slice(0, 160);
 const index = !category || total >= CATEGORY_INDEX_MIN;
 const crumbs = [{ name: 'Főoldal', url: '/' }, { name: 'Blog', url: '/blog/' }, ...(category ? [{ name: category.name, url: categoryUrl(category) }] : [])];
-const editorPick = !category && posts.find(post => post.slug === 'mennyibe-kerul-egy-ceges-weboldal');
-const feature = page === 1 ? (editorPick || posts[0]) : undefined;
+// Az első oldalon mindig a legfrissebb cikk van kiemelve.
+const feature = page === 1 ? posts[0] : undefined;
 const rest = posts.filter(post => post !== feature);
 const ordered = feature ? [feature, ...rest] : rest;
 const featureCover = feature ? coverOf(feature) : undefined;
@@ -82,7 +82,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [
                 : <img src={artSrc(artFor(feature))} alt="" width="410" height="236" fetchpriority="high" decoding="async" />}
             </a>
             <div class="bl-feature-copy">
-              <p class="bl-eyebrow">{editorPick ? 'Ajánlott' : 'Legfrissebb'} · {categoryOf(feature).name}</p>
+              <p class="bl-eyebrow">Legfrissebb · {categoryOf(feature).name}</p>
               <h2><a href={postUrl(feature)} set:html={titleHtml(feature.title)} /></h2>
               <p class="bl-feature-excerpt">{feature.excerpt}</p>
               <p class="bl-meta">{authorOf(feature).name} · <time datetime={feature.publishedAt}>{formatDate(feature.publishedAt)}</time> · {readingMinutesOf(feature)} perc olvasás</p>
