@@ -100,6 +100,10 @@ export const Posts: CollectionConfig = {
     { name: 'category', label: 'Kategória', type: 'relationship', relationTo: 'categories', required: true, admin: { position: 'sidebar' } },
     { name: 'coverImage', label: 'Borítókép', type: 'upload', relationTo: 'media', admin: { position: 'sidebar' } },
     {
+      name: 'featured', label: 'Kiemelt a blog főoldalán', type: 'checkbox', defaultValue: false,
+      admin: { position: 'sidebar', description: 'Bejelölve ez a cikk kerül a blog főoldalán a nagy kiemelt helyre, „Ajánlott” címkével. Ha több is be van jelölve, a legfrissebb közülük. Ha egy sincs, a legutóbb publikált cikk („Legfrissebb”).' },
+    },
+    {
       name: 'scheduledFor', label: 'Automatikus közzététel', type: 'date',
       admin: {
         position: 'sidebar', date: { pickerAppearance: 'dayAndTime' },

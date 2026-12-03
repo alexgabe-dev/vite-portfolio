@@ -69,6 +69,7 @@ export async function buildExport(payload: Payload) {
       shareImage: idOf(d.shareImage as Rel),
       relatedPosts: ((d.relatedPosts as Rel[]) || []).map(idOf).filter((x): x is Id => x != null),
       services: (d.services as string[]) || [],
+      featured: d.featured === true,
       sources: ((d.sources as { title: string; url: string; publisher?: string }[]) || []).map(s => ({ title: s.title, url: s.url, publisher: s.publisher || null })),
     }
   })
