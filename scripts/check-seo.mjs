@@ -7,7 +7,7 @@ const decode=value=>value.replaceAll('&amp;','&').replaceAll('&quot;','"').repla
 const sitemap=await readFile('dist/sitemap.xml','utf8');
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>decode(match[1]));
 const isBlog=url=>new URL(url).pathname.startsWith('/blog/');
-assert.equal(urls.filter(url=>!isBlog(url)).length,19,'Expected 19 canonical site pages');assert.equal(new Set(urls).size,urls.length,'Duplicate sitemap URL');
+assert.equal(urls.filter(url=>!isBlog(url)).length,20,'Expected 20 canonical site pages');assert.equal(new Set(urls).size,urls.length,'Duplicate sitemap URL');
 const pages=new Map();const titles=new Set(),descriptions=new Set();
 for(const url of urls){
  assert.equal(new URL(url).origin,origin);assert.ok(url.endsWith('/'));assert.ok(!url.includes('?')&&!url.includes('#'));
