@@ -21,6 +21,7 @@ export const dataset: Dataset = {
  temporalLabel: '2026. december 3.',
  spatialCoverage: 'Magyarország',
  version: '1.0.0',
+ doi: { version: '10.5281/zenodo.24785935', concept: '10.5281/zenodo.24785934' },
  license: {
   name: 'Open Database License (ODbL) 1.0',
   short: 'ODbL 1.0',

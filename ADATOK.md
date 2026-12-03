@@ -14,6 +14,7 @@ Ami egy új adatkészletnél **automatikusan** frissül a buildben: az `/adatok/
    ```
    Ez létrehozza a `src/content/datasets/<slug>.variables.ts` fájlt.
 4. **Leírás:** másold le a `src/content/datasets/kkv-weboldalak-2026.ts`-t `src/content/datasets/<slug>.ts` néven, és töltsd ki. A mezők jelentése a `types.ts`-ben van. Kötelező: `slug`, `name`, `label`, `title`, `description`, `teaser`, `summary`, dátumok, `license`, `keywords`, `citation`, `files`. Minden más (GYIK, oszlopcsoportok, viszonyítási alapok, cikk, ZIP) elhagyható, ilyenkor az oldal szakasza sem jelenik meg.
+   - DOI (pl. Zenodo): a `doi` mezőbe előtag nélkül (`version`: az adott verzió, `concept`: mindig a legfrissebb). Az oldal és a Dataset `identifier`/`sameAs` a concept DOI-t mutatja, a kapcsolódó blogcikk (`article.url`) `isBasedOn` mezője pedig a verzió-DOI-t kapja.
    - A fájlok pontos méretét így kapod meg: `wc -c public/adatok/<slug>/*`. Ha eltér, a build leáll.
 5. **Regisztrálás:**
    - `src/content/datasets/slugs.ts`: a slug a lista **elejére** (a legújabb elöl).

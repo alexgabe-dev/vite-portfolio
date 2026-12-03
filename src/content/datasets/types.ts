@@ -47,6 +47,8 @@ export type Dataset = {
  temporalLabel: string;
  spatialCoverage: string;
  version: string;
+ /** DOI előtag nélkül, pl. „10.5281/zenodo.24785935”. version: ez a verzió; concept: mindig a legfrissebb verzió (az oldal és az identifier ezt használja). */
+ doi?: { version: string; concept: string };
  license: DatasetLicense;
  /** Forrásmegjelölés, ha a minta vagy az adat más forrásra épül. */
  attribution?: { text: string; linkText: string; url: string };

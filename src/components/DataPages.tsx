@@ -1,4 +1,4 @@
-import { datasets, dataIndex, datasetByPath, datasetPath, fileUrl, allFiles, totalBytes, citationFor, latestModified, formatBytes, formatDateLong, formatDateShort, type Dataset, type DataFileKind } from '../content/datasets';
+import { datasets, dataIndex, datasetByPath, datasetPath, fileUrl, allFiles, totalBytes, citationFor, doiUrl, latestModified, formatBytes, formatDateLong, formatDateShort, type Dataset, type DataFileKind } from '../content/datasets';
 import { FileExplorer, type ExplorerRow } from './FileExplorer';
 
 const typeName: Record<DataFileKind, string> = { csv: 'CSV-táblázat', json: 'JSON-leírás', md: 'Markdown-leírás', zip: 'ZIP-csomag', xlsx: 'Excel-táblázat', pdf: 'PDF-dokumentum', txt: 'Szövegfájl', folder: 'Mappa' };
@@ -93,7 +93,7 @@ export function DatasetPage({ dataset: d }: { dataset: Dataset }) {
       {d.article && <a className="dataset-article" href={d.article.url}>A kutatás eredményei a blogon</a>}
      </p>
     </div>
-    <p>Verzió: {d.version}<br/><time dateTime={d.temporalCoverage}>Mérés: {d.temporalLabel}</time><br/>Licenc: {d.license.short}</p>
+    <p>Verzió: {d.version}<br/><time dateTime={d.temporalCoverage}>Mérés: {d.temporalLabel}</time><br/>Licenc: {d.license.short}{d.doi && <><br/>DOI: <a href={doiUrl(d.doi.concept)}>{d.doi.concept}</a></>}</p>
    </header>
    {!!d.facts?.length && <dl className="dataset-facts">{d.facts.map(fact => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>}
    <div className="imprint-sheet">
