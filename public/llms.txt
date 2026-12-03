@@ -43,13 +43,7 @@ Fontos tudnivalók:
 
 ## Nyílt adatok
 
-- [Nyílt adatok](https://vizitor.hu/adatok/): A vizitor saját méréseinek letölthető, anonimizált adatkészletei adatszótárral és módszertani leírással, ODbL 1.0 licenccel.
-- [Magyar kkv-weboldalak 2026 – nyílt adatkészlet](https://vizitor.hu/adatok/kkv-weboldalak-2026/): 986 magyarországi kkv főoldalának mérése 10 iparágban, 2026. december 3-án. Mobil laborsebesség (PageSpeed Insights v5, Lighthouse 13.6.0), CrUX terepi adat, HTTPS és használhatósági alapok, valamint mérőkódok és sütik a hozzájárulás előtt. Domainek, URL-ek és cégnevek nélkül. Mintaforrás: © az OpenStreetMap közreműködői.
-- [kkv-weboldalak-2026.csv](https://vizitor.hu/adatok/kkv-weboldalak-2026/kkv-weboldalak-2026.csv): oldalanként egy sor, 986 sor, 47 oszlop, UTF-8 CSV.
-- [kkv-weboldalak-2026-iparagak.csv](https://vizitor.hu/adatok/kkv-weboldalak-2026/kkv-weboldalak-2026-iparagak.csv): iparági és teljes összesítő.
-- [adatszotar.csv](https://vizitor.hu/adatok/kkv-weboldalak-2026/adatszotar.csv): az oszlopok típusa, mértékegysége és leírása.
-- [README.md](https://vizitor.hu/adatok/kkv-weboldalak-2026/README.md): módszertan, felismerési szabályok, korlátok, javasolt hivatkozás.
-- [A felmérés cikke](https://vizitor.hu/blog/vizitor-kkv-weboldal-felmeres-2026/): az eredmények értelmezése.
+- [Nyílt adatok](https://vizitor.hu/adatok/): A szakasz tartalmát a build az adatkészlet-nyilvántartásból (src/content/datasets) generálja.
 
 ## Optional
 
