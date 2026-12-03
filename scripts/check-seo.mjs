@@ -45,7 +45,7 @@ for(const [route,html] of pages){
   else await access(path.join('dist',url.pathname));
  }
 }
-const missing=await readFile('dist/404.html','utf8');assert.ok(missing.includes('noindex, follow'));assert.ok(!missing.includes('rel="canonical"'));assert.ok(missing.includes('Erre nincs oldal.'));
+const missing=await readFile('dist/404.html','utf8');assert.ok(missing.includes('noindex, follow'));assert.ok(!missing.includes('rel="canonical"'));assert.ok(missing.includes('Ez az oldal nem található.'));
 const robots=await readFile('dist/robots.txt','utf8');assert.ok(robots.includes(indexable?'Allow: /':'Disallow: /'));if(indexable)assert.ok(robots.includes(origin+'/sitemap.xml'));
 const headers=await readFile('dist/_headers','utf8');assert.equal(headers.includes('X-Robots-Tag: noindex'),!indexable);
 const png=await readFile('dist/og/vizitor-share-2026.png');assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);
