@@ -24,6 +24,7 @@
 | inquiry_exit | Elkezdett, de visszaigazolt lead nélkül elhagyott oldal. Nem bizonyítja, hogy egy folyamatban lévő szerverkérés végleg sikertelen lett. |
 | calculator_view / calculator_start / calculator_result | A Black Friday-kalkulátor címsora látható, az első valódi módosítás megtörtént, illetve az első érvényes beállítás eredményt adott. Egyszer az adott oldalon. |
 | calculator_field_change / calculator_input_invalid | Az érintett mező és sikeres módosításnál a beviteli mód. Mezőnként és beviteli módonként egyszer mérjük a változtatást. A megadott szám és az eredmény értéke helyben marad. |
+| dataset_download | Fájl letöltése az `/adatok/` alól. Paraméterek: `dataset_id` (slug), `file_name`, `file_extension`, `location` (`files`: fájlkezelő, `hero`: fő letöltőgomb). Csak a nyilvántartásban szereplő adatkészletekre. |
 | calculator_contact_click / calculator_service_click | Az ajánlatkérő vagy a webanalitika szolgáltatás linkjére kattintott a kalkulátor használata után. |
 | scroll_depth | 25/50/75/90/100%, küszöbönként egyszer. |
 | engagement_milestone / visit_summary | 15/30/60/120 aktív másodperc, elhagyáskori aktív idő és mélység. Rejtett lap és 30 mp inaktivitás nem növeli az aktív időt. |
@@ -66,7 +67,7 @@ Minden saját GA4-eseményhez egyetlen, csak engedély után létrejövő adatr�
 
 A GTM-ben a `vizitor_analytics` egyéni esemény és a `vizitor_event` értéke választja ki a megfelelő GA4-címkét. A `vizitor_params.*` változók adják át az adott esemény engedélyezett paramétereit. A Google-címke automatikus oldalmegtekintése ki van kapcsolva, az oldalmegtekintést a webhely egy külön `page_view` adatréteg-eseménnyel küldi. A Clarity saját engedéllyel és a sütibannerből indul.
 
-A kalkulátor eseményei a GTM által már betöltött Google-címkén keresztül, célzott `gtag('event', ...)` hívással kerülnek ugyanebbe a GA4-adatfolyamba. A mező és a beviteli mód riportolásához a `calculator_field` és a `calculator_input_method` eseményszintű dimenziók használhatók.
+A kalkulátor és a `dataset_download` eseményei a GTM által már betöltött Google-címkén keresztül, célzott `gtag('event', ...)` hívással kerülnek ugyanebbe a GA4-adatfolyamba. A mező és a beviteli mód riportolásához a `calculator_field` és a `calculator_input_method` eseményszintű dimenziók használhatók. A letöltésekhez a `dataset_id`, `file_name` és `file_extension` egyéni dimenzióként vehető fel. Ha a bővített mérés fájlletöltés-követése be van kapcsolva, az a CSV és ZIP fájlokra külön `file_download` eseményt is küld; a megbízható, adatkészletre bontott szám a `dataset_download`.
 
 ## Tesztelés
 

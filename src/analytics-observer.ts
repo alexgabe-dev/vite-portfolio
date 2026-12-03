@@ -32,6 +32,11 @@ export function startAnalytics() {
   }
   if (!/^https?:$/.test(url.protocol)) return;
   if (url.origin !== window.location.origin) { track('external_link', { link_domain: url.hostname, location }); return; }
+  const download = url.pathname.match(/^\/adatok\/([a-z0-9-]+)\/([^/]+\.([a-z0-9]+))$/);
+  if (download) {
+   track('dataset_download', { dataset_id: download[1], file_name: download[2], file_extension: download[3], location: anchor.closest('.fx') ? 'files' : anchor.closest('.dataset-actions') ? 'hero' : location });
+   return;
+  }
   const path = normalizePath(url.pathname);
   if (path === '/kapcsolat/') track('inquiry_open', { location });
   else if (serviceIds[path]) track('service_select', { service_id: serviceIds[path], location });
