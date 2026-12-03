@@ -66,6 +66,17 @@ export async function mergeSitemap() {
   for (const c of content.categories) if ((counts.get(String(c.id)) || 0) >= 2) urls.push(`<url><loc>https://vizitor.hu/blog/kategoria/${c.slug}/</loc></url>`);
   for (const p of posts) urls.push(`<url><loc>https://vizitor.hu/blog/${p.slug}/</loc><lastmod>${lastmod(p)}</lastmod></url>`);
   await writeFile(sitemapFile, sitemap.replace('</urlset>', urls.join('') + '</urlset>'));
+  // llms.txt: a publikált cikkek listája az MI-keresőknek, a legújabb elöl („## Blog” szakasz az „## Optional” elé).
+  const llmsFile = path.join(siteDist, 'llms.txt');
+  const llms = await readFile(llmsFile, 'utf8').catch(() => null);
+  if (llms !== null) {
+    const oneLine = s => String(s || '').replace(/\s+/g, ' ').trim();
+    const section = `## Blog\n\n- [vizitor blog](https://vizitor.hu/blog/): Cikkek weboldalkészítésről, SEO-ról, mérésről és üzemeltetésről.\n${posts.map(p => `- [${oneLine(p.title)}](https://vizitor.hu/blog/${p.slug}/): ${oneLine(p.excerpt)}`).join('\n')}\n\n`;
+    const start = llms.indexOf('\n## Blog\n') + 1;
+    const updated = start > 0 ? llms.slice(0, start) + section + (llms.indexOf('\n## ', start) < 0 ? '' : llms.slice(llms.indexOf('\n## ', start) + 1))
+      : llms.includes('\n## Optional\n') ? llms.replace('\n## Optional\n', '\n' + section + '## Optional\n') : llms.trimEnd() + '\n\n' + section;
+    await writeFile(llmsFile, updated);
+  }
   // Ready-made Vercel bulk-redirect file for renamed articles (Pro plan: set bulkRedirectsPath to it).
   const redirects = posts.flatMap(p => p.previousSlugs.map(old => ({ source: `/blog/${old}/`, destination: `/blog/${p.slug}/`, permanent: true })));
   await mkdir(path.join(root, '.vercel-generated'), { recursive: true });
