@@ -1,4 +1,5 @@
 import { canonicalRoutes, normalizePath } from './routes';
+import { datasetSlugs } from './content/datasets/slugs';
 
 const oneOf = (...values: (string | number | boolean)[]) => (value: unknown): value is string | number | boolean => values.includes(value as string);
 const integer = (max: number) => (value: unknown): value is number => typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= max;
@@ -25,6 +26,7 @@ export const eventSchemas = {
  visit_summary: ['seconds', 'percent'], page_not_found: [],
  web_vital: ['metric_name', 'metric_value', 'metric_delta', 'metric_rating', 'metric_id'],
  site_error: ['error_type', 'resource_type'],
+ dataset_download: ['dataset_id', 'file_name', 'file_extension', 'location'],
 } as const;
 export type AnalyticsEvent = keyof typeof eventSchemas;
 export type EventParams = Record<string, string | number | boolean>;
@@ -34,7 +36,10 @@ const rules: Record<string, (value: unknown) => boolean> = {
  package_category: oneOf('web', 'marketing', 'care'), billing_period: oneOf('once', 'monthly', 'annual'),
  listed_price: integer(100000000), destination_path: value => typeof value === 'string' && (canonicalRoutes.includes(value) || BLOG_PATH.test(value)),
  service_id: oneOf('website', 'development', 'ai', 'automation', 'marketing', 'seo', 'analytics', 'maintenance', 'email', 'other'),
- location: oneOf('header', 'footer', 'hero', 'services', 'pricing', 'faq', 'contact', 'projects', 'other'),
+ location: oneOf('header', 'footer', 'hero', 'services', 'pricing', 'faq', 'contact', 'projects', 'files', 'other'),
+ dataset_id: value => typeof value === 'string' && (datasetSlugs as readonly string[]).includes(value),
+ file_name: value => typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/.test(value),
+ file_extension: oneOf('csv', 'zip', 'json', 'md', 'txt', 'xlsx', 'pdf'),
  method: oneOf('email', 'phone', 'copy_email'),
  link_domain: oneOf('facebook.com', 'www.facebook.com', 'linkedin.com', 'www.linkedin.com', 'github.com', 'www.palackverseny.hu', 'palackverseny.hu', 'magyar-ertekmentes.hu', 'kiwireels.vercel.app', 'bfzh.hu', 'www.bfzh.hu', 'policies.google.com', 'vercel.com'),
  question_id: oneOf('first', 'existing', 'content', 'timing', 'contact', 'preview', 'edit', 'handover', 'annual', 'adspend', 'extra', 'maintenance'),

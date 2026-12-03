@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile, rm, stat } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { build } from 'esbuild';
 import { createElement } from 'react';
@@ -71,6 +72,16 @@ ${metadata.canonical?`<link rel="canonical" href="${escape(metadata.canonical)}"
    const info=await stat(target).catch(()=>null);
    if(!info)throw Error(`Hiányzó adatfájl: public${datasetPath(dataset.slug)}${file.file}`);
    if(info.size!==file.bytes)throw Error(`Eltérő méret: ${target} (${info.size} bájt, a nyilvántartásban ${file.bytes})`);
+  }
+  // Ha van SHA256SUMS.txt, minden más fájl szerepeljen benne, és az összeg egyezzen.
+  if(allFiles(dataset).some(file=>file.file==='SHA256SUMS.txt')){
+   const dir=path.join('dist',datasetPath(dataset.slug));
+   const sums=new Map((await readFile(path.join(dir,'SHA256SUMS.txt'),'utf8')).trim().split('\n').map(line=>{const m=line.match(/^([a-f0-9]{64}) {2}(.+)$/);if(!m)throw Error(`Hibás sor: ${dir}/SHA256SUMS.txt: ${line}`);return [m[2],m[1]];}));
+   for(const file of allFiles(dataset)){
+    if(file.file==='SHA256SUMS.txt')continue;
+    const hash=createHash('sha256').update(await readFile(path.join(dir,file.file))).digest('hex');
+    if(sums.get(file.file)!==hash)throw Error(`Az SHA-256 nem egyezik vagy hiányzik: ${dir}/${file.file} (futtasd: node scripts/dataset-checksums.mjs ${dataset.slug})`);
+   }
   }
  }
  const llmsFile='dist/llms.txt';
