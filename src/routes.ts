@@ -49,7 +49,7 @@ export const sectionPages = [
 export const sectionPath = (id:string) => sectionPages.find(page=>page.id===id)?.path || '/';
 export const datasetPaths=dataPaths;
 export const isDataPath=(path:string)=>dataPaths.includes(normalizePath(path));
-export const canonicalRoutes=['/','/munkak/','/adatvedelem/','/impresszum/',...datasetPaths,...sectionPages.map(item=>item.path),...serviceLinks.map(item=>item.path)];
+export const canonicalRoutes=['/','/munkak/','/adatvedelem/','/aszf/','/impresszum/',...datasetPaths,...sectionPages.map(item=>item.path),...serviceLinks.map(item=>item.path)];
 /** Service areas on /szolgaltatasok/, kept here (not in the page chunk) so the header menu stays light. */
 export const serviceAreas=[
  {id:'webfejlesztes',number:'01',title:'Webfejlesztés',short:'Weboldal, landing, webshop, webalkalmazás',links:[['/weboldalkeszites/','Weboldalkészítés'],['/egyedi-webfejlesztes/','Egyedi webfejlesztés'],['/weboldal-karbantartas/','Weboldal-karbantartás']]},

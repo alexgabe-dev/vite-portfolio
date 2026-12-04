@@ -22,7 +22,7 @@ window.addEventListener('vizitor:consent-change', syncAnalytics);
 syncAnalytics();
 async function start() {
  const page=normalizePath(window.location.pathname);
- const Privacy=/^\/adatvedelem\/?$/.test(page) ? (await import('./components/Privacy')).Privacy : null;
+ const Privacy=/^\/adatvedelem\/?$/.test(page) ? (await import('./components/Privacy')).Privacy : /^\/aszf\/?$/.test(page) ? (await import('./components/Terms')).Terms : null;
  const ServicePage=isServicePath(page)?(await import('./components/ServicePage')).ServicePage:null;
  const ServicesHub=page==='/szolgaltatasok/'?(await import('./components/ServicesHub')).ServicesHub:null;
  const DataPage=isDataPath(page)?(await import('./components/DataPages')).DataPage:null;

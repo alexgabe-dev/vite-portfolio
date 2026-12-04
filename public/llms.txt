@@ -49,3 +49,4 @@ Fontos tudnivalók:
 
 - [Impresszum](https://vizitor.hu/impresszum/): Szolgáltatói, tárhely- és domainregisztrátor-adatok.
 - [Adatkezelési tájékoztató](https://vizitor.hu/adatvedelem/)
+- [Általános szerződési feltételek (ÁSZF)](https://vizitor.hu/aszf/): Szerződéskötés, fizetés, átadás, felhasználási jog, felmondás és panaszkezelés.

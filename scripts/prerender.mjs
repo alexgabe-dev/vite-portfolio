@@ -13,7 +13,7 @@ const socialOrigin=indexable?'https://vizitor.hu':(process.env.VIZITOR_PREVIEW_O
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 try{
  await build({entryPoints:['src/App.tsx'],outfile:temporary,bundle:true,platform:'node',format:'esm',packages:'external',loader:{'.svg':'text'},jsx:'automatic',logLevel:'silent',define:{__VIZITOR_META_PIXEL__:JSON.stringify(process.env.META_PIXEL_ID || ''),__VIZITOR_BLOG__:JSON.stringify(process.env.VIZITOR_BLOG==='true'),__VIZITOR_SERVICE_ARTICLES__:process.env.VIZITOR_SERVICE_ARTICLES || '{}'}});
- const {default:App,pageMetadata,Privacy,ServicePage,ServicesHub,DataPage}=await import(pathToFileURL(temporary).href);
+ const {default:App,pageMetadata,Privacy,Terms,ServicePage,ServicesHub,DataPage}=await import(pathToFileURL(temporary).href);
  // Read the same route registry used in the client, without a separate URL list.
  const routeBundle=path.resolve('.cache/routes.mjs');
  await build({entryPoints:['src/routes.ts'],outfile:routeBundle,bundle:true,platform:'node',format:'esm',logLevel:'silent'});
@@ -22,7 +22,7 @@ try{
  if(!template.includes('<div id="root"></div>'))throw Error('Missing prerender target');
  for(const route of [...canonicalRoutes,'/404/']){
   const metadata=pageMetadata(route,socialOrigin);
-  const markup=renderToString(createElement(App,{page:route,privacyContent:route==='/adatvedelem/'?createElement(Privacy):undefined,serviceContent:isServicePath(route)?createElement(ServicePage,{path:route}):undefined,hubContent:route==='/szolgaltatasok/'?createElement(ServicesHub):undefined,dataContent:isDataPath(route)?createElement(DataPage,{path:route}):undefined}));
+  const markup=renderToString(createElement(App,{page:route,privacyContent:route==='/adatvedelem/'?createElement(Privacy):route==='/aszf/'?createElement(Terms):undefined,serviceContent:isServicePath(route)?createElement(ServicePage,{path:route}):undefined,hubContent:route==='/szolgaltatasok/'?createElement(ServicesHub):undefined,dataContent:isDataPath(route)?createElement(DataPage,{path:route}):undefined}));
   const target=route==='/404/'?'dist/404.html':route==='/'?'dist/index.html':`dist${route}index.html`;
   const indexing=indexable&&!metadata.notFound?'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1':'noindex, follow';
   const extra=`
