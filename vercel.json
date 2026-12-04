@@ -264,6 +264,11 @@
       "statusCode": 301
     },
     {
+      "source": "/aszf",
+      "destination": "/aszf/",
+      "statusCode": 301
+    },
+    {
       "source": "/impresszum",
       "destination": "/impresszum/",
       "statusCode": 301

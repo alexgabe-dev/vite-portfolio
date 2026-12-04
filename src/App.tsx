@@ -3,6 +3,7 @@ import { ConsentBanner } from './components/ConsentBanner';
 import { Icon } from './components/Icon';
 export { pageMetadata } from './seo';
 export { Privacy } from './components/Privacy';
+export { Terms } from './components/Terms';
 import { Impressum } from './components/Impressum';
 export { ServicePage } from './components/ServicePage';
 export { ServicesHub } from './components/ServicesHub';
@@ -79,7 +80,7 @@ export default function App({page='/',privacyContent,serviceContent,hubContent,d
   const archive=/^\/munkak\/?$/.test(page);
   const imprint=page==='/impresszum/';
   const dataset=isDataPath(page);
-  const legal=/^\/adatvedelem\/?$/.test(page)||imprint||dataset;
+  const legal=/^\/(adatvedelem|aszf)\/?$/.test(page)||imprint||dataset;
 
   const [intent,setIntent]=useState<ContactIntent>();
   const [pricingCategory,setPricingCategory]=useState<PackageCategory>('web');
