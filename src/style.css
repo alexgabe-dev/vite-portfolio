@@ -434,6 +434,7 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{wi
 @media print{.privacy-page~footer,.navigation-header,.privacy-sidebar,.privacy-back,.privacy-emblem,.privacy-meta>a,.privacy-end-top{display:none!important}.privacy-hero,.privacy-layout{width:100%;padding:0;display:block}.privacy-hero-grid{display:block;padding:0 0 20px}.privacy-hero h1{font-size:30pt;color:#111}.privacy-hero h1>span,.privacy-lead,.privacy-meta,.privacy-meta time{color:#333}.privacy-paper{background:white}.privacy-document{max-width:none;font-size:11pt}.privacy-document-intro{padding-top:20px}.privacy-section{break-inside:auto;padding-block:20px}.privacy-section h2,.privacy-section h3{break-after:avoid}.privacy-section h2{font-size:17pt}body{background:white;color:#111}.privacy-document-end>a{color:#111}}
 
 .privacy-original-date{font-size:.8125rem;line-height:1.8;color:#5f6a70;margin-block:0 30px}
+.terms-form{margin-block:24px 8px;padding:22px 24px;border:1px dashed #b9bfb8;border-radius:12px;background:#f7f7f4;font-size:.9375rem}.terms-form p{margin-block:0 10px}.terms-form p:last-child{margin-bottom:0}
 
 /* A single, quiet color acknowledgement on reaching the contact section. */
 .nav-brand-wordmark{position:relative;display:block;flex-shrink:0}
