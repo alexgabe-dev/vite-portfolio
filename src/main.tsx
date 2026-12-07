@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
 import { normalizePath, isServicePath, isDataPath } from './routes';
 import './style.css';
+import { initSmoothScroll } from './smooth-scroll';
 import { initConsent } from './consent';
 import { consentConfig } from './consent-config';
 const consent = initConsent(consentConfig);
@@ -31,3 +32,4 @@ async function start() {
  if(root.hasChildNodes())hydrateRoot(root,app);else createRoot(root).render(app);
 }
 void start();
+initSmoothScroll();
