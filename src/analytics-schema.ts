@@ -41,7 +41,7 @@ const rules: Record<string, (value: unknown) => boolean> = {
  file_name: value => typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/.test(value),
  file_extension: oneOf('csv', 'zip', 'json', 'md', 'txt', 'xlsx', 'pdf'),
  method: oneOf('email', 'phone', 'copy_email'),
- link_domain: oneOf('facebook.com', 'www.facebook.com', 'linkedin.com', 'www.linkedin.com', 'github.com', 'www.palackverseny.hu', 'palackverseny.hu', 'magyar-ertekmentes.hu', 'kiwireels.vercel.app', 'bfzh.hu', 'www.bfzh.hu', 'budafokidunaparty.hu', 'delego-diak.vercel.app', 'qr-iota-wine.vercel.app', 'www.npmjs.com', 'policies.google.com', 'vercel.com'),
+ link_domain: oneOf('facebook.com', 'www.facebook.com', 'linkedin.com', 'www.linkedin.com', 'github.com', 'www.palackverseny.hu', 'palackverseny.hu', 'magyar-ertekmentes.hu', 'kiwireels.vercel.app', 'bfzh.hu', 'www.bfzh.hu', 'budafokidunaparty.hu', 'diak-munka.vercel.app', 'qr-iota-wine.vercel.app', 'www.npmjs.com', 'policies.google.com', 'vercel.com'),
  question_id: oneOf('first', 'existing', 'content', 'timing', 'contact', 'preview', 'edit', 'handover', 'annual', 'adspend', 'extra', 'maintenance'),
  topic_id: oneOf('start', 'work', 'fees'), card_index: integer(2),
  deck_id: oneOf('services', 'packages_web', 'packages_marketing', 'packages_care'),
