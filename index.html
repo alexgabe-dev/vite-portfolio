@@ -7,7 +7,8 @@
 window.dataLayer=window.dataLayer||[];
 window.gtag=function(){window.dataLayer.push(arguments);};
 try{if(!localStorage.getItem('vizitor.consent.v1'))document.documentElement.classList.add('consent-pending');}catch(e){document.documentElement.classList.add('consent-pending');}
-gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',personalization_storage:'denied',functionality_storage:'denied',security_storage:'granted'});
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',personalization_storage:'denied',functionality_storage:'denied',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',false);
 </script>
 <meta name="theme-color" content="#0c0e11" />
 <title>vizitor – weboldal készítés és online marketing</title>

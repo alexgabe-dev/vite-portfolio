@@ -1,4 +1,4 @@
-import { track } from '../analytics';
+import { provideGoogleUserData, track } from '../analytics';
 import { Icon } from './Icon';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 
@@ -147,6 +147,7 @@ export function ContactSection({ intent, standalone=false }: { intent?: ContactI
       }
       if(!result.discarded){
         if(typeof result.metaEventId==='string')getConsentManager()?.trackMetaLead(result.metaEventId);
+        await provideGoogleUserData(email);
         track('generate_lead',{...measurement,lead_source:'website_inquiry'});
       }
       setSubmittedEmail(email.trim());setStatus('success');setMessage('');setServices([]);setErrors({});

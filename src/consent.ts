@@ -11,7 +11,7 @@ type ConsentWindow = MetaPixelWindow & typeof globalThis & {
  gtag?: (...args: unknown[]) => void;
  clarity?: ((...args: unknown[]) => void) & { q?: IArguments[] };
 };
-export function consentRevision(config: ConsentConfig) { return '2026-12-18.1:' + (config.analyticsId || 'none') + ':' + (config.clarityId || 'none') + (config.metaPixelId ? ':meta:' + config.metaPixelId : ''); }
+export function consentRevision(config: ConsentConfig) { return '2026-12-18.2:' + (config.analyticsId || 'none') + ':' + (config.clarityId || 'none') + (config.metaPixelId ? ':meta:' + config.metaPixelId : ''); }
 export function parseConsent(raw: string | null, revision: string, now = Date.now()): ConsentChoice | null {
  try {
   const value = JSON.parse(raw || 'null');
@@ -90,6 +90,9 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
   script.src = 'https://www.clarity.ms/tag/' + clarityId; script.dataset.vizitorClarity = '';
   win.document.head.appendChild(script);
  }
+ // Consent Mode v2 advanced: the Google tag always loads (except internal browsers) with denied defaults.
+ // Without consent it sends only cookieless, identifier-free pings for page_view and generate_lead.
+ let grantedAnalytics = false;
  function apply() {
   const allowed = Boolean(hasAnalytics && active()?.analytics);
   googleAdsActive = allowed && active()?.googleAds === true;
@@ -98,17 +101,18 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
   pixel.apply(Boolean(active()?.meta));
   if (!active()?.meta) clearCookies(/^_fb[pc]$/);
   applyClarity();
-  if (analyticsId) (win as unknown as Record<string, unknown>)['ga-disable-' + analyticsId] = !allowed;
+  if (analyticsId) (win as unknown as Record<string, unknown>)['ga-disable-' + analyticsId] = internal || !hasAnalytics;
   win.gtag!('consent', 'update', consentSignals(allowed, googleAdsActive));
-  if (!allowed) { clearAnalyticsCookies(); return; }
+  if (!allowed) clearAnalyticsCookies();
+  if (internal || !hasAnalytics) return;
   // Keep the Google tag's default page context in sync when the ad measurement choice changes.
   const context = safePageContext(win.location.href, win.document.referrer, win.document.title, googleAdsActive);
   win.gtag!('set', { page_location: context.page_location, page_referrer: context.page_referrer });
+  grantedAnalytics ||= allowed;
+  // No repeated page_view after a later grant (no double counting): the next event carries the same
+  // page_location (campaign parameters) and page_referrer, so the session keeps its source.
   if (loaded) return;
   loaded = true;
-  // Redact ad identifiers whenever ad_storage is denied.
-  win.gtag!('set', 'ads_data_redaction', true);
-  win.gtag!('set', 'url_passthrough', false);
   win.dataLayer!.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   win.dataLayer!.push({ event: 'vizitor_analytics', vizitor_event: 'page_view', vizitor_params: context });
   const script = win.document.createElement('script');
@@ -118,7 +122,7 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
   win.document.head.appendChild(script);
  }
  function save(analytics: boolean, experience = false, meta = false, googleAds = false) {
-  const revoke = (loaded && !analytics) || (googleAdsActive && !googleAds) || (clarityLoaded && !experience) || (pixel.started() && !meta);
+  const revoke = (grantedAnalytics && !analytics) || (googleAdsActive && !googleAds) || (clarityLoaded && !experience) || (pixel.started() && !meta);
   choice = { analytics: hasAnalytics && analytics, experience: Boolean(clarityId && experience), meta: Boolean(metaPixelId && meta), googleAds: hasAnalytics && analytics && googleAds, savedAt: Date.now(), revision };
   let persisted = true;
   try { win.localStorage.setItem(CONSENT_KEY, JSON.stringify(choice)); } catch {
@@ -136,14 +140,14 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
   const hadGoogleAds = googleAdsActive;
   choice = read();
   apply(); announce();
-  if ((loaded && !choice?.analytics) || (hadGoogleAds && !googleAdsActive) || (clarityLoaded && !choice?.experience) || (pixel.started() && !choice?.meta)) win.location.reload();
+  if ((grantedAnalytics && !choice?.analytics) || (hadGoogleAds && !googleAdsActive) || (clarityLoaded && !choice?.experience) || (pixel.started() && !choice?.meta)) win.location.reload();
  };
  win.addEventListener('storage', sync);
  // Respect expiry in a long-open or restored tab too, not only at navigation.
  const refresh = () => {
   if (win.document.visibilityState === 'hidden') return;
   if (choice && !parseConsent(JSON.stringify(choice), revision)) {
-   choice = read(); apply(); announce(); if ((loaded && !choice?.analytics) || (clarityLoaded && !choice?.experience) || (pixel.started() && !choice?.meta)) win.location.reload();
+   choice = read(); apply(); announce(); if ((grantedAnalytics && !choice?.analytics) || (clarityLoaded && !choice?.experience) || (pixel.started() && !choice?.meta)) win.location.reload();
   }
  };
  win.document.addEventListener('visibilitychange', refresh);

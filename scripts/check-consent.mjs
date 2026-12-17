@@ -27,11 +27,14 @@ for (const raw of [null, '{', '{}', record(true, Date.now() - CONSENT_MAX_AGE), 
 assert.equal(parseConsent(record(false), revision).analytics, false);
 assert.equal(parseConsent(record(true), revision).analytics, true);
 const fresh = fake(); const manager = createConsentManager(fresh.win, config);
-assert.equal(fresh.scripts.length, 0); assert.equal(manager.getChoice(), null);
+// Consent Mode advanced: GTM loads before consent with every signal denied and only a cookieless page_view.
+assert.deepEqual(fresh.scripts.map(s => s.src), ['https://www.googletagmanager.com/gtm.js?id=GTM-KGN8CMBL']); assert.equal(manager.getChoice(), null);
+assert.equal(fresh.win['ga-disable-' + config.analyticsId], false);
+assert.equal(fresh.win.dataLayer.filter(args => args[0] === 'consent').at(-1)[2].analytics_storage, 'denied');
 for(const name of ['cookieyes-consent','_gcl_au','_fbp']) assert.ok(fresh.cookieWrites.some(value=>value.startsWith(name+'=')));
 assert.deepEqual([...fresh.win.dataLayer[0]].slice(0, 2), ['consent', 'default']);
 assert.deepEqual(fresh.win.dataLayer[0][2], consentSignals(false));
-manager.save(false); assert.equal(fresh.scripts.length, 0); assert.equal(JSON.parse(fresh.store.get(CONSENT_KEY)).analytics, false);
+manager.save(false); assert.equal(fresh.scripts.length, 1); assert.equal(JSON.parse(fresh.store.get(CONSENT_KEY)).analytics, false);
 manager.save(true); assert.equal(fresh.scripts.length, 1); assert.equal(fresh.scripts[0].src, 'https://www.googletagmanager.com/gtm.js?id=GTM-KGN8CMBL');
 assert.ok(!fresh.win.dataLayer.some(command => command[0] === 'config'));
 const layerEvents = fresh.win.dataLayer.filter(entry => entry.event);
@@ -42,12 +45,12 @@ manager.save(true); assert.equal(fresh.scripts.length, 1);
 for (const command of fresh.win.dataLayer.filter(args => args[0] === 'consent')) {
  for (const name of ['ad_storage', 'ad_user_data', 'ad_personalization']) assert.equal(command[2][name], 'denied');
 }
-manager.save(false); assert.equal(fresh.win.reloads, 1); assert.equal(fresh.win['ga-disable-' + config.analyticsId], true);
+manager.save(false); assert.equal(fresh.win.reloads, 1); assert.equal(fresh.win.dataLayer.filter(args => args[0] === 'consent').at(-1)[2].analytics_storage, 'denied');
 assert.ok(fresh.cookieWrites.some(value => value.startsWith('_ga='))); assert.ok(!fresh.cookieWrites.some(value => value.startsWith('session=')));
 const accepted = fake(record(true)); createConsentManager(accepted.win, config); assert.equal(accepted.scripts.length, 1);
-const rejected = fake(record(false)); createConsentManager(rejected.win, config); assert.equal(rejected.scripts.length, 0);
-const expired = fake(record(true, Date.now() - CONSENT_MAX_AGE)); assert.equal(createConsentManager(expired.win, config).getChoice(), null); assert.equal(expired.scripts.length, 0); assert.equal(expired.store.has(CONSENT_KEY), false);
-const deniedStorage = fake(null, true); const memory = createConsentManager(deniedStorage.win, config); assert.equal(memory.save(true), false); assert.equal(memory.getChoice().analytics, true); memory.save(false); assert.equal(deniedStorage.win['ga-disable-' + config.analyticsId], true);
+const rejected = fake(record(false)); createConsentManager(rejected.win, config); assert.equal(rejected.scripts.length, 1);
+const expired = fake(record(true, Date.now() - CONSENT_MAX_AGE)); assert.equal(createConsentManager(expired.win, config).getChoice(), null); assert.equal(expired.scripts.length, 1); assert.equal(expired.store.has(CONSENT_KEY), false);
+const deniedStorage = fake(null, true); const memory = createConsentManager(deniedStorage.win, config); assert.equal(memory.save(true), false); assert.equal(memory.getChoice().analytics, true); memory.save(false); assert.equal(deniedStorage.win.dataLayer.filter(args => args[0] === 'consent').at(-1)[2].analytics_storage, 'denied');
 const crossTab = fake(record(true)); createConsentManager(crossTab.win, config); crossTab.store.set(CONSENT_KEY, record(false)); crossTab.listeners.get('storage')({ key: CONSENT_KEY }); assert.equal(crossTab.win.reloads, 1);
 const unavailable = fake(); const noTags = createConsentManager(unavailable.win, {}); noTags.save(true); assert.equal(unavailable.scripts.length, 0); assert.equal(noTags.getChoice().analytics, false);
 const campaignLanding = 'https://vizitor.hu/weboldalkeszites/?gclid=Fixture-123&utm_medium=cpc';
@@ -63,11 +66,12 @@ const ads = fake(); ads.win.location.href = campaignLanding;
 const adsManager = createConsentManager(ads.win, config);
 adsManager.save(false, false, false, true);
 assert.equal(adsManager.getChoice().googleAds, false);
-assert.equal(ads.scripts.length, 0);
+assert.equal(ads.scripts.length, 1);
 ads.cookieWrites.length = 0;
 adsManager.save(true, false, false, true);
 assert.deepEqual(googleUpdate(ads), { ...consentSignals(true), ad_storage: 'granted', ad_user_data: 'granted' });
-assert.equal(new URL(landingEvent(ads).vizitor_params.page_location).searchParams.get('gclid'), 'Fixture-123');
+assert.equal(new URL(landingEvent(ads).vizitor_params.page_location).searchParams.get('gclid'), null);
+assert.equal(new URL(ads.win.dataLayer.filter(args => args[0] === 'set' && args[1]?.page_location).at(-1)[1].page_location).searchParams.get('gclid'), 'Fixture-123');
 assert.equal(adCookies(ads.cookieWrites), false);
 assert.equal(ads.scripts.length, 1);
 const followingPage = fake(ads.store.get(CONSENT_KEY));
@@ -102,13 +106,14 @@ async function checkPages(directory) {
  }
 }
 await checkPages('dist');
+const own = test => test.scripts.filter(script => !String(script.src).includes('googletagmanager.com'));
 const withClarity = { ...config, clarityId: 'zi62e7q2g4' };
 const clarityOnly = fake(); const clarityManager = createConsentManager(clarityOnly.win, withClarity);
-assert.equal(clarityOnly.scripts.length, 0);
+assert.equal(own(clarityOnly).length, 0);
 clarityManager.save(false, true);
-assert.deepEqual(clarityOnly.scripts.map(s => s.src), ['https://www.clarity.ms/tag/zi62e7q2g4']);
+assert.deepEqual(own(clarityOnly).map(s => s.src), ['https://www.clarity.ms/tag/zi62e7q2g4']);
 assert.deepEqual([...clarityOnly.win.clarity.q[0]], ['consentv2', { analytics_Storage: 'granted', ad_Storage: 'denied' }]);
-clarityManager.save(false, true); assert.equal(clarityOnly.scripts.length, 1);
+clarityManager.save(false, true); assert.equal(own(clarityOnly).length, 1);
 clarityManager.save(false, false); assert.equal(clarityOnly.win.reloads, 1);
 assert.deepEqual([...clarityOnly.win.clarity.q.at(-1)], ['stop']);
 const both = fake(); const bothManager = createConsentManager(both.win, withClarity);
@@ -116,23 +121,23 @@ bothManager.save(true, true); assert.equal(both.scripts.length, 2); bothManager.
 const noReplay = fake();
 noReplay.win.document.querySelector = selector => selector === '[data-vizitor-no-replay]' ? {} : null;
 createConsentManager(noReplay.win, withClarity).save(true, true);
-assert.deepEqual(noReplay.scripts.map(script => script.src), ['https://www.googletagmanager.com/gtm.js?id=GTM-KGN8CMBL']);
+assert.deepEqual(own(noReplay), []);
 const privateUrl = fake(); privateUrl.win.location.href = 'https://vizitor.hu/kapcsolat/?email=visitor@example.com';
-createConsentManager(privateUrl.win, withClarity).save(false, true); assert.equal(privateUrl.scripts.length, 0);
+createConsentManager(privateUrl.win, withClarity).save(false, true); assert.equal(own(privateUrl).length, 0);
 assert.equal(parseConsent(record(true), consentRevision(withClarity)), null);
 const metaConfig = { ...withClarity, metaPixelId: '123456789012345' };
 const meta = fake(record(true, Date.now(), consentRevision(withClarity)));
 const metaManager = createConsentManager(meta.win, metaConfig);
 assert.equal(metaManager.getChoice(), null);
-assert.equal(meta.scripts.length, 0);
+assert.equal(own(meta).length, 0);
 metaManager.save(false, false, true);
-assert.deepEqual(meta.scripts.map(script => script.src), ['https://connect.facebook.net/en_US/fbevents.js']);
+assert.deepEqual(own(meta).map(script => script.src), ['https://connect.facebook.net/en_US/fbevents.js']);
 assert.ok(metaManager.metaLeadAllowed());
 assert.equal(meta.win.fbq.disablePushState, true);
 const pageView = [...meta.win.fbq.queue.find(args => args[2] === 'PageView')];
 assert.match(pageView[4].eventID, /^vzp_[a-f0-9]{32}$/);
 assert.equal(meta.win.relayed.length, 0);
-meta.scripts[0].onload();
+own(meta)[0].onload();
 assert.deepEqual(meta.win.relayed, [{ url: '/api/meta-event/', body: { event_name: 'PageView', event_id: pageView[4].eventID, url: 'https://vizitor.hu/kapcsolat/' } }]);
 metaManager.trackMetaContact('copy_email');
 const contactEvent = [...meta.win.fbq.queue.at(-1)];
@@ -158,10 +163,10 @@ assert.equal(backOn.store.has('vizitor.internal'), false); assert.ok(backOn.scri
 const privateMeta = fake();
 privateMeta.win.location.href = 'https://vizitor.hu/kapcsolat/?email=visitor@example.com';
 createConsentManager(privateMeta.win, metaConfig).save(false, false, true);
-assert.equal(privateMeta.scripts.length, 0);
+assert.equal(own(privateMeta).length, 0);
 
 assert.ok(html.indexOf("gtag('consent','default'") < html.indexOf('type="module"'));
 assert.ok(!/<script[^>]+src=["'][^"']*(googletagmanager|google-analytics|cookieyes|clarity\.ms)/i.test(html));
 assert.ok(html.includes('Sütibeállítások'));
 assert.ok(!/GTM-KGN8CMBL|cdn-cookieyes/.test(html));
-console.log('Consent checks passed: denied defaults, all v2 signals, no pre-consent tags, valid/expired/changed records, equal persistence, single loader, withdrawal + cookie cleanup, cross-tab withdrawal, blocked storage, absent IDs and HTML ordering.');
+console.log('Consent checks passed: advanced Consent Mode (denied defaults, cookieless page_view only), all v2 signals, valid/expired/changed records, equal persistence, single loader, withdrawal + cookie cleanup, cross-tab withdrawal, blocked storage, absent IDs and HTML ordering.');
