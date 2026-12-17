@@ -97,7 +97,7 @@ export async function handleContact(request,{env=process.env,fetchImpl=fetch,now
       return json(response.status===429?429:502);
     }
     const metaEventId = input.metaConsent === true
-      ? await sendMetaLead(request, { env, fetchImpl, now, mailIds: result.data.map(item => item.id) })
+      ? await sendMetaLead(request, { env, fetchImpl, now, mailIds: result.data.map(item => item.id), email: lead.email })
       : undefined;
     return json(200, metaEventId ? { metaEventId } : {});
   }catch{

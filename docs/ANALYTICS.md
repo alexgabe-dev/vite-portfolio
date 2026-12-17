@@ -5,7 +5,12 @@
 - GA4: `G-6XTDE9Y48B`. A saját sütibanner analitikai engedélye után indul a `GTM-KGN8CMBL` webkonténer. Consent Mode v2 basic. A Google Ads-méréshez a látogatottságmérés és a külön Google Ads-engedély is kell. A Google Signals és a hirdetési személyre szabás kikapcsolva marad.
 - Microsoft Clarity: `zi62e7q2g4`, egyetlen betöltő. Külön „Hőtérkép és visszajátszás” engedély, `consentv2` API: `analytics_Storage: granted`, `ad_Storage: denied`. Elutasítva nincs mérőkód, cookieless felvétel sem.
 - GTM: `GTM-KGN8CMBL`, 8-as verzió. A Google-címke és a GA4-eseménycímkék `analytics_storage` engedélyt igényelnek. A régi CookieYes és Conversion Linker címke kikerült az éles verzióból.
-- Meta Pixel és Conversions API: a `META_PIXEL_ID` kapcsolja be a külön hozzájárulást és a Pixelt. A Vercel Production környezetében szerveroldalon a `META_CAPI_ACCESS_TOKEN` is szükséges. A sikeres beküldés után a Pixel és az API közös `event_id`-t használ. Az űrlap tartalma és az e-mail-cím nem kerül a Metához. Az Eseménykezelőben az automatikus eseményfelismerést és az Advanced Matchinget adatforrásonként ellenőrizni kell.
+- Meta Pixel és Conversions API: a `META_PIXEL_ID` kapcsolja be a külön hozzájárulást és a Pixelt. A Vercel Production környezetében szerveroldalon a `META_CAPI_ACCESS_TOKEN` is szükséges. Minden Meta-esemény kétszer megy ki, közös `event_id`-vel, a Meta deduplikálja:
+  - `PageView` (`vzp_…`): Pixel + `POST /api/meta-event/`, az `fbevents.js` betöltése után (hogy legyen `_fbp`). A Pixel automatikus history-mérése (`disablePushState`) ki van kapcsolva.
+  - `Contact` (`vzc_…`): `mailto:`/`tel:` kattintás (saját delegált figyelő, analitikai engedély nélkül is) és e-mail-cím másolása; `contact_method`: `email` / `phone` / `copy_email`.
+  - `Lead` (`vz_…`): az `/api/contact/` küldi sikeres Resend-elfogadás után, a böngésző a visszakapott azonosítóval. `user_data`: IP, user agent, `_fbp`, `_fbc`, SHA-256 `em` és `external_id` (kisbetűs e-mail-cím hash-e). Név és üzenet nem kerül a Metához.
+  - A szerver csak éles Vercelen, `vizitor.hu` originről, ellenőrzött eseményazonosítóval és oldal-URL-lel (query nélkül) továbbít; IP-nként 150 kérés / 15 perc.
+  - Hozzájárulási verzió: `2026-12-18.1` (a bővített Meta-adatkör miatt mindenkitől újra kérjük).
 
 ## Események
 

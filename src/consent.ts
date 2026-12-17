@@ -1,5 +1,5 @@
 import { safePageContext, canRecordPage } from './analytics-schema';
-import { createMetaPixel, type MetaPixelWindow } from './meta-pixel';
+import { createMetaPixel, type MetaContactMethod, type MetaPixelWindow } from './meta-pixel';
 export const CONSENT_KEY = 'vizitor.consent.v1';
 export const CONSENT_MAX_AGE = 180 * 24 * 60 * 60 * 1000;
 export type ConsentChoice = { analytics: boolean; experience: boolean; meta: boolean; googleAds: boolean; savedAt: number; revision: string };
@@ -9,7 +9,7 @@ type ConsentWindow = MetaPixelWindow & typeof globalThis & {
  gtag?: (...args: unknown[]) => void;
  clarity?: ((...args: unknown[]) => void) & { q?: IArguments[] };
 };
-export function consentRevision(config: ConsentConfig) { return '2026-12-02.1:' + (config.analyticsId || 'none') + ':' + (config.clarityId || 'none') + (config.metaPixelId ? ':meta:' + config.metaPixelId : ''); }
+export function consentRevision(config: ConsentConfig) { return '2026-12-18.1:' + (config.analyticsId || 'none') + ':' + (config.clarityId || 'none') + (config.metaPixelId ? ':meta:' + config.metaPixelId : ''); }
 export function parseConsent(raw: string | null, revision: string, now = Date.now()): ConsentChoice | null {
  try {
   const value = JSON.parse(raw || 'null');
@@ -147,6 +147,9 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
   metaLeadAllowed: () => Boolean(choice?.meta && parseConsent(JSON.stringify(choice), revision)?.meta && pixel.eligible()),
   trackMetaLead: (eventId: string) => {
    if (choice?.meta && parseConsent(JSON.stringify(choice), revision)?.meta) pixel.lead(eventId);
+  },
+  trackMetaContact: (method: MetaContactMethod) => {
+   if (choice?.meta && parseConsent(JSON.stringify(choice), revision)?.meta) pixel.contact(method);
   },
   save,
   openSettings: () => win.dispatchEvent(new win.Event('vizitor:consent-open')),

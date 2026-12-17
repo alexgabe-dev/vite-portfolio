@@ -14,9 +14,10 @@ function fake(raw = null, storageFails = false) {
  const win = {
   Event, dataLayer: [],
   localStorage: { getItem: k => { if (storageFails) throw Error('blocked'); return store.get(k) || null; }, setItem: (k, v) => { if (storageFails) throw Error('blocked'); store.set(k, v); }, removeItem: k => store.delete(k) },
-  location: { href: 'https://vizitor.hu/kapcsolat/', hostname: 'vizitor.hu', pathname: '/kapcsolat/', reload: () => { win.reloads++; } },
+  location: { href: 'https://vizitor.hu/kapcsolat/', origin: 'https://vizitor.hu', hostname: 'vizitor.hu', pathname: '/kapcsolat/', reload: () => { win.reloads++; } },
   document: { title: 'Vizitor', referrer: '', visibilityState: 'visible', head: { appendChild: s => scripts.push(s) }, createElement: () => ({ dataset: {} }), querySelector: () => null, addEventListener() {}, removeEventListener() {} },
-  reloads: 0, setInterval: () => 1, clearInterval() {},
+  reloads: 0, setInterval: () => 1, clearInterval() {}, setTimeout: fn => fn(), crypto: globalThis.crypto,
+  relayed: [], fetch: (url, options) => { win.relayed.push({ url, body: JSON.parse(options.body) }); return Promise.resolve(new Response(null, { status: 204 })); },
   addEventListener: (name, fn) => listeners.set(name, fn), removeEventListener: name => listeners.delete(name), dispatchEvent: event => { listeners.get(event.type)?.(event); return true; },
  };
  Object.defineProperty(win.document, 'cookie', { get: () => '_ga=old; _ga_6XTDE9Y48B=old; cookieyes-consent=old; _gcl_au=old; _fbp=old; session=keep', set: v => cookieWrites.push(v) });
@@ -127,12 +128,25 @@ assert.equal(meta.scripts.length, 0);
 metaManager.save(false, false, true);
 assert.deepEqual(meta.scripts.map(script => script.src), ['https://connect.facebook.net/en_US/fbevents.js']);
 assert.ok(metaManager.metaLeadAllowed());
+assert.equal(meta.win.fbq.disablePushState, true);
+const pageView = [...meta.win.fbq.queue.find(args => args[2] === 'PageView')];
+assert.match(pageView[4].eventID, /^vzp_[a-f0-9]{32}$/);
+assert.equal(meta.win.relayed.length, 0);
+meta.scripts[0].onload();
+assert.deepEqual(meta.win.relayed, [{ url: '/api/meta-event/', body: { event_name: 'PageView', event_id: pageView[4].eventID, url: 'https://vizitor.hu/kapcsolat/' } }]);
+metaManager.trackMetaContact('copy_email');
+const contactEvent = [...meta.win.fbq.queue.at(-1)];
+assert.deepEqual(contactEvent.slice(0, 4), ['trackSingle', metaConfig.metaPixelId, 'Contact', { contact_method: 'copy_email' }]);
+assert.deepEqual(meta.win.relayed.at(-1).body, { event_name: 'Contact', event_id: contactEvent[4].eventID, method: 'copy_email', url: 'https://vizitor.hu/kapcsolat/' });
 metaManager.trackMetaLead('vz_' + 'a'.repeat(32));
-assert.deepEqual([...meta.win.fbq.queue.at(-1)], ['trackSingle', metaConfig.metaPixelId, 'Lead', {}, { eventID: 'vz_' + 'a'.repeat(32) }]);
+assert.deepEqual([...meta.win.fbq.queue.at(-1)], ['trackSingle', metaConfig.metaPixelId, 'Lead', { lead_source: 'website_inquiry' }, { eventID: 'vz_' + 'a'.repeat(32) }]);
 metaManager.save(false, false, false);
 assert.equal(meta.win.reloads, 1);
 assert.deepEqual([...meta.win.fbq.queue.at(-1)], ['consent', 'revoke']);
 assert.equal(metaManager.metaLeadAllowed(), false);
+const relayedBefore = meta.win.relayed.length;
+metaManager.trackMetaContact('email');
+assert.equal(meta.win.relayed.length, relayedBefore);
 const privateMeta = fake();
 privateMeta.win.location.href = 'https://vizitor.hu/kapcsolat/?email=visitor@example.com';
 createConsentManager(privateMeta.win, metaConfig).save(false, false, true);

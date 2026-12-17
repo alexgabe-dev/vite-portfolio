@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import { handleContact, validateLead } from '../server/contact.js';
 import { leadEmail, receiptEmail } from '../server/email-templates.js';
@@ -78,8 +79,38 @@ assert.equal(metaCall.url,'https://graph.facebook.com/v25.0/123456789012345/even
 assert.equal(metaCall.authorization,'Bearer offline-meta-key');
 assert.deepEqual(metaCall.params,{data:[{
   event_name:'Lead',event_time:1764800000,event_id:metaEventId,event_source_url:'https://vizitor.hu/kapcsolat/',
-  action_source:'website',user_data:{client_user_agent:'Vizitor test browser',client_ip_address:'192.0.2.1',fbp:'fb.1.1764800000000.123456789'},
+  action_source:'website',custom_data:{lead_source:'website_inquiry'},user_data:{client_user_agent:'Vizitor test browser',client_ip_address:'192.0.2.1',fbp:'fb.1.1764800000000.123456789',
+  em:[createHash('sha256').update(lead.email.trim().toLowerCase()).digest('hex')],
+  external_id:[createHash('sha256').update('vizitor:'+lead.email.trim().toLowerCase()).digest('hex')]},
 }]});
+assert.ok(!JSON.stringify(metaCall.params).includes(lead.email));
+assert.ok(!JSON.stringify(metaCall.params).includes(lead.message));
+{
+  const {handleMetaEvent}=await import('../server/meta-event.js');
+  const calls=[];const fetchImpl=async(url,options)=>{calls.push(JSON.parse(options.body).data[0]);return Response.json({events_received:1});};
+  const id=prefix=>prefix+'_'+'b'.repeat(32);
+  const event=(body,headers={})=>new Request('https://vizitor.hu/api/meta-event/',{method:'POST',body:JSON.stringify(body),headers:{
+    origin:'https://vizitor.hu','content-type':'application/json','user-agent':'Vizitor test browser','x-vercel-forwarded-for':'192.0.2.1',
+    cookie:'_fbp=fb.1.1764800000000.123456789',...headers}});
+  const opts={env:metaEnv,fetchImpl,now:1764800000000,rateLimit:()=>true};
+  assert.equal((await handleMetaEvent(event({event_name:'PageView',event_id:id('vzp'),url:'https://vizitor.hu/arak/?email=private@example.com#x'}),opts)).status,204);
+  assert.deepEqual(calls.at(-1),{action_source:'website',event_name:'PageView',event_time:1764800000,event_id:id('vzp'),event_source_url:'https://vizitor.hu/arak/',
+    user_data:{client_user_agent:'Vizitor test browser',client_ip_address:'192.0.2.1',fbp:'fb.1.1764800000000.123456789'}});
+  assert.equal((await handleMetaEvent(event({event_name:'Contact',event_id:id('vzc'),url:'https://vizitor.hu/',method:'phone'}),opts)).status,204);
+  assert.deepEqual(calls.at(-1).custom_data,{contact_method:'phone'});
+  const before=calls.length;
+  for(const body of [
+    {event_name:'Lead',event_id:id('vz'),url:'https://vizitor.hu/'},
+    {event_name:'PageView',event_id:id('vzc'),url:'https://vizitor.hu/'},
+    {event_name:'PageView',event_id:id('vzp'),url:'https://evil.example/'},
+    {event_name:'Contact',event_id:id('vzc'),url:'https://vizitor.hu/',method:'private@example.com'},
+  ]) assert.equal((await handleMetaEvent(event(body),opts)).status,400);
+  assert.equal((await handleMetaEvent(event({event_name:'PageView',event_id:id('vzp'),url:'https://vizitor.hu/'},{origin:'https://evil.example'}),opts)).status,204);
+  assert.equal((await handleMetaEvent(event({event_name:'PageView',event_id:id('vzp'),url:'https://vizitor.hu/'}),{...opts,env:{...metaEnv,VERCEL_ENV:'preview'}})).status,204);
+  assert.equal((await handleMetaEvent(event({event_name:'PageView',event_id:id('vzp'),url:'https://vizitor.hu/'}),{...opts,rateLimit:()=>false})).status,429);
+  assert.equal((await handleMetaEvent(new Request('https://vizitor.hu/api/meta-event/'),opts)).status,405);
+  assert.equal(calls.length,before);
+}
 assert.deepEqual(await (await send(metaRequest({_gotcha:'spam'}),metaOptions)).json(),{ok:true,discarded:true});
 assert.deepEqual(await (await send(metaRequest(),{...metaOptions,env:{...metaEnv,VERCEL_ENV:'preview',RESEND_ENABLE_PREVIEW:'true'}})).json(),{ok:true});
 assert.equal(metaCalls.length,2);
