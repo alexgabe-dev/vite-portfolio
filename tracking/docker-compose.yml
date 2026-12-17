@@ -1,0 +1,26 @@
+# Server-side Google Tag Manager (tracking.vizitor.hu) on the VPS. Usage: docs/SGTM.md
+# Official image: https://developers.google.com/tag-platform/tag-manager/server-side/manual-setup-guide
+name: ${COMPOSE_PROJECT_NAME:-vizitor-sgtm}
+services:
+  tagging:
+    image: gcr.io/cloud-tagging-10302018/gtm-cloud-image:stable
+    restart: unless-stopped
+    environment:
+      CONTAINER_CONFIG: ${CONTAINER_CONFIG:?set CONTAINER_CONFIG in .env}
+      PREVIEW_SERVER_URL: ${PREVIEW_SERVER_URL:-https://tracking-preview.vizitor.hu}
+    # Bound to localhost only; nginx terminates HTTPS and passes the visitor IP in X-Forwarded-For.
+    ports:
+      - "127.0.0.1:${TAGGING_PORT:-3020}:8080"
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+    mem_limit: 512m
+
+  preview:
+    image: gcr.io/cloud-tagging-10302018/gtm-cloud-image:stable
+    restart: unless-stopped
+    environment:
+      CONTAINER_CONFIG: ${CONTAINER_CONFIG:?set CONTAINER_CONFIG in .env}
+      RUN_AS_PREVIEW_SERVER: "true"
+    ports:
+      - "127.0.0.1:${PREVIEW_PORT:-3021}:8080"
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+    mem_limit: 384m
