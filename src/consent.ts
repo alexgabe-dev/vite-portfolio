@@ -1,6 +1,8 @@
 import { safePageContext, canRecordPage } from './analytics-schema';
 import { createMetaPixel, type MetaContactMethod, type MetaPixelWindow } from './meta-pixel';
 export const CONSENT_KEY = 'vizitor.consent.v1';
+// Owner/test browsers: /?belso=1 turns every measurement off in this browser, /?belso=0 turns it back on.
+export const INTERNAL_KEY = 'vizitor.internal';
 export const CONSENT_MAX_AGE = 180 * 24 * 60 * 60 * 1000;
 export type ConsentChoice = { analytics: boolean; experience: boolean; meta: boolean; googleAds: boolean; savedAt: number; revision: string };
 export type ConsentConfig = { analyticsId?: string; gtmId?: string; clarityId?: string; metaPixelId?: string };
@@ -40,7 +42,16 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
    return parsed;
   } catch { return null; }
  };
+ let internal = false;
+ try {
+  const flag = new URLSearchParams(win.location.search ?? '').get('belso');
+  if (flag === '1') win.localStorage.setItem(INTERNAL_KEY, '1');
+  if (flag === '0') win.localStorage.removeItem(INTERNAL_KEY);
+  internal = win.localStorage.getItem(INTERNAL_KEY) === '1';
+ } catch { /* Storage blocked: measure normally. */ }
  let choice = read();
+ // Effective permissions: an internal browser behaves as if everything was declined.
+ const active = () => internal ? null : choice;
  let loaded = false;
  let clarityLoaded = false;
  let googleAdsActive = false;
@@ -66,7 +77,7 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
   try { win.sessionStorage.removeItem('CLID'); win.sessionStorage.removeItem('_cltk'); } catch { /* Optional storage may be blocked. */ }
  };
  function applyClarity() {
-  const allowed = Boolean(clarityId && choice?.experience && !win.document.querySelector('[data-vizitor-no-replay]') && canRecordPage(win.location.href, win.document.referrer));
+  const allowed = Boolean(clarityId && active()?.experience && !win.document.querySelector('[data-vizitor-no-replay]') && canRecordPage(win.location.href, win.document.referrer));
   if (!allowed) {
    if (clarityLoaded) win.clarity?.('stop');
    clearClarityCookies(); return;
@@ -80,12 +91,12 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
   win.document.head.appendChild(script);
  }
  function apply() {
-  const allowed = Boolean(hasAnalytics && choice?.analytics);
-  googleAdsActive = allowed && choice?.googleAds === true;
+  const allowed = Boolean(hasAnalytics && active()?.analytics);
+  googleAdsActive = allowed && active()?.googleAds === true;
   clearCookies(/^cookieyes-consent$/);
   if (!googleAdsActive) clearCookies(/^_gcl_[a-z0-9_]+$/);
-  pixel.apply(Boolean(choice?.meta));
-  if (!choice?.meta) clearCookies(/^_fb[pc]$/);
+  pixel.apply(Boolean(active()?.meta));
+  if (!active()?.meta) clearCookies(/^_fb[pc]$/);
   applyClarity();
   if (analyticsId) (win as unknown as Record<string, unknown>)['ga-disable-' + analyticsId] = !allowed;
   win.gtag!('consent', 'update', consentSignals(allowed, googleAdsActive));
@@ -144,12 +155,13 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
   hasAnalytics,
   hasExperience: Boolean(clarityId),
   hasMeta: Boolean(metaPixelId),
-  metaLeadAllowed: () => Boolean(choice?.meta && parseConsent(JSON.stringify(choice), revision)?.meta && pixel.eligible()),
+  internal,
+  metaLeadAllowed: () => Boolean(!internal && choice?.meta && parseConsent(JSON.stringify(choice), revision)?.meta && pixel.eligible()),
   trackMetaLead: (eventId: string) => {
-   if (choice?.meta && parseConsent(JSON.stringify(choice), revision)?.meta) pixel.lead(eventId);
+   if (!internal && choice?.meta && parseConsent(JSON.stringify(choice), revision)?.meta) pixel.lead(eventId);
   },
   trackMetaContact: (method: MetaContactMethod) => {
-   if (choice?.meta && parseConsent(JSON.stringify(choice), revision)?.meta) pixel.contact(method);
+   if (!internal && choice?.meta && parseConsent(JSON.stringify(choice), revision)?.meta) pixel.contact(method);
   },
   save,
   openSettings: () => win.dispatchEvent(new win.Event('vizitor:consent-open')),

@@ -6,10 +6,11 @@ export function analyticsAllowed() {
  if (typeof window === 'undefined') return false;
  const manager = getConsentManager();
  const choice = manager?.getChoice();
- return Boolean(manager?.hasAnalytics && choice?.analytics && parseConsent(JSON.stringify(choice), consentRevision(consentConfig)));
+ return Boolean(!manager?.internal && manager?.hasAnalytics && choice?.analytics && parseConsent(JSON.stringify(choice), consentRevision(consentConfig)));
 }
 export function track(name: AnalyticsEvent, params: EventParams = {}) {
  const manager = typeof window !== 'undefined' ? getConsentManager() : undefined;
+ if (manager?.internal) return false;
  const choice = parseConsent(JSON.stringify(manager?.getChoice() ?? null), consentRevision(consentConfig));
  // mailto:/tel: links are measured by the Pixel's own listener; this covers the copy button.
  if (name === 'contact_click' && params.method === 'copy_email') manager?.trackMetaContact('copy_email');

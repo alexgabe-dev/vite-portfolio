@@ -12,6 +12,14 @@
   - A szerver csak éles Vercelen, `vizitor.hu` originről, ellenőrzött eseményazonosítóval és oldal-URL-lel (query nélkül) továbbít; IP-nként 150 kérés / 15 perc.
   - Hozzájárulási verzió: `2026-12-18.1` (a bővített Meta-adatkör miatt mindenkitől újra kérjük).
 
+## Saját forgalom kizárása
+
+A `https://vizitor.hu/?belso=1` megnyitása után az adott böngésző (`localStorage: vizitor.internal`) nem tölt be GA4-et, Clarityt és Meta Pixelt, a Lead sem kap Meta-eseményt; a `?belso=0` visszakapcsolja. Teszteléshez (Meta Test Events, GA4 DebugView) előbb `?belso=0`. A GA4 IP-alapú „Internal Traffic” szűrő változó otthoni IP mellett nem megbízható.
+
+## GA4 bővített mérés
+
+Bekapcsolva: oldalbetöltés, videó, fájlletöltés. Kikapcsolva: history-alapú page_view (a webhely saját, tisztított `page_view`-t küld), Scrolls (`scroll_depth` helyett), Outbound clicks (`external_link` helyett), Site search (nincs keresés, nyers query-paraméterek miatt), Form interactions.
+
 ## Események
 
 | Esemény | Mit jelent |
@@ -57,7 +65,7 @@ A repo nem rendelkezik GA4 admin-hozzáféréssel. Az alábbiak külön, a mér�
 1. `generate_lead` megjelölése key eventként; az automatikus `form_submit` ne számítson sikeres ajánlatkérésnek.
 2. Egyéni eseményszintű dimenziók: `section_id`, `location`, `service_id`, `package_id`, `package_category`, `billing_period`, `method`, `form_id`, `field_id`, `error_type`, `question_id`, `topic_id`, `deck_id`, `metric_name`, `metric_rating`.
 3. Numerikus metrikák: `listed_price`, `metric_value`, `metric_delta`, `seconds`, `percent`. A Web Vitals eloszlásokhoz BigQuery-export / külön riport kell; ezek nem lesznek automatikusan GA4 alapriportok.
-4. Enhanced Measurement automatikus formmérésének kikapcsolása javasolt, ha ugyanazt a tölcsért nézed; a saját `inquiry_*` események és `generate_lead` a megbízható üzleti események. A fiókban aktív automatikus Google-eseményekre nincs adminvezérlésünk a repóból.
+4. Enhanced Measurement: lásd fent, 2026-12-18-án beállítva.
 5. Adatmegőrzés, belső forgalom szűrése, adatredakció és Google Ads-linkelés ellenőrzése. A szerveroldali megőrzési beállítást a tájékoztatóban pontosítani kell.
 
 Clarityben: Consent Mode bekapcsolva (EEA esetén alapértelmezett), hirdetési adattovábbítás kikapcsolva, maszkolás ellenőrizve. Dashboard-hozzáférés nélkül a felvételek portálbeli megjelenését nem tudjuk igazolni.

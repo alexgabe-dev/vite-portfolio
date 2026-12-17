@@ -339,6 +339,7 @@ export function Privacy() {
  <p>A böngészőben tárolt információk közül az alapvető működéshez szükségeseket hozzájárulás nélkül használjuk. A látogatottságmérés és a használat visszajátszása kizárólag az előzetes, önkéntes, célonként külön megadható hozzájárulásoddal indul el (GDPR 6. cikk (1) a) pont). Az elutasítás nem korlátozza az oldal használatát. A görgetés vagy a további böngészés nem jelent hozzájárulást.</p>
  <h3>5.1. Alapvető működés</h3>
  <ul><li><strong>vizitor.consent.v1</strong> – a saját domain helyi tárhelyén (localStorage) tárolt döntés, időpont és tájékoztatóverzió. Legfeljebb 180 napig érvényes, elfogadás és elutasítás esetén egyaránt. Nem tartalmaz nevet vagy e-mail-címet; nem küldjük analitikai szolgáltatónak.</li>
+ <li><strong>vizitor.internal</strong> – csak a webhely üzemeltetőjének saját, tesztelésre használt böngészőjében jön létre, a <code>?belso=1</code> címmel. Kikapcsolja a mérést abban a böngészőben; látogatóknál nem jön létre.</li>
  <li><strong>vizitor.inquiry-selection</strong> – a kiválasztott szolgáltatás vagy csomag továbbvitele az ajánlatkérő oldalra. Saját munkamenet-tárhely (sessionStorage), egyszeri felhasználás után töröljük; 15 perc után nem használjuk fel.</li>
  <li><strong>vizitor.package-category</strong> – a kiválasztott csomagkategória továbbvitele az ároldalra. Saját munkamenet-tárhely, egyszeri felhasználás után töröljük. A munkamenet-tárhely a munkamenet végén törlődik.</li></ul>
  <h3>5.2. Google Analytics 4 – csak engedéllyel</h3>
