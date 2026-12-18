@@ -25,7 +25,7 @@ export const LeadOutcomes: CollectionConfig = {
     group: 'Értékesítés',
     useAsTitle: 'email',
     defaultColumns: ['email', 'stage', 'value', 'convertedAt', 'metaStatus'],
-    description: 'Ha egy ajánlatkérőből valódi érdeklődő vagy ügyfél lett, vedd fel itt, legkésőbb 7 napon belül. A Meta mentéskor automatikusan megkapja (csak Meta-hozzájárulással). Google Ads-feltöltés: /api/lead-outcomes/google-ads.csv (Google Ads → Célok → Feltöltések).',
+    description: 'Ha egy ajánlatkérőből valódi érdeklődő vagy ügyfél lett, vedd fel itt, legkésőbb 7 napon belül. A Meta mentéskor automatikusan megkapja (csak Meta-hozzájárulással). Google Ads-feltöltés: /api/lead-export/google-ads.csv (Google Ads → Célok → Feltöltések).',
   },
   access: { read: authenticated, create: authenticated, update: authenticated, delete: authenticated },
   fields: [

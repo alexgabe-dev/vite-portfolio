@@ -32,9 +32,9 @@ export const health: Endpoint = {
   },
 }
 
-/** GET /api/lead-outcomes/google-ads.csv — logged-in users only; rows with Google Ads consent. */
+/** GET /api/lead-export/google-ads.csv — logged-in users only; rows with Google Ads consent. */
 export const googleAdsLeadExport: Endpoint = {
-  path: '/lead-outcomes/google-ads.csv',
+  path: '/lead-export/google-ads.csv',
   method: 'get',
   handler: async req => {
     if (!req.user) return Response.json({ error: 'Unauthorized' }, { status: 401 })

@@ -379,7 +379,7 @@ export interface Deploy {
   createdAt: string;
 }
 /**
- * Ha egy ajánlatkérőből valódi érdeklődő vagy ügyfél lett, vedd fel itt, legkésőbb 7 napon belül. A Meta mentéskor automatikusan megkapja (csak Meta-hozzájárulással). Google Ads-feltöltés: /api/lead-outcomes/google-ads.csv (Google Ads → Célok → Feltöltések).
+ * Ha egy ajánlatkérőből valódi érdeklődő vagy ügyfél lett, vedd fel itt, legkésőbb 7 napon belül. A Meta mentéskor automatikusan megkapja (csak Meta-hozzájárulással). Google Ads-feltöltés: /api/lead-export/google-ads.csv (Google Ads → Célok → Feltöltések).
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "lead-outcomes".

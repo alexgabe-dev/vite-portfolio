@@ -241,4 +241,4 @@ Admin → Értékesítés → Ügyfelek. Ha egy ajánlatkérőből valódi érde
 - **Állapot:** „Minőségi lead” vagy „Megnyert ügyfél”; megnyertnél add meg a nettó értéket is.
 - **Hozzájárulás:** a beérkező ajánlatkérő e-mail „Hirdetésmérési hozzájárulás” sora alapján pipáld be a Metát és/vagy a Google Adst.
 
-Mentéskor a Meta automatikusan megkapja (állapot az oldalsávban: „Elküldve a Metának”). A Google Ads-hez havonta egyszer töltsd le a `https://cms.vizitor.hu/api/lead-outcomes/google-ads.csv` fájlt (bejelentkezve), és töltsd fel: Google Ads → Célok → Feltöltések. Részletek: [ANALYTICS.md](ANALYTICS.md).
+Mentéskor a Meta automatikusan megkapja (állapot az oldalsávban: „Elküldve a Metának”). A Google Ads-hez havonta egyszer töltsd le a `https://cms.vizitor.hu/api/lead-export/google-ads.csv` fájlt (bejelentkezve), és töltsd fel: Google Ads → Célok → Feltöltések. Részletek: [ANALYTICS.md](ANALYTICS.md).
