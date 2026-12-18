@@ -20,7 +20,7 @@ for(const url of urls){
  assert.ok(!titles.has(title),'Duplicate title');assert.ok(!descriptions.has(description),'Duplicate description');titles.add(title);descriptions.add(description);
  assert.equal([...html.matchAll(/<h1(?:\s|>)/g)].length,1,route+' must have one H1');
  assert.equal([...html.matchAll(/rel="canonical"/g)].length,1);assert.equal(html.match(/<link rel="canonical" href="([^"]*)"/)?.[1],url);
- assert.ok(html.includes(blog?'<html lang="hu" data-vizitor-section="blog">':'<html lang="hu">'));assert.ok(html.includes('name="viewport"'));
+ assert.ok(blog?/<html lang="hu" data-vizitor-section="blog"( data-content-group="Blog(: [^"]{1,100}| – lista)")?>/.test(html):html.includes('<html lang="hu">'));assert.ok(html.includes('name="viewport"'));
  const robots=html.match(/<meta name="robots" content="([^"]*)"/)?.[1];assert.ok(robots?.startsWith(indexable?'index,':'noindex,'),route+' indexing mode');
  for(const token of ['og:title','og:description','og:url','og:image','og:image:width','og:image:height','og:image:alt'])assert.ok(html.includes(`property="${token}"`),token);
  for(const token of ['twitter:card','twitter:title','twitter:description','twitter:image','twitter:image:alt'])assert.ok(html.includes(`name="${token}"`),token);
