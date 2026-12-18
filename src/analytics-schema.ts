@@ -69,6 +69,21 @@ export function isKnownPage(path: string) {
  if (canonicalRoutes.includes(path)) return true;
  return BLOG_PATH.test(path) && typeof document !== 'undefined' && document.documentElement.dataset.vizitorSection === 'blog';
 }
+// GA4 content groups (built-in "Content group" dimension). Blog articles carry their category on <html>.
+const contentGroups: Record<string, string> = {
+ '/': 'Főoldal', '/szolgaltatasok/': 'Szolgáltatás', '/arak/': 'Árak', '/kapcsolat/': 'Kapcsolat',
+ '/gyakori-kerdesek/': 'GYIK', '/igy-dolgozom/': 'Így dolgozom', '/munkak/': 'Projektek',
+ '/adatvedelem/': 'Jogi', '/aszf/': 'Jogi', '/impresszum/': 'Jogi', '/404/': '404',
+};
+export function contentGroup(path: string) {
+ if (contentGroups[path]) return contentGroups[path];
+ if (path.startsWith('/adatok/')) return 'Nyílt adatok';
+ if (path.startsWith('/blog/')) {
+  const group = typeof document !== 'undefined' ? document.documentElement.dataset.contentGroup : undefined;
+  return group && /^Blog(: | – lista$)/.test(group) ? group.slice(0, 100) : 'Blog – lista';
+ }
+ return serviceIds[path] ? 'Szolgáltatás' : 'Egyéb';
+}
 export function safePageContext(href: string, referrer: string, title: string, allowGoogleAdsClick = false) {
  const url = new URL(href);
  const path = normalizePath(url.pathname);
@@ -86,7 +101,7 @@ export function safePageContext(href: string, referrer: string, title: string, a
  }
  let referringOrigin = '';
  try { const source = new URL(referrer); if (/^https?:$/.test(source.protocol)) referringOrigin = source.origin + '/'; } catch { /* No referrer. */ }
- return { page_location: clean.href, page_referrer: referringOrigin, page_title: title.slice(0, 120), page_path: pagePath };
+ return { page_location: clean.href, page_referrer: referringOrigin, page_title: title.slice(0, 120), page_path: pagePath, content_group: contentGroup(pagePath) };
 }
 export const serviceIds: Record<string, string> = {
  '/weboldalkeszites/': 'website', '/egyedi-webfejlesztes/': 'development', '/online-marketing/': 'marketing',

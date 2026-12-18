@@ -4,7 +4,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 await mkdir('.cache', { recursive: true });
 await build({ entryPoints: ['src/analytics-schema.ts'], outfile: '.cache/check-analytics-module.mjs', bundle: true, platform: 'node', format: 'esm' });
-const { cleanEvent, safePageContext, canRecordPage, eventSchemas } = await import(pathToFileURL(process.cwd() + '/.cache/check-analytics-module.mjs'));
+const { cleanEvent, safePageContext, canRecordPage, eventSchemas, contentGroup } = await import(pathToFileURL(process.cwd() + '/.cache/check-analytics-module.mjs'));
 assert.deepEqual(cleanEvent('generate_lead', { form_id: 'inquiry', service_count: 2, has_package: true, lead_source: 'website_inquiry', email: 'private@example.com', message: 'SECRET', value: 500000 }), { form_id: 'inquiry', service_count: 2, has_package: true, lead_source: 'website_inquiry' });
 assert.deepEqual(cleanEvent('inquiry_interest', { service_id: 'other', selection: 'selected', email: 'private@example.com' }), { service_id: 'other', selection: 'selected' });
 assert.deepEqual(cleanEvent('inquiry_validation', {form_id:'inquiry', error_type:'interest_required', message:'SECRET'}), {form_id:'inquiry', error_type:'interest_required'});
@@ -38,6 +38,9 @@ for (const url of ['https://vizitor.hu/?email=private@example.com', 'https://viz
 assert.equal(canRecordPage('https://vizitor.hu/', 'https://vizitor.hu/?email=private@example.com'), false);
 assert.equal(canRecordPage('https://vizitor.hu/', 'https://source.example/private?token=SECRET'), false);
 assert.equal(canRecordPage('https://vizitor.hu/', 'https://www.google.com/'), true);
+assert.equal(contentGroup('/'), 'Főoldal'); assert.equal(contentGroup('/weboldalkeszites/'), 'Szolgáltatás'); assert.equal(contentGroup('/arak/'), 'Árak');
+assert.equal(contentGroup('/adatok/kkv-weboldalak-2026/'), 'Nyílt adatok'); assert.equal(contentGroup('/blog/'), 'Blog – lista'); assert.equal(contentGroup('/404/'), '404');
+assert.equal(safePageContext('https://vizitor.hu/kapcsolat/?email=x@y.hu', '', '').content_group, 'Kapcsolat');
 for (const name of Object.keys(eventSchemas)) assert.ok(name.length <= 40 && /^[a-z][a-z_]+$/.test(name));
 const contact = await readFile('src/components/ContactSection.tsx', 'utf8');
 assert.ok(contact.indexOf("track('generate_lead'") > contact.indexOf("if(!response.ok||result?.ok!==true)"));

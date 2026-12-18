@@ -16,6 +16,10 @@
 
 A webkonténer Google-címkéje `server_container_url: https://tracking.vizitor.hu` beállítással a saját VPS-en futó sGTM-en (`GTM-M5WTL232`) keresztül küld; részletek: [SGTM.md](SGTM.md). A Meta CAPI ettől független (Vercel).
 
+## Tartalomcsoportok
+
+Minden esemény `content_group` paramétert kap (GA4 beépített „Content group” dimenzió): Főoldal, Szolgáltatás, Árak, Kapcsolat, GYIK, Így dolgozom, Projektek, Nyílt adatok, Jogi, 404, Blog – lista, és cikkeknél `Blog: <kategória>` (a BlogLayout `data-content-group` attribútumából). A GTM-ben a `GA4 – page_view` és a `GA4 – generate_lead` címke adja tovább.
+
 ## Saját forgalom kizárása
 
 A `https://vizitor.hu/?belso=1` megnyitása után az adott böngésző (`localStorage: vizitor.internal`) nem tölt be GA4-et, Clarityt és Meta Pixelt, a Lead sem kap Meta-eseményt; a `?belso=0` visszakapcsolja. Teszteléshez (Meta Test Events, GA4 DebugView) előbb `?belso=0`. A GA4 IP-alapú „Internal Traffic” szűrő változó otthoni IP mellett nem megbízható.

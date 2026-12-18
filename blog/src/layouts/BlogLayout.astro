@@ -26,7 +26,7 @@ const robots = indexable && index ? 'index, follow, max-image-preview:large, max
 const ld = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
 ---
 <!doctype html>
-<html lang="hu" data-vizitor-section="blog">
+<html lang="hu" data-vizitor-section="blog" data-content-group={article?.section ? 'Blog: ' + article.section : 'Blog – lista'}>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
