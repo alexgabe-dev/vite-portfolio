@@ -1,6 +1,7 @@
 import type { Endpoint } from 'payload'
 import { timingSafeEqual } from 'crypto'
 import { buildExport } from '../lib/export'
+import { googleAdsCsv } from '../lib/lead-feedback'
 
 const sameSecret = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b))
 
@@ -28,5 +29,22 @@ export const health: Endpoint = {
     } catch (error) {
       return Response.json({ ok: false, error: error instanceof Error ? error.message : 'db' }, { status: 503 })
     }
+  },
+}
+
+/** GET /api/lead-outcomes/google-ads.csv — logged-in users only; rows with Google Ads consent. */
+export const googleAdsLeadExport: Endpoint = {
+  path: '/lead-outcomes/google-ads.csv',
+  method: 'get',
+  handler: async req => {
+    if (!req.user) return Response.json({ error: 'Unauthorized' }, { status: 401 })
+    const since = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString()
+    const { docs } = await req.payload.find({
+      collection: 'lead-outcomes', req, limit: 1000, pagination: false, sort: 'convertedAt',
+      where: { and: [{ googleAdsConsent: { equals: true } }, { convertedAt: { greater_than_equal: since } }] },
+    })
+    return new Response(googleAdsCsv(docs as never), {
+      headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="google-ads-leadek.csv"', 'cache-control': 'no-store' },
+    })
   },
 }

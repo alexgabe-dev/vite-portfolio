@@ -13,7 +13,8 @@ import { Authors } from './collections/Authors'
 import { Categories } from './collections/Categories'
 import { Posts } from './collections/Posts'
 import { Deploys } from './collections/Deploys'
-import { blogExport, health } from './endpoints'
+import { LeadOutcomes } from './collections/LeadOutcomes'
+import { blogExport, googleAdsLeadExport, health } from './endpoints'
 import { startDeployWorker } from './lib/deploy'
 import { migrations } from './migrations'
 
@@ -34,7 +35,7 @@ export default buildConfig({
     meta: { titleSuffix: ' · Vizitor CMS', robots: 'noindex, nofollow' },
   },
   i18n: { supportedLanguages: { hu, en }, fallbackLanguage: 'hu' },
-  collections: [Posts, Categories, Authors, Media, Users, Deploys],
+  collections: [Posts, Categories, Authors, Media, Users, Deploys, LeadOutcomes],
   editor: lexicalEditor(),
   secret: required('PAYLOAD_SECRET'),
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
@@ -47,7 +48,7 @@ export default buildConfig({
   }),
   csrf: (process.env.CSRF_ORIGINS || process.env.PAYLOAD_PUBLIC_SERVER_URL || '').split(',').filter(Boolean),
   cors: (process.env.CORS_ORIGINS || '').split(',').filter(Boolean),
-  endpoints: [blogExport, health],
+  endpoints: [blogExport, googleAdsLeadExport, health],
   graphQL: { disablePlaygroundInProduction: true },
   sharp,
   telemetry: false,

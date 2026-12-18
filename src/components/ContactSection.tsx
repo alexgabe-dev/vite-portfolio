@@ -131,7 +131,7 @@ export function ContactSection({ intent, standalone=false }: { intent?: ContactI
       return;
     }
     const fields=new FormData(event.currentTarget);
-    const data=JSON.stringify({name:name.trim(),email:email.trim(),message:message.trim(),services,package:plan,metaConsent:getConsentManager()?.metaLeadAllowed()===true,_gotcha:String(fields.get('_gotcha')||'')});
+    const data=JSON.stringify({name:name.trim(),email:email.trim(),message:message.trim(),services,package:plan,metaConsent:getConsentManager()?.metaLeadAllowed()===true,googleAdsConsent:getConsentManager()?.getChoice()?.googleAds===true&&!getConsentManager()?.internal,_gotcha:String(fields.get('_gotcha')||'')});
     const measurement={form_id:'inquiry',service_count:services.length,has_package:!!plan} as const;
     track('inquiry_submit',measurement);
     busy.current=true;setStatus('sending');setFailure('');

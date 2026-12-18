@@ -232,3 +232,13 @@ A blog ugyanazt a `src/consent.ts` és `src/analytics-observer.ts` kódot haszn�
 - **Olvasás:** névtelenül csak a publikált tartalom érhető el, a verziók (`/api/posts/versions`) csak bejelentkezve.
 - **Kép feltöltése:** `POST /api/media`, multipart, `file` mező és `_payload={"alt":"..."}`.
 - **Publikus pillanatkép:** `GET /api/blog-export` (`Authorization: Bearer <BLOG_EXPORT_TOKEN>`). Ez a build bemenete.
+
+
+## Ügyfelek (lead-minőség visszajelzése)
+
+Admin → Értékesítés → Ügyfelek. Ha egy ajánlatkérőből valódi érdeklődő vagy ügyfél lett, vedd fel legkésőbb 7 napon belül:
+- **E-mail-cím:** amivel az ajánlatot kérte.
+- **Állapot:** „Minőségi lead” vagy „Megnyert ügyfél”; megnyertnél add meg a nettó értéket is.
+- **Hozzájárulás:** a beérkező ajánlatkérő e-mail „Hirdetésmérési hozzájárulás” sora alapján pipáld be a Metát és/vagy a Google Adst.
+
+Mentéskor a Meta automatikusan megkapja (állapot az oldalsávban: „Elküldve a Metának”). A Google Ads-hez havonta egyszer töltsd le a `https://cms.vizitor.hu/api/lead-outcomes/google-ads.csv` fájlt (bejelentkezve), és töltsd fel: Google Ads → Célok → Feltöltések. Részletek: [ANALYTICS.md](ANALYTICS.md).

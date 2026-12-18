@@ -16,6 +16,12 @@
 
 A webkonténer Google-címkéje `server_container_url: https://tracking.vizitor.hu` beállítással a saját VPS-en futó sGTM-en (`GTM-M5WTL232`) keresztül küld; részletek: [SGTM.md](SGTM.md). A Meta CAPI ettől független (Vercel).
 
+## Lead-minőség visszajelzése (CMS → Meta, Google Ads)
+
+- A CMS „Ügyfelek” listájában (`lead-outcomes`) rögzített minőségi lead / megnyert ügyfél mentéskor a `POST /api/crm-event/` végponton (Bearer `BLOG_EXPORT_TOKEN`) megy a Metának: `QualifiedLead` vagy `Purchase` (érték, HUF), `action_source: system_generated`, ugyanazzal az `em` és `external_id` hash-sel, mint az eredeti Lead. Csak Meta-hozzájárulással és 7 napon belül.
+- Google Ads: a CMS-ben bejelentkezve `https://cms.vizitor.hu/api/lead-outcomes/google-ads.csv` (Enhanced conversions for leads sablon, hashelt e-mail, csak Google Ads-hozzájárulással, utolsó 90 nap). Feltöltés: Google Ads → Célok → Feltöltések. Konverziós műveletek: „Minőségi lead”, „Megnyert ügyfél” (Import → CRM, enhanced conversions for leads).
+- A beérkező ajánlatkérő e-mail kiírja a hozzájárulást („Meta: igen · Google Ads: nem”), ezt kell bepipálni a CMS-ben.
+
 ## Tartalomcsoportok
 
 Minden esemény `content_group` paramétert kap (GA4 beépített „Content group” dimenzió): Főoldal, Szolgáltatás, Árak, Kapcsolat, GYIK, Így dolgozom, Projektek, Nyílt adatok, Jogi, 404, Blog – lista, és cikkeknél `Blog: <kategória>` (a BlogLayout `data-content-group` attribútumából). A GTM-ben a `GA4 – page_view` és a `GA4 – generate_lead` címke adja tovább.

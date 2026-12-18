@@ -73,6 +73,7 @@ export interface Config {
     media: Media;
     users: User;
     deploys: Deploy;
+    'lead-outcomes': LeadOutcome;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -86,6 +87,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     deploys: DeploysSelect<false> | DeploysSelect<true>;
+    'lead-outcomes': LeadOutcomesSelect<false> | LeadOutcomesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -204,6 +206,10 @@ export interface Post {
   category: number | Category;
   coverImage?: (number | null) | Media;
   /**
+   * Bejelölve ez a cikk kerül a blog főoldalán a nagy kiemelt helyre, „Ajánlott” címkével. Ha több is be van jelölve, a legfrissebb közülük. Ha egy sincs, a legutóbb publikált cikk („Legfrissebb”).
+   */
+  featured?: boolean | null;
+  /**
    * Mentsd piszkozatként. A CMS a megadott időpontban publikálja a mentett változatot. Töröld a dátumot az időzítés kikapcsolásához.
    */
   scheduledFor?: string | null;
@@ -219,7 +225,6 @@ export interface Post {
    * Bejelölve a következő publikáláskor a frissítés dátuma a mai nap lesz.
    */
   significantUpdate?: boolean | null;
-  featured?: boolean | null;
   /**
    * Ezekről a címekről a blog átirányít az aktuálisra.
    */
@@ -374,6 +379,30 @@ export interface Deploy {
   createdAt: string;
 }
 /**
+ * Ha egy ajánlatkérőből valódi érdeklődő vagy ügyfél lett, vedd fel itt, legkésőbb 7 napon belül. A Meta mentéskor automatikusan megkapja (csak Meta-hozzájárulással). Google Ads-feltöltés: /api/lead-outcomes/google-ads.csv (Google Ads → Célok → Feltöltések).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lead-outcomes".
+ */
+export interface LeadOutcome {
+  id: number;
+  email: string;
+  stage: 'qualified' | 'won';
+  /**
+   * Megnyert ügyfélnél a megbízás értéke. Minőségi leadnél üresen hagyható.
+   */
+  value?: number | null;
+  convertedAt: string;
+  metaConsent?: boolean | null;
+  googleAdsConsent?: boolean | null;
+  note?: string | null;
+  metaStatus?: ('pending' | 'sent' | 'skipped' | 'failed') | null;
+  metaSentAt?: string | null;
+  metaError?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -420,6 +449,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'deploys';
         value: number | Deploy;
+      } | null)
+    | ({
+        relationTo: 'lead-outcomes';
+        value: number | LeadOutcome;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -488,11 +521,11 @@ export interface PostsSelect<T extends boolean = true> {
   author?: T;
   category?: T;
   coverImage?: T;
+  featured?: T;
   scheduledFor?: T;
   publishedAt?: T;
   contentUpdatedAt?: T;
   significantUpdate?: T;
-  featured?: T;
   previousSlugs?:
     | T
     | {
@@ -611,6 +644,24 @@ export interface DeploysSelect<T extends boolean = true> {
   liveAt?: T;
   lastError?: T;
   response?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lead-outcomes_select".
+ */
+export interface LeadOutcomesSelect<T extends boolean = true> {
+  email?: T;
+  stage?: T;
+  value?: T;
+  convertedAt?: T;
+  metaConsent?: T;
+  googleAdsConsent?: T;
+  note?: T;
+  metaStatus?: T;
+  metaSentAt?: T;
+  metaError?: T;
   updatedAt?: T;
   createdAt?: T;
 }

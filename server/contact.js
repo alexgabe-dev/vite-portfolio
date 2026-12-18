@@ -81,7 +81,7 @@ export async function handleContact(request,{env=process.env,fetchImpl=fetch,now
   if(!await rateLimit(rateKey,now))return json(429);
   delete lead._gotcha;
   const emails=[
-    {from,to:['info@vizitor.hu'],reply_to:lead.email,...leadEmail(lead),tags:[{name:'type',value:'lead'}]},
+    {from,to:['info@vizitor.hu'],reply_to:lead.email,...leadEmail({...lead,consent:{meta:input.metaConsent===true,googleAds:input.googleAdsConsent===true}}),tags:[{name:'type',value:'lead'}]},
     {from,to:[lead.email],reply_to:'info@vizitor.hu',...receiptEmail(),tags:[{name:'type',value:'receipt'}]},
   ];
   // Stable payload: retried submissions cannot send the same pair twice within 24h.

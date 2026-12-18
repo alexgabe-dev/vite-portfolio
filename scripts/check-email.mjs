@@ -114,6 +114,27 @@ assert.ok(!JSON.stringify(metaCall.params).includes(lead.message));
 assert.deepEqual(await (await send(metaRequest({_gotcha:'spam'}),metaOptions)).json(),{ok:true,discarded:true});
 assert.deepEqual(await (await send(metaRequest(),{...metaOptions,env:{...metaEnv,VERCEL_ENV:'preview',RESEND_ENABLE_PREVIEW:'true'}})).json(),{ok:true});
 assert.equal(metaCalls.length,2);
+{
+  const {handleCrmEvent}=await import('../server/crm-event.js');
+  const calls=[];const fetchImpl=async(url,options)=>{calls.push(JSON.parse(options.body).data[0]);return Response.json({events_received:1});};
+  const env={...metaEnv,BLOG_EXPORT_TOKEN:'shared-test-token'};
+  const now=Date.UTC(2026,11,18,12);
+  const crm=(body,token='shared-test-token')=>new Request('https://vizitor.hu/api/crm-event/',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(body)});
+  const won={id:'12',email:' Client@Example.com ',stage:'won',value:250000,convertedAt:new Date(now-3600e3).toISOString()};
+  assert.equal((await handleCrmEvent(crm(won,'wrong'),{env,fetchImpl,now})).status,401);
+  assert.equal((await handleCrmEvent(crm(won),{env:{...env,VERCEL_ENV:'preview'},fetchImpl,now})).status,503);
+  assert.equal((await handleCrmEvent(crm({...won,convertedAt:new Date(now-8*864e5).toISOString()}),{env,fetchImpl,now})).status,422);
+  assert.equal((await handleCrmEvent(crm({...won,stage:'lost'}),{env,fetchImpl,now})).status,400);
+  assert.equal(calls.length,0);
+  assert.deepEqual(await (await handleCrmEvent(crm(won),{env,fetchImpl,now})).json(),{ok:true});
+  const hash=v=>createHash('sha256').update(v).digest('hex');
+  assert.deepEqual(calls[0],{action_source:'system_generated',event_name:'Purchase',event_time:Math.floor((now-3600e3)/1000),event_id:'vzcrm_12_won',
+    user_data:{em:[hash('client@example.com')],external_id:[hash('vizitor:client@example.com')]},
+    custom_data:{event_source:'crm',lead_event_source:'vizitor CMS',value:250000,currency:'HUF'}});
+  assert.ok(!JSON.stringify(calls[0]).includes('client@example.com'));
+  const consentMail=leadEmail({...lead,consent:{meta:true,googleAds:false}});
+  assert.ok(consentMail.text.includes('Meta: igen · Google Ads: nem'));
+}
 const hostile=leadEmail({...lead,name:'<img src=x onerror=evil()>',message:'<script>evil()</script>\n& "hello"'});
 assert.ok(!hostile.html.includes('<script>'));
 assert.ok(!hostile.html.includes('<img src=x'));

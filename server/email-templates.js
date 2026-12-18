@@ -12,6 +12,7 @@ export function leadEmail(lead) {
     ['E-mail-cím', lead.email],
     ...(lead.name ? [['Név', lead.name]] : []),
     ...(lead.package ? [['Csomag', lead.package]] : []),
+    ...(lead.consent ? [['Hirdetésmérési hozzájárulás (a CMS „Ügyfelek” listájához)', 'Meta: ' + (lead.consent.meta ? 'igen' : 'nem') + ' · Google Ads: ' + (lead.consent.googleAds ? 'igen' : 'nem')]] : []),
   ];
   const details = rows.map(([label, value]) => `<tr><td style="padding:10px 0;border-bottom:1px solid #e7e9e5;overflow-wrap:anywhere;word-break:break-word"><span style="color:#657079;font-size:12px">${label}</span><br><strong style="font-weight:600">${escape(value)}</strong></td></tr>`).join('');
   const note = lead.message
