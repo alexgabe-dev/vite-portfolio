@@ -20,7 +20,7 @@ function fake(raw = null, storageFails = false) {
   relayed: [], fetch: (url, options) => { win.relayed.push({ url, body: JSON.parse(options.body) }); return Promise.resolve(new Response(null, { status: 204 })); },
   addEventListener: (name, fn) => listeners.set(name, fn), removeEventListener: name => listeners.delete(name), dispatchEvent: event => { listeners.get(event.type)?.(event); return true; },
  };
- Object.defineProperty(win.document, 'cookie', { get: () => '_ga=old; _ga_6XTDE9Y48B=old; cookieyes-consent=old; _gcl_au=old; _fbp=old; session=keep', set: v => cookieWrites.push(v) });
+ Object.defineProperty(win.document, 'cookie', { get: () => '_ga=old; _ga_6XTDE9Y48B=old; FPLC=old; cookieyes-consent=old; _gcl_au=old; _fbp=old; session=keep', set: v => cookieWrites.push(v) });
  return { win, scripts, store, cookieWrites, listeners };
 }
 for (const raw of [null, '{', '{}', record(true, Date.now() - CONSENT_MAX_AGE), record(true, Date.now() + 10000), record(true, Date.now(), 'old-version'), JSON.stringify({ analytics: 'true', savedAt: Date.now(), revision })]) assert.equal(parseConsent(raw, revision), null);
@@ -46,7 +46,7 @@ for (const command of fresh.win.dataLayer.filter(args => args[0] === 'consent'))
  for (const name of ['ad_storage', 'ad_user_data', 'ad_personalization']) assert.equal(command[2][name], 'denied');
 }
 manager.save(false); assert.equal(fresh.win.reloads, 1); assert.equal(fresh.win.dataLayer.filter(args => args[0] === 'consent').at(-1)[2].analytics_storage, 'denied');
-assert.ok(fresh.cookieWrites.some(value => value.startsWith('_ga='))); assert.ok(!fresh.cookieWrites.some(value => value.startsWith('session=')));
+assert.ok(fresh.cookieWrites.some(value => value.startsWith('_ga='))); assert.ok(fresh.cookieWrites.some(value => value.startsWith('FPLC='))); assert.ok(!fresh.cookieWrites.some(value => value.startsWith('session=')));
 const accepted = fake(record(true)); createConsentManager(accepted.win, config); assert.equal(accepted.scripts.length, 1);
 const rejected = fake(record(false)); createConsentManager(rejected.win, config); assert.equal(rejected.scripts.length, 1);
 const expired = fake(record(true, Date.now() - CONSENT_MAX_AGE)); assert.equal(createConsentManager(expired.win, config).getChoice(), null); assert.equal(expired.scripts.length, 1); assert.equal(expired.store.has(CONSENT_KEY), false);

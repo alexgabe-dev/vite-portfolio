@@ -71,7 +71,8 @@ export function createConsentManager(win: ConsentWindow, config: ConsentConfig) 
    }
   }
  }
- const clearAnalyticsCookies = () => clearCookies(/^(_ga($|_)|_gid$|_gat($|_)|_gac_)/);
+ // FP* cookies come from the server-side GTM (tracking.vizitor.hu) on the same site.
+ const clearAnalyticsCookies = () => clearCookies(/^(_ga($|_)|_gid$|_gat($|_)|_gac_|FPLC$|FPID$|FPGSID$|FPAU$|FPGCL)/);
  const clearClarityCookies = () => {
   clearCookies(/^_cl(ck|sk)$/);
   try { win.sessionStorage.removeItem('CLID'); win.sessionStorage.removeItem('_cltk'); } catch { /* Optional storage may be blocked. */ }
