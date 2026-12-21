@@ -108,7 +108,7 @@ export function ContactSection({ intent, standalone=false }: { intent?: ContactI
   useEffect(()=>()=>abort.current?.abort(),[]);
   function emailError() {
     if(!email.trim())return 'Add meg az e-mail-címed, hogy válaszolni tudjak.';
-    if(!emailRef.current?.validity.valid||!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email.trim()))return 'Ellenőrizd az e-mail-címet, például: nev@pelda.hu.';
+    if(!emailRef.current?.validity.valid||!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email.trim()))return 'Ellenőrizd az e-mail-címet, például: kovacs.anna@cegnev.hu.';
     return undefined;
   }
   function toggleService(service: InquiryService, selected: boolean) {
@@ -168,11 +168,11 @@ export function ContactSection({ intent, standalone=false }: { intent?: ContactI
         {plan&&<div className="inquiry-context"><div><span>Erről érdeklődsz</span><p>{plan}</p></div><button type="button" disabled={pending} aria-label="Csomagválasztás törlése" onClick={()=>setPlan('')}><Icon name="close"/></button></div>}
         <div className="inquiry-field">
           <label htmlFor="inquiry-name">Név <span>opcionális</span></label>
-          <input id="inquiry-name" name="name" enterKeyHint="send" autoComplete="name" maxLength={100} value={name} disabled={pending} onChange={event=>setName(event.target.value)}/>
+          <input id="inquiry-name" name="name" enterKeyHint="send" autoComplete="name" maxLength={100} placeholder="Kovács Anna" value={name} disabled={pending} onChange={event=>setName(event.target.value)}/>
         </div>
         <div className="inquiry-field">
           <label htmlFor="inquiry-email">E-mail-cím <span>kötelező</span></label>
-          <input ref={emailRef} id="inquiry-email" name="email" type="email" inputMode="email" enterKeyHint="send" autoComplete="email" autoCapitalize="none" spellCheck={false} required maxLength={254} placeholder="nev@pelda.hu" value={email} disabled={pending} aria-invalid={!!errors.email} aria-describedby={errors.email?'inquiry-email-error':undefined} onChange={event=>{setEmail(event.target.value);if(errors.email)setErrors(previous=>({...previous,email:undefined}));}} onBlur={()=>{if(email.trim())setErrors(previous=>({...previous,email:emailError()}));}}/>
+          <input ref={emailRef} id="inquiry-email" name="email" type="email" inputMode="email" enterKeyHint="send" autoComplete="email" autoCapitalize="none" spellCheck={false} required maxLength={254} placeholder="kovacs.anna@cegnev.hu" value={email} disabled={pending} aria-invalid={!!errors.email} aria-describedby={errors.email?'inquiry-email-error':undefined} onChange={event=>{setEmail(event.target.value);if(errors.email)setErrors(previous=>({...previous,email:undefined}));}} onBlur={()=>{if(email.trim())setErrors(previous=>({...previous,email:emailError()}));}}/>
           {errors.email&&<p className="inquiry-field-error" id="inquiry-email-error" role="alert">{errors.email}</p>}
         </div>
         <fieldset className="inquiry-services" disabled={pending} aria-describedby={errors.interest?'inquiry-interest-error':undefined}>
