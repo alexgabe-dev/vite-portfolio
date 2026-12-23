@@ -107,11 +107,11 @@ async function checkPages(directory) {
 }
 await checkPages('dist');
 const own = test => test.scripts.filter(script => !String(script.src).includes('googletagmanager.com'));
-const withClarity = { ...config, clarityId: 'zi62e7q2g4' };
+const withClarity = { ...config, clarityId: 'zxkispcc8c' };
 const clarityOnly = fake(); const clarityManager = createConsentManager(clarityOnly.win, withClarity);
 assert.equal(own(clarityOnly).length, 0);
 clarityManager.save(false, true);
-assert.deepEqual(own(clarityOnly).map(s => s.src), ['https://www.clarity.ms/tag/zi62e7q2g4']);
+assert.deepEqual(own(clarityOnly).map(s => s.src), ['https://www.clarity.ms/tag/zxkispcc8c']);
 assert.deepEqual([...clarityOnly.win.clarity.q[0]], ['consentv2', { analytics_Storage: 'granted', ad_Storage: 'denied' }]);
 clarityManager.save(false, true); assert.equal(own(clarityOnly).length, 1);
 clarityManager.save(false, false); assert.equal(clarityOnly.win.reloads, 1);
