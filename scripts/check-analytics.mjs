@@ -4,7 +4,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 await mkdir('.cache', { recursive: true });
 await build({ entryPoints: ['src/analytics-schema.ts'], outfile: '.cache/check-analytics-module.mjs', bundle: true, platform: 'node', format: 'esm' });
-const { cleanEvent, safePageContext, canRecordPage, eventSchemas, contentGroup } = await import(pathToFileURL(process.cwd() + '/.cache/check-analytics-module.mjs'));
+const { cleanEvent, safePageContext, canRecordPage, eventSchemas, contentGroup, isOwnResource } = await import(pathToFileURL(process.cwd() + '/.cache/check-analytics-module.mjs'));
 assert.deepEqual(cleanEvent('generate_lead', { form_id: 'inquiry', service_count: 2, has_package: true, lead_source: 'website_inquiry', email: 'private@example.com', message: 'SECRET', value: 500000 }), { form_id: 'inquiry', service_count: 2, has_package: true, lead_source: 'website_inquiry' });
 assert.deepEqual(cleanEvent('inquiry_interest', { service_id: 'other', selection: 'selected', email: 'private@example.com' }), { service_id: 'other', selection: 'selected' });
 assert.deepEqual(cleanEvent('inquiry_validation', {form_id:'inquiry', error_type:'interest_required', message:'SECRET'}), {form_id:'inquiry', error_type:'interest_required'});
@@ -32,6 +32,17 @@ for (const url of [
 ]) assert.equal(new URL(safePageContext(url, adsLanding, 'Vizitor', true).page_location).searchParams.has('gclid'), false);
 assert.equal(safePageContext('https://vizitor.hu/kapcsolat/', adsLanding, 'Vizitor', true).page_referrer, 'https://vizitor.hu/');
 assert.equal(canRecordPage(adsLanding, '', true), false);
+for (const key of ['gbraid', 'wbraid']) {
+ const landing = 'https://vizitor.hu/weboldalkeszites/?' + key + '=0AAAA_test-1';
+ assert.equal(new URL(safePageContext(landing, '', '').page_location).searchParams.has(key), false);
+ assert.equal(safePageContext(landing, '', '', true).page_location, landing);
+ assert.equal(canRecordPage(landing), false);
+}
+assert.equal(safePageContext('https://vizitor.hu/?utm_id=120215467890123', '', '').page_location, 'https://vizitor.hu/?utm_id=120215467890123');
+assert.ok(!safePageContext('https://vizitor.hu/?utm_campaign=120215467890123', '', '').page_location.includes('utm_'));
+assert.equal(isOwnResource('https://connect.facebook.net/en_US/fbevents.js', 'https://vizitor.hu'), false);
+assert.equal(isOwnResource('chrome-extension://abc/x.js', 'https://vizitor.hu'), false);
+assert.equal(isOwnResource('https://vizitor.hu/assets/index.js', 'https://vizitor.hu'), true);
 assert.equal(canRecordPage('https://vizitor.hu/kapcsolat/'), true);
 assert.equal(canRecordPage('https://vizitor.hu/?utm_source=google&utm_campaign=launch'), true);
 for (const url of ['https://vizitor.hu/?email=private@example.com', 'https://vizitor.hu/?q=SECRET', 'https://vizitor.hu/?utm_campaign=private%40example.com', 'https://vizitor.hu/?utm_source=first&utm_source=second', 'https://vizitor.hu/private-customer/', 'https://vizitor.hu/#private']) assert.equal(canRecordPage(url), false);

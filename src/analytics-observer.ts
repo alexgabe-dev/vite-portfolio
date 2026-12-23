@@ -1,6 +1,6 @@
 import { onCLS, onINP, onLCP, onFCP, onTTFB, type Metric } from 'web-vitals';
 import { track, analyticsAllowed } from './analytics';
-import { serviceIds, isKnownPage } from './analytics-schema';
+import { serviceIds, isKnownPage, isOwnResource } from './analytics-schema';
 import { normalizePath } from './routes';
 
 let vitalsRegistered = false;
@@ -100,6 +100,9 @@ export function startAnalytics() {
   const resource = event.target;
   const resourceType = resource instanceof HTMLScriptElement ? 'script' : resource instanceof HTMLLinkElement ? 'style' : resource instanceof HTMLImageElement ? 'image' : 'other';
   const errorType = event.target === window ? 'runtime' : 'resource';
+  const source = errorType === 'runtime' ? event.filename : resource instanceof HTMLLinkElement ? resource.href :
+   resource instanceof HTMLScriptElement || resource instanceof HTMLImageElement ? resource.src : '';
+  if (!isOwnResource(source, window.location.origin)) return;
   const key = errorType + resourceType;
   if (!errorKinds.has(key) && track('site_error', { error_type: errorType, resource_type: resourceType })) errorKinds.add(key);
  }) as EventListener, true);

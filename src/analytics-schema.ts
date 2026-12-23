@@ -93,11 +93,15 @@ export function safePageContext(href: string, referrer: string, title: string, a
  // Campaign slugs only. Never pass arbitrary query parameters, fragments or link bodies.
  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content']) {
   const value = url.searchParams.get(key);
-  if (value && /^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$/.test(value)) clean.searchParams.set(key, value);
+  // Ad platforms use numeric campaign IDs; every other field must start with a letter.
+  if (value && (/^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$/.test(value) || (key === 'utm_id' && /^[0-9]{6,20}$/.test(value)))) clean.searchParams.set(key, value);
  }
  if (allowGoogleAdsClick && knownPage) {
-  const clickIds = url.searchParams.getAll('gclid');
-  if (clickIds.length === 1 && /^[A-Za-z0-9_-]{1,256}$/.test(clickIds[0])) clean.searchParams.set('gclid', clickIds[0]);
+  // gbraid/wbraid replace gclid on iOS ad clicks.
+  for (const key of ['gclid', 'gbraid', 'wbraid']) {
+   const clickIds = url.searchParams.getAll(key);
+   if (clickIds.length === 1 && /^[A-Za-z0-9_-]{1,256}$/.test(clickIds[0])) clean.searchParams.set(key, clickIds[0]);
+  }
  }
  let referringOrigin = '';
  try { const source = new URL(referrer); if (/^https?:$/.test(source.protocol)) referringOrigin = source.origin + '/'; } catch { /* No referrer. */ }
@@ -111,6 +115,11 @@ export const serviceIds: Record<string, string> = {
  'Marketing és mérés': 'marketing', 'Karbantartás': 'maintenance', 'E-mail-rendszer': 'email',
 };
 
+// Blocked third-party tags and browser extensions are not errors of this site.
+export function isOwnResource(url: string, origin: string) {
+ if (!url) return true;
+ try { return new URL(url, origin).origin === origin; } catch { return false; }
+}
 // Clarity records the browser URL itself: exclude unknown routes and arbitrary URL data.
 export function canRecordPage(href: string, referrer = '', allowMetaClickId = false) {
  try {

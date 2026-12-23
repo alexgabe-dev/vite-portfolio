@@ -2,9 +2,9 @@
 
 A részletes mérési terv és az új Clarity-integráció: [ANALYTICS.md](ANALYTICS.md).
 
-Saját, első fél által kiszolgált felület, új külső függőség nélkül. Basic consent mode: Google-hálózati kérés sincs az engedélyezés előtt. Azonosító: `G-6XTDE9Y48B`, a tulajdonostól; Clarity: `zxkispcc8c`, külön engedéllyel. Konfiguráció: `src/consent-config.ts`.
+Saját, első fél által kiszolgált felület, új külső függőség nélkül. Advanced Consent Mode v2: a Google-címkék tiltott alapállapottal töltődnek be, engedély nélkül csak sütimentes `page_view` és `generate_lead` jelzés megy. Azonosító: `G-6XTDE9Y48B`, a tulajdonostól; Clarity: `zxkispcc8c`, külön engedéllyel. Konfiguráció: `src/consent-config.ts`.
 
-A `GTM-KGN8CMBL` konténer 8-as verziója a GA4-címkéket tartalmazza. A webhely csak az analitikai engedély után tölti be a konténert, iframe nélkül. A GA4-címkék analitikai engedélyt igényelnek. A saját banner kezeli a hozzájárulást és a Clarity külön engedélyét.
+A `GTM-KGN8CMBL` konténer 12-es verziója a GA4-címkéket és a Google Ads-címkéket tartalmazza, iframe nélkül. A részletes GA4-eseményeket a `track()` csak analitikai engedéllyel küldi. A saját banner kezeli a hozzájárulást és a Clarity külön engedélyét.
 
 ## Állapotok és adatkezelés
 
