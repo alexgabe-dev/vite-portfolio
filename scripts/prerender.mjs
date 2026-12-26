@@ -49,8 +49,9 @@ ${metadata.canonical?`<link rel="canonical" href="${escape(metadata.canonical)}"
    .replace(/(<meta property="og:title" content=")[^"]*/,'$1'+escape(metadata.title))
    .replace(/(<meta property="og:description" content=")[^"]*/,'$1'+escape(metadata.description))
    .replace(/(<meta name="robots" content=")[^"]*/,'$1'+indexing)
-   .replace('</head>',extra+'</head>');
-  if(route!=='/')html=html.replace(/<link rel="preload" href="\/graphics\/signature-clean.webp"[^>]*>/,'');
+   .replace('</head>',extra+'</head>')
+   .replace('<script type="module" crossorigin','<script type="module" fetchpriority="low" crossorigin');
+  if(route!=='/')html=html.replace(/<link rel="preload" href="\/graphics\/signature-clean.webp"[^>]*>/,'').replace(/<link rel="preload" href="\/graphics\/signature-mark.webp"[^>]*>/,'');
   await mkdir(path.dirname(target),{recursive:true});await writeFile(target,html);
   console.log(`Prerendered ${route}: ${markup.length} characters.`);
  }

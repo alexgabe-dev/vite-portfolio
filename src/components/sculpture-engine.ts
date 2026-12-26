@@ -137,9 +137,10 @@ export async function createSculpture(host: HTMLDivElement, kind: SculptureKind,
     if(time-last >= interval - 1 || last===0) {
       const delta=last?Math.min((time-last)/1000,.08):0;last=time;elapsed+=delta;
       const active=moving();
-      const damping = 1 - Math.exp(-delta * 1.85);
-      root.rotation.y = THREE.MathUtils.lerp(root.rotation.y,base.y+(active?Math.sin(elapsed*.22)*.11+pointer.x*.17:0),damping);
-      root.rotation.x = THREE.MathUtils.lerp(root.rotation.x,base.x+(active?Math.sin(elapsed*.17)*.07-pointer.y*.1:0),damping);
+      const damping = 1 - Math.exp(-delta * (hovering ? 4.5 : 1.85));
+      root.rotation.y = THREE.MathUtils.lerp(root.rotation.y,base.y+(active?Math.sin(elapsed*.22)*.09+pointer.x*.34:0),damping);
+      root.rotation.x = THREE.MathUtils.lerp(root.rotation.x,base.x+(active?Math.sin(elapsed*.17)*.05+pointer.y*.2:0),damping);
+      root.position.x = THREE.MathUtils.lerp(root.position.x,active&&kind==='signature'?pointer.x*.14:0,damping);
       root.position.y = active?Math.sin(elapsed*.6)*.07:0;
       animated.forEach(o=>{o.rotation.y=elapsed*.25;});
       renderer.render(scene,camera);
@@ -164,19 +165,25 @@ export async function createSculpture(host: HTMLDivElement, kind: SculptureKind,
     if (kind !== 'signature') camera.position.z = kind === 'architecture' ? 6.7 : compact.matches ? 6.1 : 8.3;
     camera.updateProjectionMatrix(); wake();
   }
-  function move(e: PointerEvent) {if(!finePointer.matches)return;hovering=true;const r=host.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1);}
+  // The hero mark follows the pointer anywhere over the first screen, not only over its own box.
+  const zone: HTMLElement = kind === 'signature' ? host.closest('section') ?? host : host;
+  function move(e: PointerEvent) {
+    if(!finePointer.matches)return;hovering=true;
+    const r=host.getBoundingClientRect(), wide=zone!==host;
+    pointer.set(THREE.MathUtils.clamp((e.clientX-r.left-r.width/2)/((wide?window.innerWidth:r.width)/2),-1,1),THREE.MathUtils.clamp((e.clientY-r.top-r.height/2)/((wide?window.innerHeight:r.height)/2),-1,1));
+  }
   function leave(){hovering=false;pointer.set(0,0);}
   function contextLost(e: Event){e.preventDefault();lost=true;cancelAnimationFrame(frame);frame=0;host.classList.remove('ready');host.dataset.ready='false';}
   function contextRestored(){lost=false;host.classList.add('ready');host.dataset.ready='true';wake();}
   function visibility(){if(document.hidden){cancelAnimationFrame(frame);frame=0;}else wake();}
   const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)wake();else if(frame){cancelAnimationFrame(frame);frame=0;}},{threshold:.02});observer.observe(host);
   const sizeObserver=new ResizeObserver(resize);sizeObserver.observe(host);
-  host.addEventListener('pointermove',move);host.addEventListener('pointerleave',leave);host.addEventListener('sculpture-pause',wake);
+  zone.addEventListener('pointermove',move);zone.addEventListener('pointerleave',leave);host.addEventListener('sculpture-pause',wake);
   renderer.domElement.addEventListener('webglcontextlost',contextLost);
   renderer.domElement.addEventListener('webglcontextrestored',contextRestored);
   document.addEventListener('visibilitychange',visibility);reduced.addEventListener('change',wake);
   resize();
-  return ()=>{stopped=true;cancelAnimationFrame(frame);observer.disconnect();sizeObserver.disconnect();host.removeEventListener('pointermove',move);host.removeEventListener('pointerleave',leave);host.removeEventListener('sculpture-pause',wake);document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',wake);renderer.domElement.removeEventListener('webglcontextlost',contextLost);renderer.domElement.removeEventListener('webglcontextrestored',contextRestored);root.traverse(o=>{if(o instanceof THREE.Mesh)o.geometry.dispose();});orange.dispose();orangeFace.dispose();platinum.dispose();graphite.dispose();extraMaterials.forEach(material=>material.dispose());environmentTarget.dispose();renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();};
+  return ()=>{stopped=true;cancelAnimationFrame(frame);observer.disconnect();sizeObserver.disconnect();zone.removeEventListener('pointermove',move);zone.removeEventListener('pointerleave',leave);host.removeEventListener('sculpture-pause',wake);document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',wake);renderer.domElement.removeEventListener('webglcontextlost',contextLost);renderer.domElement.removeEventListener('webglcontextrestored',contextRestored);root.traverse(o=>{if(o instanceof THREE.Mesh)o.geometry.dispose();});orange.dispose();orangeFace.dispose();platinum.dispose();graphite.dispose();extraMaterials.forEach(material=>material.dispose());environmentTarget.dispose();renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();};
 }
 
 
