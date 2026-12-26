@@ -29,6 +29,19 @@ export function Header({archive,legal=false,activeSection}:{archive:boolean;lega
     void document.fonts.ready.then(schedule);
     return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);};
   },[subpage]);
+  // Phone home page: scroll position drives the 3D mark from the hero into the corner.
+  useEffect(()=>{
+    if(subpage)return;
+    const header=document.getElementById('top'),brand=header?.querySelector<HTMLElement>('.nav-brand');
+    if(!header||!brand)return;
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame=0;
+    const progress=()=>{frame=0;const p=Math.min(1,Math.max(0,window.scrollY/170));header.style.setProperty('--logo-p',String(reduced.matches?Math.round(p):p*p*(3-2*p)));};
+    const measure=()=>{let x=brand.offsetWidth/2;for(let node:HTMLElement|null=brand;node;node=node.offsetParent as HTMLElement|null)x+=node.offsetLeft;header.style.setProperty('--logo-dx',`${document.documentElement.clientWidth/2-x}px`);header.style.setProperty('--logo-grow',String(Math.min(window.innerWidth*.74,300)/brand.offsetWidth-1));progress();};
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(progress);};
+    measure();window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',measure);
+    return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',measure);};
+  },[subpage]);
   useEffect(()=>{
     if((subpage&&!activeSection)||active!=='kapcsolat'||contactSeen.current)return;
     contactSeen.current=true;
@@ -74,7 +87,7 @@ export function Header({archive,legal=false,activeSection}:{archive:boolean;lega
   const sectionLink=sectionPath;
   const menuLinks=[...(subpage?[{id:'home',label:'Főoldal',href:'/'}]:[]),...mainLinks.map(link=>({...link,href:sectionLink(link.id)})),{id:'kerdesek',label:'Kérdések és válaszok',href:sectionLink('kerdesek')},{id:'projects',label:'Projektek',href:'/munkak/'},...blogLink];
   return <header id="top" className={'navigation-header'+(subpage?' is-archive':' is-home')+(active?' has-section':'')+(scrolled?' is-scrolled':'')}>
-    <div className="nav-shell"><a className="nav-brand" href="/" aria-label="Vizitor főoldal"><span className={'nav-brand-wordmark'+(contactGlint?' has-contact-glint':'')} onAnimationEnd={()=>setContactGlint(false)}><img src="/vizitor-logo.svg" alt="vizitor" width="328" height="103"/></span></a>
+    <div className="nav-shell"><a className="nav-brand" href="/" aria-label="Vizitor főoldal">{!subpage&&<span className="nav-brand-mark" aria-hidden="true"><picture><source media="(max-width: 600px)" srcSet="/graphics/signature-mark.webp"/><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="660" height="316"/></picture></span>}<span className={'nav-brand-wordmark'+(contactGlint?' has-contact-glint':'')} onAnimationEnd={()=>setContactGlint(false)}><img src="/vizitor-logo.svg" alt="vizitor" width="328" height="103"/></span></a>
       <nav className="nav-desktop" aria-label="Fő navigáció" ref={desktop} onMouseLeave={()=>setHovered(null)} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null)&&!event.currentTarget.matches(':hover'))setHovered(null);}}><span className="nav-highlight" aria-hidden="true"/>{mainLinks.map(link=><Fragment key={link.id}><a href={sectionLink(link.id)} data-section={link.id} className={link.id==='szolgaltatasok'?'nav-has-mega':undefined} aria-current={active===link.id?'location':undefined} onMouseEnter={()=>setHovered(link.id)} onFocus={()=>setHovered(link.id)}><span>{link.label}</span>{link.id==='szolgaltatasok'&&<svg className="nav-mega-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m3 4.5 3 3 3-3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/></svg>}</a>{link.id==='szolgaltatasok'&&<div className="nav-mega"><div className="nav-mega-inner"><ul>{serviceAreas.map(area=><li key={area.id}><a href={'/szolgaltatasok/#'+area.id}><span className="nav-mega-number">{area.number}</span><span><strong>{area.title}</strong><small>{area.short}</small></span></a></li>)}</ul><div className="nav-mega-foot"><a href="/szolgaltatasok/">Minden szolgáltatás egy oldalon<Arrow/></a><span>Weboldal {new Intl.NumberFormat('hu-HU').format(categories[0].plans[0].price)} Ft-tól</span></div></div></div>}</Fragment>)}{blogLink.map(link=><a key={link.id} href={link.href} data-section={link.id} aria-current={active===link.id?'page':undefined} onMouseEnter={()=>setHovered(link.id)} onFocus={()=>setHovered(link.id)}><span>{link.label}</span></a>)}</nav>
       <div className="nav-actions"><a className="nav-inquiry" href={sectionLink('kapcsolat')} aria-current={active==='kapcsolat'?'location':undefined}><span className="nav-cta-desktop">Ajánlatot kérek</span><span className="nav-cta-mobile">Beszéljünk</span><span className="nav-inquiry-arrow"><Arrow/></span></a><span className="nav-action-divider" aria-hidden="true"/><button type="button" ref={trigger} className={'nav-menu-trigger'+(visible?' is-open':'')} aria-label={visible?'Menü bezárása':'Menü megnyitása'} aria-haspopup="dialog" aria-expanded={visible} aria-controls="navigation-dialog" onClick={()=>{if(visible)closeMenu();else setMenu('open');}}><span className="nav-menu-lines" aria-hidden="true"><i/><i/></span></button></div>
     </div>

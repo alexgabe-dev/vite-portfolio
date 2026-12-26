@@ -47,6 +47,8 @@ export function Sculpture({ kind = 'signature', paused = false }: { kind?: Sculp
   useEffect(() => {
     const element = host.current;
     if (!element) return;
+    // Phones keep the baked artwork in the hero: no WebGL on the first screen.
+    if (kind === 'signature' && window.matchMedia('(max-width: 600px)').matches) return;
     let disposed = false;
     let timer = 0, near = false, scheduled = false;
     let teardown: (() => void) | undefined;
@@ -87,6 +89,6 @@ export function Sculpture({ kind = 'signature', paused = false }: { kind?: Sculp
     return () => { disposed = true; clearTimeout(timer); element.removeEventListener('sculpture-pause', resumeAfterSwipe); observer.disconnect(); motion.removeEventListener('change', observe); teardown?.(); };
   }, [kind]);
   return <div className={'sculpture sculpture-' + kind + (ready ? ' ready' : '') + (failed ? ' unavailable' : '')} ref={host} aria-hidden="true" data-ready={ready}>
-    <div className="sculpture-fallback" aria-hidden="true"><picture>{kind==='signature'&&<source media="(max-width: 600px)" srcSet="/vizitor-logo.svg"/>}<img src={kind==='signature'?'/graphics/signature-clean.webp':'/graphics/'+kind+(kind==='architecture'?'.svg':'.webp')} {...(kind==='signature'?{srcSet:'/graphics/signature-clean-660.webp 660w, /graphics/signature-clean.webp 1320w',sizes:'(max-width: 1100px) 500px, (max-width: 1599px) 660px, 730px'}:{})} alt="" width={kind==='signature'?660:400} height={kind==='signature'?600:235} loading={kind==='signature'?'eager':'lazy'} {...{fetchpriority:kind==='signature'?'high':'low'}} decoding="async"/></picture></div>
+    <div className="sculpture-fallback" aria-hidden="true"><picture>{kind==='signature'&&<source media="(max-width: 600px)" srcSet="/graphics/signature-mark.webp"/>}<img src={kind==='signature'?'/graphics/signature-clean.webp':'/graphics/'+kind+(kind==='architecture'?'.svg':'.webp')} {...(kind==='signature'?{srcSet:'/graphics/signature-clean-660.webp 660w, /graphics/signature-clean.webp 1320w',sizes:'(max-width: 1100px) 500px, (max-width: 1599px) 660px, 730px'}:{})} alt="" width={kind==='signature'?660:400} height={kind==='signature'?600:235} loading={kind==='signature'?'eager':'lazy'} {...{fetchpriority:kind==='signature'?'high':'low'}} decoding="async"/></picture></div>
   </div>;
 }

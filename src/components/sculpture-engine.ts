@@ -85,11 +85,6 @@ export async function createSculpture(host: HTMLDivElement, kind: SculptureKind,
     logo.position.z = .4;
     root.add(logo);
     logo.userData.isLogo = true;
-    const orbit = mesh(new THREE.TorusGeometry(2,.045,12,128),platinum,[0,-.05,-1.6]);orbit.rotation.set(1.06,-.35,-.4);orbit.userData.mobileFrame=true;
-    const orbit2 = mesh(new THREE.TorusGeometry(2.18,.012,8,128),graphite,[0,0,-1.7]);orbit2.rotation.set(.95,.4,-.25);
-    const orb = mesh(new THREE.SphereGeometry(.25,32,24),platinum,[1.65,1.35,.6]);animated.push(orb);
-    const orb2 = mesh(new THREE.SphereGeometry(.14,24,16),orange,[-1.8,-.85,.8]);animated.push(orb2);
-    const orb3 = mesh(new THREE.SphereGeometry(.085,16,12),platinum,[1.5,-1.5,-.25]);animated.push(orb3);
     root.rotation.set(.08,.05,-.07);
   } else if (kind === 'architecture') {
     const material = new THREE.MeshStandardMaterial({ color: '#e1e5e8', metalness: .52, roughness: .27, envMapIntensity: 1.1 });
@@ -143,10 +138,10 @@ export async function createSculpture(host: HTMLDivElement, kind: SculptureKind,
       const delta=last?Math.min((time-last)/1000,.08):0;last=time;elapsed+=delta;
       const active=moving();
       const damping = 1 - Math.exp(-delta * 1.85);
-      root.rotation.y = THREE.MathUtils.lerp(root.rotation.y,base.y+(active?Math.sin(elapsed*.22)*.18+pointer.x*.17:0),damping);
+      root.rotation.y = THREE.MathUtils.lerp(root.rotation.y,base.y+(active?Math.sin(elapsed*.22)*.11+pointer.x*.17:0),damping);
       root.rotation.x = THREE.MathUtils.lerp(root.rotation.x,base.x+(active?Math.sin(elapsed*.17)*.07-pointer.y*.1:0),damping);
       root.position.y = active?Math.sin(elapsed*.6)*.07:0;
-      animated.forEach((o,i)=>{o.rotation.y=elapsed*.25;if(i===0)o.position.y=1.35+(active?Math.sin(elapsed*.55)*.09:0);});
+      animated.forEach(o=>{o.rotation.y=elapsed*.25;});
       renderer.render(scene,camera);
     }
     if(moving())frame=requestAnimationFrame(render);
