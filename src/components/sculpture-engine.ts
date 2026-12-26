@@ -137,10 +137,10 @@ export async function createSculpture(host: HTMLDivElement, kind: SculptureKind,
     if(time-last >= interval - 1 || last===0) {
       const delta=last?Math.min((time-last)/1000,.08):0;last=time;elapsed+=delta;
       const active=moving();
-      const damping = 1 - Math.exp(-delta * (hovering ? 4.5 : 1.85));
-      root.rotation.y = THREE.MathUtils.lerp(root.rotation.y,base.y+(active?Math.sin(elapsed*.22)*.09+pointer.x*.34:0),damping);
-      root.rotation.x = THREE.MathUtils.lerp(root.rotation.x,base.x+(active?Math.sin(elapsed*.17)*.05+pointer.y*.2:0),damping);
-      root.position.x = THREE.MathUtils.lerp(root.position.x,active&&kind==='signature'?pointer.x*.14:0,damping);
+      const damping = 1 - Math.exp(-delta * (hovering ? 3 : 1.85));
+      root.rotation.y = THREE.MathUtils.lerp(root.rotation.y,base.y+(active?Math.sin(elapsed*.22)*.09+pointer.x*.15:0),damping);
+      root.rotation.x = THREE.MathUtils.lerp(root.rotation.x,base.x+(active?Math.sin(elapsed*.17)*.05+pointer.y*.08:0),damping);
+      root.position.x = THREE.MathUtils.lerp(root.position.x,active&&kind==='signature'?pointer.x*.05:0,damping);
       root.position.y = active?Math.sin(elapsed*.6)*.07:0;
       animated.forEach(o=>{o.rotation.y=elapsed*.25;});
       renderer.render(scene,camera);

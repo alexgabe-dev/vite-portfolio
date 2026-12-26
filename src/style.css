@@ -968,3 +968,7 @@ a.hub-price:hover{border-color:#ff5c35}
  .is-home .nav-brand-wordmark>img{opacity:0;transition:opacity .25s}
  .is-home[data-logo-visible] .nav-brand-wordmark>img{opacity:1}
 }
+@media(max-width:600px) and (scripting:enabled){
+ .consent-banner{transition:opacity .3s,visibility .3s}
+ html:has(.is-home):not([data-scrolled]) .consent-banner{opacity:0;visibility:hidden}
+}

@@ -49,6 +49,17 @@ export function ConsentBanner() {
   window.addEventListener('vizitor:consent-open', open);
   return () => { window.removeEventListener('vizitor:consent-change', sync); window.removeEventListener('vizitor:consent-open', open); };
  }, []);
+ // Telefonon a főoldali sáv csak az első görgetés után jelenik meg, lásd style.css.
+ useEffect(() => {
+  const onScroll = () => {
+   if (window.scrollY < 80) return;
+   document.documentElement.dataset.scrolled = '';
+   window.removeEventListener('scroll', onScroll);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  return () => window.removeEventListener('scroll', onScroll);
+ }, []);
  useEffect(() => {
   if (!settings) return;
   const node = dialog.current!;
