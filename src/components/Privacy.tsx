@@ -362,7 +362,7 @@ export function Privacy() {
  <p>A lábléc „Sütibeállítások” gombjával vagy az alábbi gombbal bármikor módosíthatod a döntésedet, illetve az „Elutasítom” gombbal visszavonhatod a hozzájárulásodat. Visszavonáskor leállítjuk az érintett mérést vagy visszajátszást, eltávolítjuk az érintett szolgáltatás elérhető saját sütijeit, és újratöltjük az oldalt, hogy a már futó mérőkód se maradjon aktív. A visszavonás nem érinti a korábbi adatkezelés jogszerűségét. Az átálláskor a korábbi CookieYes-beállítást és az elérhető régi hirdetési azonosítókat (például <code>cookieyes-consent</code>, <code>_gcl_au</code>, <code>_fbp</code>, <code>_fbc</code>) is töröljük; a Meta-sütik külön Meta-hozzájárulás esetén jönnek létre újra.</p>
  <p>180 nap után vagy a célok, szolgáltatók változásakor új döntést kérünk. Ha a böngésződ tiltja a helyi tárhelyet, a döntés csak az aktuális oldalon érvényes; új megnyitáskor ismét megjelenik a banner. JavaScript nélkül nem töltődik be az analitika.</p>
  <button type="button" className="privacy-consent-button" onClick={openConsentSettings}>Sütibeállítások megnyitása ↗</button>
- <p><small>A sütikezelésről szóló fejezet frissítve: 2026. december 23. (Google Ads-címke, iOS-kattintásazonosítók)</small></p>
+ <p><small>A sütikezelésről szóló fejezet frissítve: 2026. december 29. (süti nélküli Google-jelzés és Google Ads-adatátadás pontosítása)</small></p>
 </section>
 <section className="privacy-section" id="privacy-jogaid" tabIndex={-1}>
             <h2>
