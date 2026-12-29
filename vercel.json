@@ -322,6 +322,16 @@
       "source": "/wordpress-karbantartas/",
       "destination": "/weboldal-karbantartas/",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/lazy-loading-gyorsitsd-fel-weboldaladat-2026-ban",
+      "destination": "/blog/weboldal-betoltes-lighthouse-lazy-load/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/lazy-loading-gyorsitsd-fel-weboldaladat-2026-ban/",
+      "destination": "/blog/weboldal-betoltes-lighthouse-lazy-load/",
+      "statusCode": 301
     }
   ]
 }

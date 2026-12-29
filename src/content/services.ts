@@ -1,4 +1,4 @@
-export type ServiceDetail={path:string;label:string;title:string;description:string;h1:string;accent:string;lead:string;category:'web'|'marketing'|'care'|null;planNames:string[];art:'web'|'systems'|'growth';intro:string;paragraphs:string[];scopeTitle:string;scope:string[];detailTitle:string;details:string[];faq:string[][]};
+export type ServiceDetail={path:string;label:string;title:string;description:string;h1:string;accent:string;lead:string;category:'web'|'marketing'|'care'|null;planNames:string[];art:'web'|'systems'|'growth';intro:string;paragraphs:string[];scopeTitle:string;scope:string[];detailTitle:string;details:string[];extra?:{title:string;paragraphs:string[]};faq:string[][]};
 export const services:ServiceDetail[] = [
   {
     "path": "/weboldalkeszites/",
@@ -140,7 +140,7 @@ export const services:ServiceDetail[] = [
   {
     "path": "/keresooptimalizalas/",
     "label": "Keresőoptimalizálás",
-    "title": "Keresőoptimalizálás (SEO), havi csomag | vizitor.hu",
+    "title": "Keresőoptimalizálás árak, havidíjas SEO | vizitor.hu",
     "description": "Technikai SEO, kulcsszókutatás és on-page optimalizálás 59 990 Ft/hó-tól. Átlátható havi feladatok és Search Console-riport, éves fizetéssel 20% kedvezmény.",
     "h1": "Keresőoptimalizálás.",
     "accent": "Rendezett alapokkal.",
@@ -167,6 +167,13 @@ export const services:ServiceDetail[] = [
       "A keresőből érkező megjelenéseket, kattintásokat, keresőkifejezéseket és a fontos oldalak állapotát a Search Console alapján követem. A riport a módosításokat és a következő lépéseket is tartalmazza. Ehhez hozzáférésre van szükség a megfelelő fiókokhoz.",
       "A pontos címek, címsorok, belső linkek és az érthető tartalom a látogatót is segítik. A strukturált adatokkal a valóban megjelenő szolgáltatásokat és információkat írom le; nem adok az oldalhoz kitalált értékeléseket vagy eredményígéreteket."
     ],
+    "extra": {
+      "title": "Mennyibe kerül a keresőoptimalizálás?",
+      "paragraphs": [
+        "A havidíjas SEO-csomag ára 59 990 Ft/hó. Éves fizetéssel 20% a kedvezmény, így havi 47 992 Ft-nak felel meg, egy összegben 575 904 Ft. Az induló felmérés és a kulcsszókutatás is benne van.",
+        "Külön tétel a teljes cikkek megírása, a további tartalomgyártás és a nagyobb fejlesztés. Ha ilyen munka kell, előre egyeztetjük, és csak utána kezdek hozzá."
+      ]
+    },
     "faq": [
       [
         "Mikor leszek első a Google-ben?",
@@ -382,6 +389,13 @@ export const services:ServiceDetail[] = [
       "A címkék, események és paraméterek működését tesztelem. Az egyeztetett mérési pontokról és a használt beállításokról áttekinthető dokumentáció készülhet, így később is látszik, mi miért került a rendszerbe. Szükség esetén szerveroldali mérés lehetőségét is megvizsgálom.",
       "A mérésnek illeszkednie kell az oldal hozzájáruláskezeléséhez és adatkezeléséhez. A böngészők, a látogatói döntések és az egyes rendszerek eltérő feldolgozása miatt nem ígérek teljesen azonos számokat minden felületen. A pontos beállítási és fenntartási díj a felmérés alapján készül."
     ],
+    "extra": {
+      "title": "GA4 beállítás: mi tartozik bele?",
+      "paragraphs": [
+        "A GA4 beállítása a tulajdon és az adatfolyam létrehozásával vagy átnézésével kezdődik. Ezután a Google Tag Managerben beállítom a fontos eseményeket, például az ajánlatkérést vagy a vásárlást, és a GA4-ben megjelölöm, melyik számít kulcseseménynek.",
+        "A végén próbaküldéssel ellenőrzöm, hogy minden esemény egyszer és a megfelelő adatokkal érkezik meg. Ha már van GA4-ed, a meglévő beállítást nézem át, és azt javítom, ami hibás vagy hiányzik."
+      ]
+    },
     "faq": [
       [
         "A Tag Manager helyettesíti a GA4-et?",
